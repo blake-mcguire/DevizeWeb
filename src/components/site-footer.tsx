@@ -2,7 +2,7 @@ import Link from "next/link";
 import Logo from "@/components/logo";
 import { INDUSTRIES } from "@/lib/industries";
 import { ADVERTISER_GUIDE } from "@/lib/menu";
-import { EMAIL, FINE_PRINT } from "@/lib/offer-copy";
+import { EMAIL, FINE_PRINT, TAGLINE } from "@/lib/offer-copy";
 import { SERVICE_LINKS } from "@/lib/services";
 import { OFFER } from "@/lib/offer-copy";
 
@@ -49,9 +49,7 @@ export default function SiteFooter() {
           <Link href="/" aria-label="Devize home" className="inline-block">
             <Logo onDark className="h-10 w-auto" />
           </Link>
-          {/* The label stays out of the footer: it would sit on every page, and near
-              Google Ads "partner" can read as Google's own program. */}
-          <p className="mt-4 text-[0.9375rem] leading-relaxed text-white/85">AI transformation and automation for service-based businesses.</p>
+          <p className="mt-4 text-[0.9375rem] leading-relaxed text-white/85">{TAGLINE}</p>
           {/* TODO(Blake): the street address may be your home, so every page shows only
               the town for now, and the home page JSON-LD drops the street and zip. Say
               if you want them shown. The privacy page's contact line and the /a/ footer

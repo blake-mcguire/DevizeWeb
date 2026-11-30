@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { TAGLINE } from "@/lib/offer-copy";
 
 /**
  * The share image for the marketing pages. It lives in (site) so that the root
@@ -30,7 +31,7 @@ export default async function Image() {
             Scale your service business without adding headcount.
           </div>
           <div style={{ fontSize: 28, color: "rgba(255,255,255,0.72)", fontWeight: 400 }}>
-            AI transformation and automation for service-based businesses.
+            {TAGLINE}
           </div>
         </div>
       </div>

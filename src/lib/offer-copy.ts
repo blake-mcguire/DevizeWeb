@@ -29,16 +29,18 @@ export const EMAIL = "admin@devize.ai";
 
 /**
  * The label, lower case in running text: it describes what Devize is and is not
- * a brand name (no trademark search was run). Repositioned 2026-11-30 (Blake): Devize
- * sells AI transformation and automation as a service, not marketing. Keep it away
- * from Google Ads, and off the Google Search ads and Google Local Services Ads pages,
- * where "partner" can read as Google's program.
+ * a brand name (no trademark search was run). Repositioned 2026-11-30 (Blake): "We are
+ * strategic and implementation advisors for how AI can be used to automate people's
+ * service business so they can work on the business and not in it." Not marketing.
  */
-export const LABEL = "AI transformation partner";
+export const LABEL = "AI strategy and implementation advisor";
 
-/** The one-line positioning, used in the footer, metadata and share image. */
+/** The line under the logo: the footer, the site's metadata and the share image. */
+export const TAGLINE = "AI strategy and implementation for service-based businesses.";
+
+/** The one-line positioning, used in page metadata. */
 export const POSITIONING =
-  "We measure how work moves through your service business, advise you on what to change, and build the AI at the step holding it back, so you can grow without adding headcount.";
+  "We measure how work moves through your service business, show you where AI pays off and what to skip, and build the automation ourselves, so you can work on the business, not in it.";
 
 // ---------------------------------------------------------------------------
 // The thesis (Blake, 2026-11-30). The tailwinds behind the business. Every outside fact

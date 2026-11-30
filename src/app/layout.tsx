@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { TAGLINE } from "@/lib/offer-copy";
 import "./globals.css";
 
 const inter = Inter({
@@ -21,11 +22,11 @@ export const metadata: Metadata = {
     template: "%s · Devize",
   },
   description:
-    "AI transformation and automation for service-based businesses.",
+    TAGLINE,
   openGraph: {
     title: "Scale your service business without adding headcount.",
     description:
-      "AI transformation and automation for service-based businesses.",
+      TAGLINE,
     url: "https://www.devize.ai",
     siteName: "Devize",
     type: "website",
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Scale your service business without adding headcount.",
     description:
-      "AI transformation and automation for service-based businesses.",
+      TAGLINE,
   },
   robots: {
     index: true,
