@@ -17,15 +17,15 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.devize.ai"),
   title: {
-    default: "Convert Clicks Into Clients Without Adding Headcount · Devize",
+    default: "Scale Your Service Business Without Adding Headcount · Devize",
     template: "%s · Devize",
   },
   description:
-    "We help local service-based businesses turn clicks into clients.",
+    "AI transformation and automation for service-based businesses.",
   openGraph: {
-    title: "Convert clicks into clients without adding headcount.",
+    title: "Scale your service business without adding headcount.",
     description:
-      "We help local service-based businesses turn clicks into clients.",
+      "AI transformation and automation for service-based businesses.",
     url: "https://www.devize.ai",
     siteName: "Devize",
     type: "website",
@@ -33,9 +33,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Convert clicks into clients without adding headcount.",
+    title: "Scale your service business without adding headcount.",
     description:
-      "We help local service-based businesses turn clicks into clients.",
+      "AI transformation and automation for service-based businesses.",
   },
   robots: {
     index: true,

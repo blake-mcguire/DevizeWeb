@@ -1,4 +1,4 @@
-import { Crumb, TradeArrow, TradeClose } from "@/components/industries/shared";
+import { Crumb, TradeArrow, TradeClose, WorkflowMap } from "@/components/industries/shared";
 import { DotList, Eyebrow, H2, H3, PageHero, SearchChips, Section, citer, type Source } from "@/components/page-parts";
 import { S } from "@/lib/industries";
 import { ADS, SEO_REVIEWS } from "@/lib/menu";
@@ -58,6 +58,8 @@ export default function WalkInPage() {
       >
         <TradeArrow />
       </PageHero>
+
+      <WorkflowMap slug="walk-in-clinics" noun="a walk-in clinic" />
 
       <Section>
         <Eyebrow>What your listing has to answer</Eyebrow>

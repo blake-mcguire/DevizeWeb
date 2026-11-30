@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
-import { ArrowLink, Container, Eyebrow, GetInTouch, H2, NumberBand } from "@/components/page-parts";
+import { ArrowLink, Container, Eyebrow, GetInTouch, H2 } from "@/components/page-parts";
 import { Portrait } from "@/components/people";
-import { JUDGE_LINE, KEEP_PROMISE, PEOPLE, READ_BASIS, READ_COUNTS } from "@/lib/offer-copy";
+import { JUDGE_LINE, KEEP_PROMISE, PEOPLE } from "@/lib/offer-copy";
 
 export const metadata: Metadata = {
   title: "About",
@@ -38,7 +38,7 @@ const HOW = [
   },
   {
     title: "You get a report every month.",
-    body: "It shows the posts, review replies and fixes, plus the same map searches we ran the month before. The posts and replies are on your listing, and the report says where to find each fix.",
+    body: "It shows what we automated, how much work went through it, and where the next bottleneck is forming.",
   },
   {
     title: "You can leave any month.",
@@ -81,12 +81,6 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
-        </Container>
-      </section>
-
-      <section aria-label="What we've checked" className="bg-white">
-        <Container className="pb-4 pt-14 md:pt-20">
-          <NumberBand items={READ_COUNTS} basis={READ_BASIS} />
         </Container>
       </section>
 

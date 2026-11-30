@@ -1,4 +1,4 @@
-import { Crumb, TradeArrow, TradeClose } from "@/components/industries/shared";
+import { Crumb, TradeArrow, TradeClose, WorkflowMap } from "@/components/industries/shared";
 import { Eyebrow, H2, H3, PageHero, SearchChips, Section, citer, type Source } from "@/components/page-parts";
 import { S } from "@/lib/industries";
 import { SEO_REVIEWS } from "@/lib/menu";
@@ -33,6 +33,8 @@ export default function VeterinaryPage() {
       >
         <TradeArrow />
       </PageHero>
+
+      <WorkflowMap slug="veterinary-clinics" noun="a vet clinic" />
 
       <Section>
         <div className="max-w-2xl">

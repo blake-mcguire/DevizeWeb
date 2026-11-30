@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { INDUSTRIES } from "@/lib/industries";
 import { EMAIL } from "@/lib/offer-copy";
 import { SERVICE_LINKS } from "@/lib/services";
+import { QUIZ } from "@/lib/offer-copy";
 
 const MENUS = [
   { label: "What We Do", href: "/what-we-do", allLabel: "How we work", items: SERVICE_LINKS },
@@ -20,7 +21,7 @@ const MENUS = [
 const LINKS = [{ href: "/about", label: "About" }];
 
 // The form lives in one place: the last section of the home page.
-const CTA = { href: "/#contact", label: "Get in touch" };
+const CTA = { href: QUIZ.href, label: QUIZ.short };
 
 export default function SiteHeader() {
   return (

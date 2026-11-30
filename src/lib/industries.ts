@@ -84,7 +84,17 @@ export type Industry = {
   search: string;
   /** Does the audit's competitor comparison run for this trade today? */
   compared: boolean;
+  /**
+   * How a job usually moves through this kind of business, and where it tends to get
+   * stuck (30 Nov 2026 repositioning). Our own reasoning about the typical shop, not a
+   * measurement, so the page says "usually" and the map is redrawn for each client.
+   */
+  workflow: WorkflowStep[];
+  /** One line under the map: what has to be true before AI touches this step here. */
+  workflowNote?: string;
 };
+
+export type WorkflowStep = { step: string; stuck: string; ai: string };
 
 export const INDUSTRIES: Industry[] = [
   {
@@ -92,72 +102,115 @@ export const INDUSTRIES: Industry[] = [
     name: "HVAC",
     title: "HVAC Companies",
     metaDescription:
-      "Where an HVAC job goes when the AC quits after hours, what our HVAC scans show, what your listing and reviews need, and the Texas license number rule.",
+      "Where work gets stuck in an HVAC company, from the after-hours call to the maintenance plan, what AI can take on at each step, and the Texas license number rule.",
     hook: "The AC quit after you went home.",
     line:
       "Nobody looks for AC repair on a nice day. They look when the house is hot, and they keep calling until someone picks up.",
     search: "ac not cooling",
     compared: true,
+    workflow: [
+      { step: "The call comes in", stuck: "Calls land while every tech and the office are busy, and after hours they roll to voicemail.", ai: "An AI receptionist answers, says it's an AI, takes the details and hands urgent calls to your on-call tech." },
+      { step: "Booking and dispatch", stuck: "Someone has to match the job to a tech, a truck and a time slot, usually by phone and memory.", ai: "Jobs arrive already sorted by type, area and urgency, with open slots suggested from your schedule." },
+      { step: "Diagnosis and quote", stuck: "Replacement quotes wait until the tech or owner has time to write them up at night.", ai: "Notes and photos from the visit become a draft quote for a person to check and send the same day." },
+      { step: "Invoice and payment", stuck: "Tickets pile up on the dash and invoices go out days late.", ai: "The finished job becomes an invoice and a payment link, and late ones get a reminder." },
+      { step: "Maintenance and follow-up", stuck: "Tune-up reminders and plan renewals depend on someone working down a list.", ai: "Reminders go out on schedule to customers who opted in, and replies land as bookings." },
+    ],
   },
   {
     slug: "dental-clinics",
     name: "Dental Clinics",
     title: "Dental Clinics",
     metaDescription:
-      "How a review reply gets a dental practice fined, what a new-patient call is worth, what our dental scans show, and the privacy work that comes first.",
+      "Where work gets stuck in a dental practice, from intake and insurance checks to recall, what AI can take on at each step, and the privacy work that comes first.",
     hook: "One patient has a toothache at 7am, and a new family is looking on Saturday.",
     line:
       "The first needs to be seen today. The second checks that you take their insurance and reads your reviews before calling.",
     search: "emergency dentist near me",
     compared: true,
+    workflow: [
+      { step: "Calls and new-patient intake", stuck: "The front desk answers phones while checking in the patient standing in front of them.", ai: "Overflow and after-hours calls get answered, and new-patient details are taken before the first visit." },
+      { step: "Insurance checks", stuck: "Verifying each patient's plan by phone or portal eats hours before every clinic day.", ai: "Eligibility checks run ahead of the schedule and flag only the ones a person needs to look at." },
+      { step: "Scheduling and confirmations", stuck: "Open chairs from cancellations rarely get filled in time.", ai: "Confirmations and a short-notice list fill cancelled slots without someone dialling through names." },
+      { step: "Treatment plans", stuck: "Accepted-in-principle treatment stalls when nobody follows up on the plan.", ai: "Unscheduled treatment surfaces as a daily list with a drafted message for the team to send." },
+      { step: "Recall and reviews", stuck: "Six-month recalls and review requests slip when the desk is busy.", ai: "Recall reminders and review requests go out on schedule, the same way for every patient." },
+    ],
+    workflowNote: "Any step that touches patient information waits until a privacy program and signed agreements with every vendor are in place.",
   },
   {
     slug: "law-firms",
     name: "Law Firms",
     title: "Law Firms",
     metaDescription:
-      "What Devize needs from a law firm before we touch anything: who signs off, your rule on review replies, and how we charge. Voice and text start with your sign-off.",
+      "Where work gets stuck in a law firm, from first contact to client updates, what AI can take on at each step, and what we need from you before anything goes live.",
     hook: "Some of your callers will never tell anyone they called.",
     line:
       "People find a lawyer quietly, whether it's a DUI at 2am, a custody order or a will they've put off for years, and bar rules limit what your ads and review replies can say.",
     search: "dui lawyer near me",
     compared: false,
+    workflow: [
+      { step: "First contact", stuck: "Potential clients call once, at odd hours, and rarely leave a message.", ai: "Every call and form gets a reply that says it's an AI and not a lawyer, and takes facts only." },
+      { step: "Intake and conflict check", stuck: "Paralegals re-type the same facts from calls and forms into the case system.", ai: "Intake answers land in your system as a structured record, ready for a person's conflict check." },
+      { step: "Consultation booking", stuck: "Back-and-forth over times loses people who are deciding quietly.", ai: "Qualified leads get a booking link to the attorney's open times straight away." },
+      { step: "Document preparation", stuck: "First drafts of routine documents take attorney hours that could be billed elsewhere.", ai: "Drafts are assembled from your own templates for an attorney to review and sign off." },
+      { step: "Client updates and billing", stuck: "Clients call for status, and time entries get reconstructed at month's end.", ai: "Routine status updates and draft time entries are prepared for a person to approve." },
+    ],
+    workflowNote: "Nothing here gives legal advice, and nothing goes live without your written sign-off and your bar's rules on AI and client confidentiality.",
   },
   {
     slug: "walk-in-clinics",
     name: "Walk-In Clinics",
     title: "Walk-In Clinics",
     metaDescription:
-      "The four questions a walk-in clinic's listing answers before anyone reads a review, what a missed search costs, and the privacy work that comes before any tool talks to a patient.",
+      "Where work gets stuck in a walk-in clinic, from \"are you open\" to follow-up, what AI can take on at each step, and the privacy work that comes first.",
     hook: "They check if you're open, close by and take their plan.",
     line:
       "Someone with a sore throat on a Sunday checks those facts on a phone and goes, so your listing answers before anyone reads a review.",
     search: "walk in clinic open now",
     compared: false,
+    workflow: [
+      { step: "Before they arrive", stuck: "Staff field the same calls all day: are you open, how long is the wait, do you take my plan.", ai: "Those questions get answered from your live hours, wait and plan list, by phone or text." },
+      { step: "Check-in and intake", stuck: "Patients fill in clipboards and staff re-key them.", ai: "Intake happens before the visit, and the answers arrive in your system without re-typing." },
+      { step: "Insurance and billing", stuck: "Coverage checks and coding questions hold up the line and the claims.", ai: "Eligibility runs at check-in and claims are prepared for a person to check before they go out." },
+      { step: "After the visit", stuck: "Results calls and follow-up instructions depend on someone finding time.", ai: "Routine follow-up messages are drafted and queued for staff to approve and send." },
+    ],
+    workflowNote: "Any step that touches patient information waits until a privacy program and signed agreements with every vendor are in place.",
   },
   {
     slug: "veterinary-clinics",
     name: "Veterinary Clinics",
     title: "Veterinary Clinics",
     metaDescription:
-      "What to say after hours when the dog ate something at 9pm, what a first visit can lead to, and how to answer a review written in grief.",
+      "Where work gets stuck in a vet clinic, from the worried 9pm call to wellness reminders, what AI can take on at each step, and how to answer a review written in grief.",
     hook: "The dog ate something at 9pm.",
     line:
       "The owner is scared and on a phone. If you don't see emergencies, the kindest thing your listing can do is say where to go instead.",
     search: "emergency vet near me",
     compared: false,
+    workflow: [
+      { step: "Calls and triage questions", stuck: "Worried owners call with questions while the front desk is checking in patients.", ai: "Calls get answered, and anything that sounds urgent goes straight to a person or your emergency clinic's number. The AI never judges how serious it is." },
+      { step: "Booking", stuck: "Appointments, boarding and grooming get juggled on one phone line.", ai: "Owners book routine visits from a link or a text, and the desk sees them land." },
+      { step: "Reminders", stuck: "Vaccine and wellness reminders go out late or not at all.", ai: "Reminders go out on schedule for each pet, and replies turn into bookings." },
+      { step: "After the visit", stuck: "Discharge notes, refills and check-in calls pile up at the end of the day.", ai: "Routine follow-ups and refill requests are drafted for the team to approve." },
+    ],
   },
   {
     slug: "plumbing-companies",
     name: "Plumbing Companies",
     title: "Plumbing Companies",
     metaDescription:
-      "Four plumbing jobs, four searches and what a missed call costs on each, why Google allows one profile for your area, and the Texas license number rule.",
+      "Where work gets stuck in a plumbing company, from the emergency call to the quote that never got followed up, what AI can take on at each step, and the Texas license number rule.",
     hook: "Water is on the floor.",
     line:
       "A burst pipe goes to whoever answers, and a water heater quote goes to whoever looks trustworthy after a few minutes of reading.",
     search: "emergency plumber",
     compared: false,
+    workflow: [
+      { step: "The call comes in", stuck: "Emergency calls arrive while every plumber is under a sink.", ai: "An AI receptionist answers, says it's an AI, takes the details and passes emergencies to your on-call plumber." },
+      { step: "Dispatch", stuck: "Fitting emergencies around booked jobs happens by phone, one call at a time.", ai: "Jobs arrive sorted by urgency and area, with the open slots suggested from your schedule." },
+      { step: "Quotes", stuck: "Bigger quotes like water heaters and repipes wait for an evening at the kitchen table.", ai: "Photos and notes from the visit become a draft quote for a person to check and send." },
+      { step: "Invoice and payment", stuck: "Paper tickets turn into invoices days later.", ai: "The finished job becomes an invoice and a payment link the same day." },
+      { step: "Follow-up", stuck: "Quotes that didn't close get forgotten.", ai: "Open quotes get a timely follow-up, and replies come back to you." },
+    ],
   },
 ];
 

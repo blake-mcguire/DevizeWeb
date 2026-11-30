@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const marketing = [
     { path: "/", priority: 1.0 },
     { path: "/what-we-do", priority: 0.9 },
+    { path: "/bottleneck", priority: 0.9 },
     ...SERVICE_PAGES.map((p) => ({ path: `/services/${p.slug}`, priority: 0.8 })),
     { path: "/about", priority: 0.7 },
     { path: "/sample-audit", priority: 0.8 },

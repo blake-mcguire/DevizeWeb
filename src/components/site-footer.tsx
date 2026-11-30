@@ -4,6 +4,7 @@ import { INDUSTRIES } from "@/lib/industries";
 import { ADVERTISER_GUIDE } from "@/lib/menu";
 import { EMAIL, FINE_PRINT } from "@/lib/offer-copy";
 import { SERVICE_LINKS } from "@/lib/services";
+import { OFFER } from "@/lib/offer-copy";
 
 const footerNav = [
   {
@@ -20,7 +21,7 @@ const footerNav = [
       { href: "/about", label: "About" },
       // The sample page is reachable from here only (Blake, 5 Nov: the audit isn't pushed as a product).
       { href: "/sample-audit", label: "Sample Audit" },
-      { href: "/#contact", label: "Get in touch" },
+      { href: "/#contact", label: OFFER.cta },
     ],
   },
   {
@@ -50,7 +51,7 @@ export default function SiteFooter() {
           </Link>
           {/* The label stays out of the footer: it would sit on every page, and near
               Google Ads "partner" can read as Google's own program. */}
-          <p className="mt-4 text-[0.9375rem] leading-relaxed text-white/85">We help local service-based businesses turn clicks into clients.</p>
+          <p className="mt-4 text-[0.9375rem] leading-relaxed text-white/85">AI transformation and automation for service-based businesses.</p>
           {/* TODO(Blake): the street address may be your home, so every page shows only
               the town for now, and the home page JSON-LD drops the street and zip. Say
               if you want them shown. The privacy page's contact line and the /a/ footer

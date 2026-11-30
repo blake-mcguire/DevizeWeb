@@ -1,4 +1,4 @@
-import { Crumb, TradeArrow, TradeClose } from "@/components/industries/shared";
+import { Crumb, TradeArrow, TradeClose, WorkflowMap } from "@/components/industries/shared";
 import { Eyebrow, H2, H3, PageHero, Section, citer, type Source } from "@/components/page-parts";
 import { S } from "@/lib/industries";
 import { SEO_REVIEWS } from "@/lib/menu";
@@ -31,6 +31,8 @@ export default function LawPage() {
       >
         <TradeArrow />
       </PageHero>
+
+      <WorkflowMap slug="law-firms" noun="a law firm" />
 
       <Section narrow>
         <Eyebrow>Before we touch anything</Eyebrow>

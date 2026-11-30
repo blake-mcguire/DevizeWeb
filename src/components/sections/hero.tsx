@@ -1,26 +1,23 @@
 import { ArrowLink, PageHero } from "@/components/page-parts";
-import { LABEL } from "@/lib/offer-copy";
+import { LABEL, QUIZ } from "@/lib/offer-copy";
 
 export default function Hero() {
   return (
     <PageHero
-      // TODO(Blake): confirm the headline. It's the example from your brief, built on the
-      // mission, and it reads as an instruction rather than a promise. The old tagline
-      // "Your prospects are searching for your services, but are they finding you?" stays
-      // off the marketing pages. The /a/ pages' share image still carries it.
+      // Repositioned 2026-11-30 (Blake): AI transformation and automation as a service.
+      // DRAFT: for Blake to confirm.
       title={
         <>
-          Convert clicks into clients <span className="block text-[var(--color-lilac)]">without adding headcount.</span>
+          Scale your service business <span className="block text-[var(--color-lilac)]">without adding headcount.</span>
         </>
       }
       imageTop
-      // Blake, 5 Nov 2026, his words. Keep as written. The "AI-powered" and "white-glove"
-      // wording is not a hero statement.
-      subhead="You run the business. We run the ads, the SEO and the pipeline, so you can run your local market."
-      lead={`Devize is a ${LABEL} for local service-based businesses. We look at your market, tell you what to do first and what to skip, then run it with you.`}
+      subhead="Every business has one step that holds back everything else. We find it and put AI there."
+      // Advisors and builders, both (Blake, 30 Nov 2026).
+      lead={`Devize is an ${LABEL} for service-based businesses. We measure how work moves through your business, advise you on what to change and what to skip, then build the automation ourselves, one step at a time.`}
     >
-      <ArrowLink href="#contact" tone="light">
-        Get in touch
+      <ArrowLink href={QUIZ.href} tone="light">
+        {QUIZ.cta}
       </ArrowLink>
     </PageHero>
   );

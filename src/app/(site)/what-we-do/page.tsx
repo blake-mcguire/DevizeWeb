@@ -1,66 +1,57 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Flywheel } from "@/components/flywheel";
+import { InvestorQuotes, YcRequests } from "@/components/investors";
 import { JsonLd } from "@/components/json-ld";
 import { Eyebrow, Findings, GetInTouch, H2, H3, PageHero, Section, Sources, citer, type Source } from "@/components/page-parts";
 import { cn } from "@/lib/cn";
-import { INDUSTRIES, S } from "@/lib/industries";
+import { INDUSTRIES } from "@/lib/industries";
 import { SEO_REVIEWS } from "@/lib/menu";
 import {
+  ADOPTION_BASIS,
+  ECOMMERCE_BASIS,
   EMAIL,
   HOW_WE_DO_IT,
   HOW_WE_DO_IT_HEADING,
-  MEASURED_FINDINGS,
-  MEASURED_FINDINGS_NOTE,
+  LABEL,
+  POSITIONING,
+  THESIS_SOURCES,
+  TIME_TRACKING,
   WHAT_WE_DO_HEADER,
 } from "@/lib/offer-copy";
 import { SERVICE_PAGES, STAGES } from "@/lib/services";
 
 export const metadata: Metadata = {
   title: "What We Do and How It Works",
-  description: "We help local service-based businesses turn clicks into clients. We look at your market, tell you what to do first and what to skip, then run it with you.",
+  description: `Devize is an ${LABEL} for service-based businesses. ${POSITIONING}`,
   alternates: { canonical: "/what-we-do" },
 };
 
-const GBP_THIRD_PARTY: Source = { label: "Google: Guidelines for third parties managing Business Profiles", url: "https://support.google.com/business/answer/7353941" };
-
-// In the order the page first cites them. Google's guide tells owners to look for
-// citations to its documentation, so the list stays. The two Google Ads rules behind the
-// footer's fine print and Terms (support.google.com/adspolicy/answer/16489093 and 6086450)
-// are off this list because nothing on this page cites them. S.seoGuide ("Do you need an SEO?") is off
-// this page on purpose (v4 review, 5 Nov). If an owner asks about track record, the
-// person answers straight: copy-research/copy_evidence.md, rule 12.
-const SOURCES: Source[] = [
-  S.contribution,
-  S.ftc,
-  GBP_THIRD_PARTY,
-];
+// In the order the page first cites them (the numbers near the bottom). Read 30 November 2026.
+const SOURCES: Source[] = [THESIS_SOURCES.kutcher, THESIS_SOURCES.soundVentures, THESIS_SOURCES.yc, THESIS_SOURCES.ecommerce, THESIS_SOURCES.ecommerce1999, THESIS_SOURCES.aiUse, THESIS_SOURCES.mckinsey];
 const cite = citer(SOURCES);
 
-/** Moved here from /services on 5 Nov 2026. DRAFT: for Blake to confirm. It feeds both the list and the FAQPage JSON-LD. */
+/** Rewritten 30 Nov 2026 for the AI transformation positioning. DRAFT: for Blake to confirm. It feeds both the list and the FAQPage JSON-LD. */
 const QUESTIONS: { q: string; a: string; sources?: Source[] }[] = [
   {
+    q: "Is this about replacing my staff?",
+    a: "No. It's about not having to hire every time the work grows. We take the repetitive part of a job off your people, so the team you have can handle more of the work that needs a person.",
+  },
+  {
+    q: "Where does AI actually fit in a service business?",
+    a: "Usually in the front office and the paperwork: answering and routing calls, intake, quotes, scheduling, follow-up, and the data entry between them. Where it goes first depends on where your work gets stuck, which is why we map it before we build anything.",
+  },
+  {
+    q: "Why not automate everything at once?",
+    a: "Because a business moves only as fast as its slowest step. Speed up any other step and the work just piles up in front of the bottleneck. We fix the constraint, measure, and then go after the next one.",
+  },
+  {
+    q: "Do I have to change the software I use?",
+    a: "Usually not. We start from the tools you already run and connect AI to them. If something you use can't do the job, we'll say so and explain why.",
+  },
+  {
     q: "What happens if I cancel?",
-    a: `${SEO_REVIEWS.term} Tell us by email, and the service ends with the month you've paid for. We hand over every page and file before we remove our access. The full wording is in the Service Terms.`,
-  },
-  {
-    q: "Do you write or buy reviews?",
-    a: "No. Fake reviews, paid reviews and asking only happy customers all break Google's rules, and the FTC bans fake reviews. We ask every customer the same way, and a person reads every reply we write to a review.",
-    sources: [S.contribution, S.ftc],
-  },
-  {
-    q: "Do I need a new website?",
-    a: "Probably not. If your site is broken or doesn't work on a phone, we'll say so, and a rebuild goes in your plan.",
-  },
-  {
-    q: "What about ChatGPT and Google's AI answers?",
-    // Claim bank C16, one run per engine, one neighborhood. Never say an AI will name a client.
-    a: "Answer engine optimization starts from the same work as SEO: the same facts everywhere and plain answers to common questions. In one dental neighborhood in November 2026, we ran each AI engine once, and 9 of the 12 top listings on the map weren't recommended in any of 16 AI answers, so doing well on the map doesn't always carry over.",
-  },
-  {
-    q: "Do you work for Google?",
-    a: "No. Devize is independent. Google Business Profile is free, and our fee is for the work we do on it.",
-    sources: [GBP_THIRD_PARTY],
+    a: `${SEO_REVIEWS.term} Tell us by email, and the service ends with the month you've paid for. We hand over every file before we remove our access. The full wording is in the Service Terms.`,
   },
 ];
 
@@ -73,25 +64,6 @@ const FAQ_SCHEMA = {
     acceptedAnswer: { "@type": "Answer", text: a },
   })),
 };
-
-const HOW_WE_WORK: { title: string; body: string }[] = [
-  {
-    title: "We look at your market.",
-    body: "We go through your map results, reviews and website, and we see who comes up instead of you.",
-  },
-  {
-    title: "We build the plan.",
-    body: "What to do first, what can wait, and what you can skip.",
-  },
-  {
-    title: "We run it with you.",
-    body: "We do what the plan calls for, and you get a report of the work every month.",
-  },
-  {
-    title: "We change it as your market moves.",
-    body: "We go back over the plan as the numbers come in.",
-  },
-];
 
 /** Links from the old /services page keep landing somewhere sensible. A server redirect can't see a #fragment, and the browser carries it across. */
 function OldAnchor({ id }: { id: string }) {
@@ -132,18 +104,48 @@ export default function WhatWeDoPage() {
 
       <Section id="how-we-work" tint>
         <div className="max-w-3xl">
-          <Eyebrow>How we work with you</Eyebrow>
-          <H2 className="mt-3">We tell you what to do first and what to skip.</H2>
+          <Eyebrow>{TIME_TRACKING.eyebrow}</Eyebrow>
+          <H2 className="mt-3">{TIME_TRACKING.head}</H2>
+          <p className="mt-5 text-lg leading-relaxed text-[var(--color-ink-soft)]">{TIME_TRACKING.intro}</p>
         </div>
-        <ol className="mt-12 grid grid-cols-1 gap-y-9 md:grid-cols-2 md:gap-x-10 xl:grid-cols-4 xl:gap-x-0">
-          {HOW_WE_WORK.map((step, i) => (
-            <li key={step.title} className={cn("min-w-0 xl:px-7", i === 0 ? "xl:pl-0" : "xl:border-l xl:border-[var(--color-border)]", i === HOW_WE_WORK.length - 1 && "xl:pr-0")}>
-              <span className="brand-text-gradient block font-[family-name:var(--font-display)] text-[3rem] leading-none">{i + 1}</span>
-              <h3 className="mt-3 text-[1.25rem] font-extrabold leading-snug tracking-[-0.025em] text-[var(--color-ink)]">{step.title}</h3>
-              <p className="mt-2.5 text-[0.95rem] leading-relaxed text-[var(--color-ink-soft)]">{step.body}</p>
+        <ul className="mt-12 grid grid-cols-1 gap-y-9 md:grid-cols-3">
+          {TIME_TRACKING.parts.map((part, i) => (
+            <li key={part.title} className={cn("min-w-0", i === 0 ? "md:pr-6 lg:pr-8" : "md:border-l md:border-[var(--color-border)] md:px-6 lg:px-8")}>
+              <h3 className="text-[1.25rem] font-extrabold leading-snug tracking-[-0.025em] text-[var(--color-ink)]">{part.title}</h3>
+              <p className="mt-2.5 text-[0.95rem] leading-relaxed text-[var(--color-ink-soft)]">{part.body}</p>
             </li>
           ))}
-        </ol>
+        </ul>
+        <figure className="mt-14 overflow-hidden rounded-lg border border-[var(--color-border)] bg-white">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[32rem] text-left text-[0.95rem]">
+              <thead className="bg-[var(--color-panel)] text-white">
+                <tr>
+                  <th scope="col" className="px-5 py-3 font-bold">Task</th>
+                  <th scope="col" className="px-5 py-3 font-bold">Who</th>
+                  <th scope="col" className="px-5 py-3 text-right font-bold">Hours/week before</th>
+                  <th scope="col" className="px-5 py-3 text-right font-bold">After step 1</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--color-border)]">
+                {TIME_TRACKING.example.rows.map((row) => (
+                  <tr key={row.task} className={"next" in row && row.next ? "bg-[var(--color-surface-raised)]" : undefined}>
+                    <th scope="row" className="px-5 py-3 font-bold text-[var(--color-ink)]">
+                      {row.task}
+                      {"next" in row && row.next && <span className="ml-2 rounded-full bg-[var(--color-brand)] px-2 py-0.5 text-xs font-bold text-white">Next step</span>}
+                    </th>
+                    <td className="px-5 py-3 text-[var(--color-ink-soft)]">{row.who}</td>
+                    <td className="px-5 py-3 text-right tabular-nums text-[var(--color-ink-soft)]">{row.before}</td>
+                    <td className="px-5 py-3 text-right font-bold tabular-nums text-[var(--color-ink)]">{row.after}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <figcaption className="border-t border-[var(--color-border)] px-5 py-4 text-sm leading-relaxed text-[var(--color-ink-soft)]">
+            <span className="font-bold text-[var(--color-ink)]">{TIME_TRACKING.example.note}</span> {TIME_TRACKING.example.caption}
+          </figcaption>
+        </figure>
       </Section>
 
       <Section id="your-plan">
@@ -153,7 +155,10 @@ export default function WhatWeDoPage() {
         <OldAnchor id="ads" />
         <OldAnchor id="google-ads" />
         <OldAnchor id="add-ons" />
-        <H2>What can be part of your plan.</H2>
+        <H2>Where we often start: the front office.</H2>
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-[var(--color-ink-soft)]">
+          For many service businesses the first constraint is how new work comes in: getting found, answering, booking and following up. These are the pieces we can put to work there.
+        </p>
         <div className="mt-12 grid grid-cols-1 gap-y-10 md:grid-cols-3">
           {STAGES.map((stage, i) => (
             <div key={stage} className={cn("min-w-0 md:px-8", i === 0 ? "md:pl-0" : "md:border-l md:border-[var(--color-border)]", i === STAGES.length - 1 && "md:pr-0")}>
@@ -206,17 +211,37 @@ export default function WhatWeDoPage() {
           <a href={`mailto:${EMAIL}`} className="underline decoration-[var(--color-ink)]/25 underline-offset-4 hover:decoration-[var(--color-ink)]">{EMAIL}</a>.
         </p>
         <div className="mt-10">
-          <Sources items={SOURCES} read="4 and 5 November 2026" />
+        </div>
+      </Section>
+
+      <Section id="investors">
+        <div className="max-w-3xl">
+          <Eyebrow>Who else sees it</Eyebrow>
+          <H2 className="mt-3">Investors are saying it out loud, and funding it.</H2>
+          <InvestorQuotes cite={cite} />
+          <YcRequests cite={cite} />
         </div>
       </Section>
 
       <Section id="measured" band>
         <Findings
-          eyebrow="What we've measured"
-          title="We've run 7,822 local map searches, so our advice starts with numbers."
-          items={MEASURED_FINDINGS}
-          basis={MEASURED_FINDINGS_NOTE}
+          eyebrow="Why now"
+          title="AI is this decade's e-commerce. Most businesses haven't moved yet."
+          items={[
+            { count: "17.9%", title: "of US retail sales were online in Q3 2026.", detail: "Up from under 1% in late 1999. A side channel became the way nearly a fifth of retail gets done." },
+            { count: "1 in 5", title: "US businesses use AI today.", detail: "Between 17% and 20% from December 2025 to May 2026. The other four in five aren't using it yet." },
+            { count: "Only 37%", title: "of companies in McKinsey's 2026 survey say AI has added anything to profit.", detail: "In McKinsey's 2026 survey nearly 9 in 10 used AI, and only about 6% said it made a significant difference. Using it isn't the hard part. Putting it where it pays is." },
+          ]}
+          basis={
+            <>
+              {ECOMMERCE_BASIS} {ADOPTION_BASIS}
+              {cite(THESIS_SOURCES.ecommerce, THESIS_SOURCES.ecommerce1999, THESIS_SOURCES.aiUse, THESIS_SOURCES.mckinsey)}
+            </>
+          }
         />
+        <div className="mt-10">
+          <Sources items={SOURCES} read="30 November 2026" />
+        </div>
       </Section>
 
       {/* The free audit had a block on /services until 5 Nov. Old links to it land on the strip. */}

@@ -4,6 +4,7 @@
  * teaches it the three things only the bundler knows.
  *
  *   "server-only"   an empty module (it exists to break client builds)
+ *   "next/server"   next/server.js (next has no exports map for node to read)
  *   "@/..."         the src/ folder (tsconfig paths)
  *   "./x"           "./x.ts" for imports inside src/ (no file extension)
  *
@@ -39,6 +40,8 @@ function sourceFile(base) {
 registerHooks({
   resolve(specifier, context, nextResolve) {
     if (specifier === "server-only") return { url: "data:text/javascript,export{}", shortCircuit: true };
+    // next has no exports map, so node's own resolver needs the file name the bundler would find.
+    if (specifier === "next/server") return nextResolve("next/server.js", context);
     let base = null;
     if (specifier.startsWith("@/")) {
       base = path.join(src, specifier.slice(2));

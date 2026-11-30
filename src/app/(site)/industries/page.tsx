@@ -7,7 +7,7 @@ import { EMAIL } from "@/lib/offer-copy";
 export const metadata: Metadata = {
   title: "Industries",
   description:
-    "HVAC, dental clinics, law firms, walk-in clinics, veterinary clinics and plumbing companies. A page for each, with what its customers search, what a missed call costs and the rules its ads and replies have to follow.",
+    "HVAC, dental clinics, law firms, walk-in clinics, veterinary clinics and plumbing companies. A page for each, with how a job moves through the business, where it gets stuck and what AI can take on there.",
   alternates: { canonical: "/industries" },
 };
 
@@ -16,9 +16,9 @@ export default function IndustriesPage() {
     <>
       <PageHero
         eyebrow="Industries"
-        title="Every business here has its own customers and its own rules."
-        subhead="If people search for what you do before they call, Devize is built for you."
-        lead="Each page covers how your customers search, what a missed call costs, and the rules your ads and replies have to follow."
+        title="Every business here gets stuck in its own places."
+        subhead="If more work means more hires in your business, Devize is built for you."
+        lead="Each page maps how a job usually moves through that kind of business, where it gets stuck, what AI can take on there, and the rules it has to follow."
       />
 
       <div className="pt-14 md:pt-20">
@@ -51,7 +51,7 @@ export default function IndustriesPage() {
           <a href={`mailto:${EMAIL}`} className="font-bold text-[var(--color-brand)] underline decoration-[var(--color-brand)]/30 underline-offset-4 hover:decoration-[var(--color-brand)]">
             {EMAIL}
           </a>{" "}
-          and tell us what you do, and we&apos;ll tell you what we look at first.
+          and tell us what you do, and we&apos;ll tell you where we&apos;d look first.
         </p>
       </Section>
 

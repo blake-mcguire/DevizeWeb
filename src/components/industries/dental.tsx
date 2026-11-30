@@ -1,5 +1,5 @@
-import { Crumb, TradeArrow, TradeClose } from "@/components/industries/shared";
-import { DotList, Eyebrow, Findings, H2, H3, PageHero, SearchChips, Section, citer, type Source } from "@/components/page-parts";
+import { Crumb, TradeArrow, TradeClose, WorkflowMap } from "@/components/industries/shared";
+import { DotList, Eyebrow, H2, H3, PageHero, SearchChips, Section, citer, type Source } from "@/components/page-parts";
 import { S } from "@/lib/industries";
 import { ADS, SEO_REVIEWS } from "@/lib/menu";
 
@@ -20,27 +20,6 @@ const SOURCES: Source[] = [
 ];
 const cite = citer(SOURCES);
 
-// Claim bank C1, C2 and C5, dental only. These don't hold for HVAC (about twice the odds
-// fails in Dallas HVAC, 0.87). No listing was changed and re-measured, so never say more
-// reviews will move a listing. Keep distance out of the lead.
-const FINDINGS = [
-  {
-    count: "35%",
-    title: "The most-reviewed listings still show up for searchers 1 to 2 miles away.",
-    detail: "At that distance, listings with over 1,000 reviews reached the top three about 35% of the time, against about 3 to 4% for those with 100 to 229.",
-  },
-  {
-    count: "About 2x",
-    title: "Listings with 350 to 599 reviews beat those with 230 to 349.",
-    detail: "They had about twice the odds of a top-three spot in the same search.",
-  },
-  {
-    count: "84%",
-    title: "Showing as closed doesn't keep a listing out of the evening top three.",
-    detail: "At 7:39pm in Houston, 84% of top-three spots went to listings showing as closed, when nearly every office is closed.",
-  },
-];
-
 export default function DentalPage() {
   return (
     <>
@@ -52,6 +31,8 @@ export default function DentalPage() {
       >
         <TradeArrow />
       </PageHero>
+
+      <WorkflowMap slug="dental-clinics" noun="a dental practice" />
 
       <Section>
         <div className="grid gap-5 md:grid-cols-2">
@@ -114,15 +95,6 @@ export default function DentalPage() {
             </p>
           </div>
         </div>
-      </Section>
-
-      <Section>
-        <Findings
-          eyebrow="What our dental scans show"
-          title="Dental listings with more reviews reach the top three more often."
-          items={FINDINGS}
-          basis="From our own phone searches from set spots. The first two are daytime scans in Houston (12 October 2026) and Dallas (15 October 2026), and the twice-the-odds pattern also shows in San Antonio (4 November 2026). The evening figure is one Houston scan, Wednesday 30 September 2026. Each figure compares different practices at the time of the scan."
-        />
       </Section>
 
       <Section narrow band>

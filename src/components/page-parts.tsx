@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
+import { CONTACT_LINE, OFFER } from "@/lib/offer-copy";
 
 /**
  * Small building blocks for the marketing pages. Plain server components: all the
@@ -306,7 +307,7 @@ export function NumberBand({
           </div>
         ))}
       </dl>
-      <p className="mt-8 max-w-4xl text-sm leading-relaxed text-[var(--color-ink-soft)]">{basis}</p>
+      <p className="mt-8 max-w-4xl text-xs leading-relaxed text-[var(--color-ink-soft)]">{basis}</p>
     </div>
   );
 }
@@ -353,11 +354,10 @@ export function Findings({
 // ---------------------------------------------------------------------------
 
 /**
- * Blake, 5 Nov 2026: the audit is not a product and is not pushed as one. One small call to
- * action after a page's content, in his words (punctuation only). Keep as written.
+ * One small call to action after a page's content. Since the 30 Nov repositioning it is
+ * CONTACT_LINE in src/lib/offer-copy.ts; Blake's 5 Nov audit-and-roadmap line is in git history.
  */
-export const GET_IN_TOUCH =
-  "Get in touch with the team and get a free, no-strings-attached audit and marketing roadmap, so you can see where you rank against the competition and have the tools to win your market.";
+export const GET_IN_TOUCH = CONTACT_LINE;
 
 /**
  * The close on every inner page: one modest strip, and the form itself is on the home page
@@ -374,7 +374,7 @@ export function GetInTouch({ className, note }: { className?: string; note?: Rea
         <div className="on-navy flex flex-col gap-6 bg-[var(--color-panel)] px-6 py-7 md:flex-row md:items-center md:justify-between md:gap-12 md:px-10 md:py-9">
           <p className="max-w-3xl text-[1.0625rem] font-medium leading-relaxed text-white [text-wrap:pretty] md:text-[1.1875rem]">{GET_IN_TOUCH}</p>
           <Button href="/#contact" variant="white" className="shrink-0 self-start md:self-auto">
-            Get in touch
+            {OFFER.cta}
           </Button>
         </div>
         {note && <p className="mt-4 max-w-4xl text-sm leading-relaxed text-[var(--color-ink-soft)]">{note}</p>}

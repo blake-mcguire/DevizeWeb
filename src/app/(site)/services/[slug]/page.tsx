@@ -8,6 +8,7 @@ import { ArrowLink, Container, DotList, Eyebrow, GetInTouch, H2, NumberBand, Sec
 import { ServiceSample } from "@/components/service-samples";
 import { cn } from "@/lib/cn";
 import { SERVICE_PAGES, servicePageBySlug, type ServiceItem } from "@/lib/services";
+import { OFFER } from "@/lib/offer-copy";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -58,7 +59,7 @@ function Check() {
 const NUMBER_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 
 /**
- * One route, seven pages: why it matters, numbers where the claim bank has one that fits,
+ * One route, seven pages: the bottleneck each removes, why it matters, numbers where the claim bank has one that fits,
  * what we do, how it runs and what we need. These are parts of one plan, not things to buy,
  * so no price prints and no page offers the other six as a row to choose from (Blake, 5 Nov
  * 2026). All seven end on the same small close. Each page has its own heads and its own
@@ -98,10 +99,11 @@ export default async function ServicePageRoute({ params }: Props) {
               <h1 className="reveal mt-3 font-[family-name:var(--font-display)] text-[clamp(2.25rem,11vw,2.625rem)] leading-[1.05] text-white md:text-[3.5rem]">{page.name}</h1>
             </div>
             <div className="min-w-0">
+              <p className="mb-3 text-[0.9375rem] font-bold leading-snug text-[var(--color-lilac)]">{page.constraint}</p>
               <p className="text-[1.375rem] font-extrabold leading-snug tracking-[-0.025em] text-white [text-wrap:balance] md:text-[1.75rem]">{page.pitchHead}</p>
               <p className="mt-4 leading-relaxed text-white/90">{page.pitch}</p>
               <ArrowLink href="/#contact" tone="light" className="mt-7">
-                Get in touch
+                {OFFER.cta}
               </ArrowLink>
             </div>
           </div>

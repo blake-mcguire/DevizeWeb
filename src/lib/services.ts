@@ -52,8 +52,12 @@ export type ServiceItem = {
 
 export type ServiceStep = { when: string; items: string[] };
 
-/** Blake's three stages, in his order. Same titles as HOW_WE_DO_IT in src/lib/offer-copy.ts. */
-export const STAGES = ["Clicks", "Conversion", "The Flywheel"] as const;
+/**
+ * The three front-office stages these pages sit under (Blake, 5 Nov). Since the 30 Nov
+ * repositioning they no longer match HOW_WE_DO_IT in src/lib/offer-copy.ts: that is now
+ * Map, Deconstrain, Scale, and these are the front-office workflows on /what-we-do.
+ */
+export const STAGES = ["Getting found", "Answering and booking", "Following up"] as const;
 export type Stage = (typeof STAGES)[number];
 
 export type ServiceSampleKind = "lead-log" | "search-sheet" | "ad-phones" | "old-addresses" | "call-script" | "list-check";
@@ -68,6 +72,11 @@ export type ServicePage = {
   description: string;
   /** The small line above the name, and the group it sits in on /what-we-do. */
   stage: Stage;
+  /**
+   * The bottleneck this piece removes, in the theory-of-constraints framing the site uses
+   * since 30 Nov 2026. Prints above the pitch on the page's hero.
+   */
+  constraint: string;
   pitchHead: string;
   pitch: string;
   band?: { items: { count: string; label: string }[]; basis: string };
@@ -148,9 +157,10 @@ const seo: ServicePage = {
   name: SEO_REVIEWS.name,
   title: "SEO and Review Management",
   description: `What SEO and review management covers in a Devize plan: ${SEO_REVIEWS.list}, with your listing in your name.`,
-  stage: "Clicks",
+  stage: "Getting found",
+  constraint: "The bottleneck: not enough of the right work coming in.",
   pitchHead: "We do four jobs every month, and your report shows each one.",
-  pitch: "You can check the posts and replies on your own listing, and the report says where to find each fix.",
+  pitch: "Review requests go out after every job on their own, so asking never depends on someone remembering. You can check the posts and replies on your own listing, and the report says where to find each fix.",
   // Claim bank B1 and B4. Each trade's own numbers, each with its basis.
   band: {
     items: [
@@ -219,7 +229,8 @@ const lsa: ServicePage = {
   name: ADS.lsa.name,
   title: ADS.lsa.name,
   description: `You pay Google per valid lead in your own account, and we go through and mark every lead. Ad spend is paid directly to the platform.`,
-  stage: "Clicks",
+  stage: "Getting found",
+  constraint: "The bottleneck: not enough of the right work coming in.",
   pitchHead: "You pay Google per lead, and we go through every one.",
   pitch: "It all runs in your own account, under a monthly spending limit you set.",
   // Claim bank B6. "Paid listing" is what the scan saw: it doesn't say which ad product.
@@ -305,7 +316,8 @@ const search: ServicePage = {
   name: ADS.search.name,
   title: ADS.search.name,
   description: `New ad copy, search reviews, a Friday check-in and a one-page report every month, in your own account. Ad spend is paid directly to the platform.`,
-  stage: "Clicks",
+  stage: "Getting found",
+  constraint: "The bottleneck: not enough of the right work coming in.",
   pitchHead: "We go after the searches closest to a booked job and block the ones that waste money.",
   pitch: "We work out with you where the budget goes, and we write the copy.",
   // Claim bank A6. Search counts for a metro, never quoted as a town's count. They say
@@ -421,7 +433,8 @@ const meta: ServicePage = {
   name: ADS.meta.name,
   title: ADS.meta.name,
   description: `New ad variations and audience reviews every month, with your real work in the photos, in your own ad account. Ad spend is paid directly to the platform.`,
-  stage: "Clicks",
+  stage: "Getting found",
+  constraint: "The bottleneck: not enough of the right work coming in.",
   pitchHead: "Get known before the AC quits.",
   pitch: "These ads run in your own ad account and put your name in front of nearby households.",
   why: {
@@ -494,7 +507,8 @@ const rebuild: ServicePage = {
   name: REBUILD.name,
   title: REBUILD.name,
   description: `A new site in accounts you own, with your old links redirected, your email records carried over and your facts matched to your Google listing.`,
-  stage: "Conversion",
+  stage: "Answering and booking",
+  constraint: "The bottleneck: a website that loses people before they call.",
   pitchHead: "You get a new website in accounts you own.",
   pitch: "This goes in a plan when the site you have is broken or doesn't work on a phone. The new site keeps running whether or not you keep working with us.",
   why: {
@@ -619,9 +633,10 @@ const voice: ServicePage = {
   title: VOICE.name,
   description:
     "After-hours and overflow calls get an answer instead of voicemail. It tells callers it's an AI, never decides how serious something is, takes a message or hands off to your on-call person.",
-  stage: "Conversion",
+  stage: "Answering and booking",
+  constraint: "The bottleneck: calls nobody is free to answer.",
   pitchHead: "It answers your calls, says it's an AI and gets you the message.",
-  pitch: "After-hours and overflow calls get an answer instead of voicemail, because a paid click at 7pm still needs one.",
+  pitch: "After-hours and overflow calls get an answer instead of voicemail, so the phone stops capping how much work you can take on.",
   why: {
     head: "People don't stop searching at 5.",
     body: [
@@ -719,9 +734,10 @@ const sms: ServicePage = {
   title: SMS.name,
   description:
     "A follow-up system that texts past clients who opted in. We check the list before the first text goes out.",
-  stage: "The Flywheel",
+  stage: "Following up",
+  constraint: "The bottleneck: follow-up that depends on someone remembering.",
   pitchHead: "You earned these clients once. Stay in touch with the ones who said yes.",
-  pitch: "We set up a follow-up system that texts past clients who opted in.",
+  pitch: "We set up a follow-up system that texts past clients who opted in, so staying in touch runs without anyone on your team having to remember it.",
   why: {
     head: "An old invoice isn't permission.",
     body: [

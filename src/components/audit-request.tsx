@@ -4,7 +4,7 @@ import { AuditForm } from "@/components/audit-form";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import gate from "@/lib/launch-gate.json";
-import { EMAIL } from "@/lib/offer-copy";
+import { EMAIL, OFFER } from "@/lib/offer-copy";
 
 /**
  * Whether the site offers its contact form. It follows the launch gate:
@@ -14,8 +14,8 @@ import { EMAIL } from "@/lib/offer-copy";
  */
 export const LEAD_FORM_LIVE: boolean = gate.leadFormReachesPerson === true;
 
-const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent("Getting in touch")}&body=${encodeURIComponent(
-  "Business name:\nTown:\n"
+const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent(OFFER.name)}&body=${encodeURIComponent(
+  "Business name:\nWhat you do:\nWhere the work gets stuck:\n"
 )}`;
 
 /**
@@ -37,14 +37,14 @@ export function AuditRequest(props: ComponentProps<typeof AuditForm>) {
           Write to us
         </h3>
         <p className="mt-3 text-[var(--color-ink-soft)] leading-relaxed">
-          Send your business name and your town to{" "}
+          Tell us your business name, what you do and where the work gets stuck, at{" "}
           <a
             href={`mailto:${EMAIL}`}
             className="text-[var(--color-ink)] underline underline-offset-4 decoration-[var(--color-ink)]/30 hover:decoration-[var(--color-ink)]"
           >
             {EMAIL}
           </a>
-          , and we&apos;ll write back with what we find.
+          , and we&apos;ll set up a time to walk through it.
         </p>
         <div className="mt-6">
           <Button href={MAILTO} native size="lg" className="w-full sm:w-auto">

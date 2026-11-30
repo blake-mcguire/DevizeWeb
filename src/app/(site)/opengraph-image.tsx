@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
  * The share image for the marketing pages. It lives in (site) so that the root
  * image, which the /a/ prospect pages inherit, stays as it was.
  */
-export const alt = "Devize: Convert clicks into clients without adding headcount.";
+export const alt = "Devize: Scale your service business without adding headcount.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -27,10 +27,10 @@ export default async function Image() {
         <div style={{ fontSize: 40, fontWeight: 600, letterSpacing: "-0.02em" }}>devize</div>
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.03, letterSpacing: "-0.035em", maxWidth: 1000 }}>
-            Convert clicks into clients without adding headcount.
+            Scale your service business without adding headcount.
           </div>
           <div style={{ fontSize: 28, color: "rgba(255,255,255,0.72)", fontWeight: 400 }}>
-            SEO, reviews and ads for local service businesses.
+            AI transformation and automation for service-based businesses.
           </div>
         </div>
       </div>

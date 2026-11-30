@@ -1,5 +1,5 @@
-import { Crumb, TradeArrow, TradeClose } from "@/components/industries/shared";
-import { ArrowLink, Eyebrow, Findings, H2, H3, PageHero, SearchChips, Section, citer, type Source } from "@/components/page-parts";
+import { Crumb, TradeArrow, TradeClose, WorkflowMap } from "@/components/industries/shared";
+import { ArrowLink, Eyebrow, H2, H3, PageHero, SearchChips, Section, citer, type Source } from "@/components/page-parts";
 import { S } from "@/lib/industries";
 import { SEO_REVIEWS } from "@/lib/menu";
 
@@ -20,26 +20,6 @@ const EVENING = [
   { time: "7:30pm", text: "Someone else's truck is in the driveway." },
 ];
 
-// Claim bank D1, D4 and D5, HVAC only. Recounted 5 Nov. These don't hold for dental, and
-// the dental numbers don't hold here. Never say why a listing came up.
-const FINDINGS = [
-  {
-    count: "37%",
-    title: "Shops with fewer reviews still reach the top three.",
-    detail: "When the searcher is 1 to 2 miles away, shops with 100 to 229 reviews reached the top three 37% of the time in Houston and 25% in Dallas. In dental it's 3 to 4%.",
-  },
-  {
-    count: "41%",
-    title: "Shops at 4.9 stars or better show up more than shops at 4.4 to 4.7.",
-    detail: "When the searcher is 1 to 2 miles away, they reached the top three 41% of the time in Houston and 33% in Dallas, against 14% and 13% at 4.4 to 4.7.",
-  },
-  {
-    count: "82%",
-    title: "Listings marked open 24 hours hold most of the top spots at night.",
-    detail: "They held 82% of top-three spots at 9pm in Houston, against 38% in the morning.",
-  },
-];
-
 export default function HvacPage() {
   return (
     <>
@@ -51,6 +31,8 @@ export default function HvacPage() {
       >
         <TradeArrow />
       </PageHero>
+
+      <WorkflowMap slug="hvac" noun="an HVAC company" />
 
       <Section>
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
@@ -97,15 +79,6 @@ export default function HvacPage() {
             <SearchChips className="mt-5" searches={["ac replacement cost", "new hvac system quote", "hvac maintenance plan"]} />
           </div>
         </div>
-      </Section>
-
-      <Section>
-        <Findings
-          eyebrow="What our HVAC scans show"
-          title="HVAC numbers look nothing like dental numbers."
-          items={FINDINGS}
-          basis="From our own phone searches from set spots: morning scans in Houston (12 October 2026) and Dallas (16 October 2026), and the 9pm scan in Houston (Friday 18 September 2026) against that Houston morning. Each figure compares different shops at the time of the scan. Distances are approximate where a shop hides its address. The Houston 14% rests on only 44 results."
-        />
       </Section>
 
       <Section band>

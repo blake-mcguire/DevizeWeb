@@ -1,4 +1,4 @@
-import { Crumb, TradeArrow, TradeClose } from "@/components/industries/shared";
+import { Crumb, TradeArrow, TradeClose, WorkflowMap } from "@/components/industries/shared";
 import { ArrowLink, Eyebrow, H2, H3, PageHero, Section, citer, type Source } from "@/components/page-parts";
 import { S } from "@/lib/industries";
 import { SEO_REVIEWS } from "@/lib/menu";
@@ -45,6 +45,8 @@ export default function PlumbingPage() {
       >
         <TradeArrow />
       </PageHero>
+
+      <WorkflowMap slug="plumbing-companies" noun="a plumbing company" />
 
       <Section>
         <Eyebrow>Four jobs</Eyebrow>
