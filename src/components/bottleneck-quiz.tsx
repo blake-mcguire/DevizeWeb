@@ -121,9 +121,13 @@ function BookingStep({ leadId, email, fit }: { leadId: string | null; email: str
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // Bold pass 30 Nov 2026 (DRAFT, for Blake): tightened, and Blake named as the caller (as in
+  // QUIZ_CONSENT). The process is unchanged: the owner picks a window, Blake calls in it to set a
+  // time, then sends a calendar invite, and the Map itself is a phone call, not a video meeting.
+  // 1 Dec 2026 (Blake): the call is the fuller picture after this quick read.
   const intro = fit
-    ? `It's a phone call, not a video meeting. We walk through how work moves through your business, confirm the constraint and show you what fixing it would take. It's free, and if there's nothing worth fixing, we'll tell you.`
-    : `We usually start with businesses of five or more people, but tell us when to call and we'll say honestly whether we can help yet.`;
+    ? `It's a free phone call, not a video meeting, and it goes further than this quick read. We walk through how work moves through your business, check what your answers pointed to, and show you what automating it would take. If there's nothing worth fixing, we'll say so.`
+    : `We usually start with businesses of five or more people. Tell us when to call anyway, and we'll tell you straight whether we can help yet.`;
 
   async function choose(choice: string) {
     if (!leadId) return;
@@ -154,7 +158,7 @@ function BookingStep({ leadId, email, fit }: { leadId: string | null; email: str
     booking = (
       <p className="mt-6 rounded-lg border-l-4 border-[var(--color-brand)] bg-white p-5 leading-relaxed text-[var(--color-ink)]">
         <span className="font-bold">Got it: {slot.charAt(0).toLowerCase() + slot.slice(1)}.</span>{" "}
-        {`We'll call the number you gave us then to set a time, and send the calendar invite to ${email}.`}
+        {`Blake will call the number you gave us then to set a time, and send the calendar invite to ${email}.`}
       </p>
     );
   } else {
@@ -162,7 +166,7 @@ function BookingStep({ leadId, email, fit }: { leadId: string | null; email: str
       <>
         <p className="mt-6 font-bold text-[var(--color-ink)]">When&apos;s a good time to call you?</p>
         <p className="mt-1 leading-relaxed text-[var(--color-ink-soft)]">
-          {`We'll call to set a time for your ${OFFER.name}, then send a calendar invite to ${email}.`}
+          {`Pick a window. Blake will call you in it to set a time for your ${OFFER.name}, then send the calendar invite to ${email}.`}
         </p>
         <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {CALL_SLOTS.map((choice) => (
@@ -189,12 +193,12 @@ function BookingStep({ leadId, email, fit }: { leadId: string | null; email: str
 
   return (
     <div id="book" className="mt-10 scroll-mt-28 rounded-2xl bg-white p-6 md:p-8">
-      <h3 className="text-[1.5rem] font-extrabold tracking-[-0.025em] text-[var(--color-ink)]">Get your free {OFFER.name}</h3>
+      <h3 className="text-[1.5rem] font-extrabold tracking-[-0.025em] text-[var(--color-ink)]">Book your free {OFFER.name}</h3>
       <p className="mt-3 max-w-2xl leading-relaxed text-[var(--color-ink-soft)]">{intro}</p>
       {booking}
       <p className="mt-5 text-sm text-[var(--color-ink-muted)]">
         This result is a quick read from your answers, not a measurement. Rather email?{" "}
-        <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(`${OFFER.name} call`)}`} className={LINK}>
+        <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(`Free ${OFFER.name}`)}`} className={LINK}>
           {EMAIL}
         </a>
       </p>
@@ -285,7 +289,8 @@ export function BottleneckQuiz() {
     return (
       <div aria-live="polite">
         <p className="text-[1.0625rem] font-bold text-[var(--color-brand)]">
-          Your constraint · {CATEGORIES[score.category].name}
+          {/* 1 Dec 2026 (Blake): no "constraint" or "bottleneck" in what the owner reads. */}
+          Where you&apos;re held up · {CATEGORIES[score.category].name}
         </p>
         <h2 ref={heading} tabIndex={-1} className="mt-2 font-[family-name:var(--font-display)] text-[2.125rem] leading-[1.06] text-[var(--color-ink)] outline-none md:text-[2.75rem]">
           {c.name}.
@@ -294,7 +299,7 @@ export function BottleneckQuiz() {
           href="#book"
           className="mt-5 inline-flex h-12 items-center justify-center rounded-full bg-[var(--color-panel)] px-6 font-bold text-white transition-colors hover:bg-[#4A17A3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] focus-visible:ring-offset-2"
         >
-          Get your free {OFFER.name}
+          Book your free {OFFER.name}
         </a>
 
         {score.reasons.length > 0 && (
@@ -308,18 +313,21 @@ export function BottleneckQuiz() {
           </ul>
         )}
 
+        {/* Bold pass 30 Nov 2026 (DRAFT, for Blake): the result's headings are rewritten from here
+            down; the three card titles ("What we'd map" and so on) are locked and unchanged. */}
         <div className="mt-8 rounded-lg border-l-4 border-[var(--color-brand)] bg-white p-5 md:p-6">
-          <p className="font-bold text-[var(--color-ink)]">If nothing changes</p>
+          <p className="font-bold text-[var(--color-ink)]">What it&apos;s costing you</p>
           <p className="mt-1.5 leading-relaxed text-[var(--color-ink-soft)]">{c.cost}</p>
-          <p className="mt-4 font-bold text-[var(--color-ink)]">If it&apos;s fixed</p>
+          <p className="mt-4 font-bold text-[var(--color-ink)]">What fixing it gets you</p>
           <p className="mt-1.5 leading-relaxed text-[var(--color-ink-soft)]">{bridge(score)}</p>
         </div>
 
         <div className="mt-10">
           <h3 className="text-[1.375rem] font-extrabold tracking-[-0.025em] text-[var(--color-ink)]">{USUAL_FIXES.title}</h3>
+          {/* Three fixes since the 30 Nov copy pass: "Do it yourself" takes the full row, the other two share the next. */}
           <ul className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
             {USUAL_FIXES.items.map((item) => (
-              <li key={item.title} className="rounded-lg border border-[var(--color-border)] bg-white p-5">
+              <li key={item.title} className="rounded-lg border border-[var(--color-border)] bg-white p-5 md:first:col-span-2">
                 <p className="font-bold text-[var(--color-ink)]">{item.title}</p>
                 <p className="mt-1.5 text-[0.95rem] leading-relaxed text-[var(--color-ink-soft)]">{item.body}</p>
               </li>
@@ -328,45 +336,37 @@ export function BottleneckQuiz() {
         </div>
 
         <div className="mt-10">
-          <h3 className="text-[1.375rem] font-extrabold tracking-[-0.025em] text-[var(--color-ink)]">Your course of attack</h3>
+          <h3 className="text-[1.375rem] font-extrabold tracking-[-0.025em] text-[var(--color-ink)]">{`Your course of attack for fixing ${c.name.toLowerCase()}`}</h3>
           <p className="mt-2 leading-relaxed text-[var(--color-ink-soft)]">{USUAL_FIXES.ours}</p>
           <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
-            <Card step="1" title="What we'd advise">
-              {c.advise}
+            <Card step="1" title="What we'd map">
+              {c.map}
             </Card>
-            <Card step="2" title="What we'd build" dark>
+            <Card step="2" title="What we'd automate" dark>
               {c.build}
             </Card>
-            <Card step="3" title="What we'd measure">
+            <Card step="3" title="How we'd know it worked">
               {c.measure}
             </Card>
           </div>
-          {c.service && (
-            <p className="mt-4 text-[0.95rem] text-[var(--color-ink-soft)]">
-              More on this:{" "}
-              <Link href={c.service.href} className={LINK}>
-                {c.service.label}
-              </Link>
-            </p>
-          )}
         </div>
 
         <div className="mt-10 border-y border-[var(--color-border)] py-7">
-          <p className="font-bold text-[var(--color-ink)]">Your roadmap, roughly</p>
+          <p className="font-bold text-[var(--color-ink)]">The order we&apos;d go in</p>
           <ol className="mt-3 space-y-2 text-[var(--color-ink-soft)]">
             <li>
-              <span className="font-bold text-[var(--color-ink)]">1.</span> Measure where the hours and the leaks really are, for two weeks.
+              <span className="font-bold text-[var(--color-ink)]">1.</span> {"Two weeks of measuring, to confirm where the hours and the leaks really are."}
             </li>
             <li>
-              <span className="font-bold text-[var(--color-ink)]">2.</span> Fix {c.name.toLowerCase()}.
+              <span className="font-bold text-[var(--color-ink)]">2.</span> {`Fix ${c.name.toLowerCase()}, with a before number and a target.`}
             </li>
             {nextUp && (
               <li>
-                <span className="font-bold text-[var(--color-ink)]">3.</span> Then {nextUp.name.toLowerCase()}, the next constraint in line.
+                <span className="font-bold text-[var(--color-ink)]">3.</span> {`Then ${nextUp.name.toLowerCase()}, next in line from your answers.`}
               </li>
             )}
             <li>
-              <span className="font-bold text-[var(--color-ink)]">{nextUp ? "4." : "3."}</span> Measure again, and take on whatever is holding you back next.
+              <span className="font-bold text-[var(--color-ink)]">{nextUp ? "4." : "3."}</span> {"Keep measuring, and go after whatever takes its place."}
             </li>
           </ol>
         </div>
@@ -504,10 +504,12 @@ export function BottleneckQuiz() {
     return (
       <div>
         {progress}
+        {/* Bold pass 30 Nov 2026 (DRAFT, for Blake): the result shows on the next screen rather than
+            being sent, so the heading asks who it's for. */}
         <h2 ref={heading} tabIndex={-1} className={HEADING}>
-          Your course of attack is ready. Where should we send it?
+          Your course of attack is ready. Who&apos;s it for?
         </h2>
-        <p className="mt-2 text-[var(--color-ink-soft)]">You&apos;ll see it on the next screen: what we&apos;d advise, what we&apos;d build and what we&apos;d measure.</p>
+        <p className="mt-2 text-[var(--color-ink-soft)]">{"It's on the next screen: what we'd map, what we'd automate and how we'd know it worked."}</p>
         <form onSubmit={submit} className="mt-6 space-y-4">
           <label className="block text-sm font-bold text-[var(--color-ink)]">
             Your name

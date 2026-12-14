@@ -199,7 +199,7 @@ test("a call time is stored beside the lead and texts who to call, when, and whe
   const lines = calls[0].body.text.split("\n");
   assert.equal(lines[0], "Call Test Owner, Acme Air: tomorrow morning");
   assert.equal(lines[1], "+15128675309");
-  assert.equal(lines.at(-1), "Set a time for the Bottleneck Map, then send the invite to owner@example.com.");
+  assert.equal(lines.at(-1), "Set a time for the diagnostic mapping call, then send the invite to owner@example.com.");
 });
 
 test("a call time for a lead that doesn't exist, or a time we don't offer, texts nobody", async () => {

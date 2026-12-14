@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Eyebrow, GetInTouch, H2, H3, PageHero, Section } from "@/components/page-parts";
+import { AdsFinePrint, Eyebrow, GetInTouch, H2, H3, PageHero, Section } from "@/components/page-parts";
 import { SampleMap, SampleMapLegend, SampleTag, WhoCameUpTable } from "@/components/sections/sample-audit";
 import { cn } from "@/lib/cn";
 import { MARKS } from "@/lib/marks";
@@ -213,7 +213,8 @@ export default function SampleAuditPage() {
         </div>
       </Section>
 
-      <GetInTouch />
+      {/* 1 Dec 2026: Google's notices print here, not in the site-wide footer. */}
+      <GetInTouch note={<AdsFinePrint />} />
     </>
   );
 }

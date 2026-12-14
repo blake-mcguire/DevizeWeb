@@ -6,6 +6,13 @@ import { HOW_WE_DO_IT } from "@/lib/offer-copy";
  * into the next one's notch, because each feeds the next. Drawn for Devize. The words
  * are in the SVG and the image's label, and every page that shows the ring also prints
  * the stages as real text beside it.
+ *
+ * `turn` (degrees, clockwise) redraws the ring turned, rather than rotating the drawing, so every
+ * label stays upright wherever it ends up: a label flips direction only as it passes 3 or 9
+ * o'clock, where it runs vertically (Blake, 30 Nov 2026: the home page's "How we do it" turns the
+ * wheel as the steps scroll by). `active` lights one stage and dims the rest; `pointer` draws the
+ * marker at the top that the active stage turns to. `active` can fall between two stages (2.4):
+ * each stage is lit by how close it is, so the light moves smoothly with the turn.
  */
 
 const CX = 260;
@@ -26,56 +33,56 @@ function at(radius: number, deg: number) {
 /** Light to dark around the ring, one stop per segment edge. */
 const SHADES = ["#A87CF7", "#8A55EE", "#6A2BE0", "#5420C0", "#4316A0", "#2A0E7A", "#1E0A5C"];
 
-/** One segment per stage, the first centred at the top, clockwise. */
-const SEGMENTS = HOW_WE_DO_IT.map((_, i, all) => {
-  const span = 360 / all.length;
-  const from = -90 - span / 2 + i * span;
-  const to = from + span;
-  const mid = ((((from + to) / 2) % 360) + 360) % 360;
-  // Labels on the top half read clockwise; the rest read the other way, so none is upside down.
-  const top = mid > 180 || mid === 0;
-  const shade = (k: number) => SHADES[Math.min(SHADES.length - 1, Math.round((k * (SHADES.length - 1)) / all.length))];
-  return { from, to, top, c0: shade(i), c1: shade(i + 1) };
-}).map((s, i) => {
-  const start = s.from - TIP / 2 + GAP / 2;
-  const notch = s.from + TIP / 2 + GAP / 2;
-  const end = s.to - TIP / 2 - GAP / 2;
-  const tip = s.to + TIP / 2 - GAP / 2;
-  const d = [
-    `M ${at(OUTER, start)}`,
-    `A ${OUTER} ${OUTER} 0 0 1 ${at(OUTER, end)}`,
-    `L ${at(MID, tip)}`,
-    `L ${at(INNER, end)}`,
-    `A ${INNER} ${INNER} 0 0 0 ${at(INNER, start)}`,
-    `L ${at(MID, notch)}`,
-    "Z",
-  ].join(" ");
-  // The label runs clockwise over the top and the other way under it, so it never reads upside down.
-  const label = s.top
-    ? `M ${at(MID - CAP, s.from)} A ${MID - CAP} ${MID - CAP} 0 0 1 ${at(MID - CAP, s.to)}`
-    : `M ${at(MID + CAP, s.to)} A ${MID + CAP} ${MID + CAP} 0 0 0 ${at(MID + CAP, s.from)}`;
-  return { ...s, d, label, id: `flywheel-${i}` };
-});
+/** One segment per stage, the first centred at the top (before `turn`), clockwise. */
+function segments(count: number, turn: number) {
+  const span = 360 / count;
+  const shade = (k: number) => SHADES[Math.min(SHADES.length - 1, Math.round((k * (SHADES.length - 1)) / count))];
+  return Array.from({ length: count }, (_, i) => {
+    const from = -90 - span / 2 + i * span + turn;
+    const to = from + span;
+    const mid = ((((from + to) / 2) % 360) + 360) % 360;
+    // Labels on the top half read clockwise; the rest read the other way, so none is upside down.
+    const top = mid > 180 || mid === 0;
+    const start = from - TIP / 2 + GAP / 2;
+    const notch = from + TIP / 2 + GAP / 2;
+    const end = to - TIP / 2 - GAP / 2;
+    const tip = to + TIP / 2 - GAP / 2;
+    const d = [
+      `M ${at(OUTER, start)}`,
+      `A ${OUTER} ${OUTER} 0 0 1 ${at(OUTER, end)}`,
+      `L ${at(MID, tip)}`,
+      `L ${at(INNER, end)}`,
+      `A ${INNER} ${INNER} 0 0 0 ${at(INNER, start)}`,
+      `L ${at(MID, notch)}`,
+      "Z",
+    ].join(" ");
+    const label = top
+      ? `M ${at(MID - CAP, from)} A ${MID - CAP} ${MID - CAP} 0 0 1 ${at(MID - CAP, to)}`
+      : `M ${at(MID + CAP, to)} A ${MID + CAP} ${MID + CAP} 0 0 0 ${at(MID + CAP, from)}`;
+    return { d, label, id: `flywheel-${i}`, c0: shade(i), c1: shade(i + 1) };
+  });
+}
 
-export function Flywheel({ className }: { className?: string }) {
+export function Flywheel({ className, turn = 0, active, pointer = false }: { className?: string; turn?: number; active?: number; pointer?: boolean }) {
   const stages = HOW_WE_DO_IT.map((s) => s.title);
+  const segs = segments(stages.length, turn);
   return (
     <figure className={cn("mx-auto w-full max-w-[34rem]", className)}>
       <svg
         viewBox="0 0 520 520"
         role="img"
         aria-label={`A ring of ${stages.length} stages, turning clockwise, each feeding the next: ${stages.join(", ")}. In the middle: scale without headcount.`}
-        className="block h-auto w-full"
+        className="block h-auto w-full overflow-visible"
         style={{ fontFamily: "var(--font-inter), ui-sans-serif, sans-serif" }}
       >
         <defs>
-          {SEGMENTS.map((s) => (
+          {segs.map((s) => (
             <linearGradient key={s.id} id={`${s.id}-fill`} x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stopColor={s.c0} />
               <stop offset="1" stopColor={s.c1} />
             </linearGradient>
           ))}
-          {SEGMENTS.map((s) => (
+          {segs.map((s) => (
             <path key={s.id} id={s.id} d={s.label} />
           ))}
         </defs>
@@ -83,17 +90,19 @@ export function Flywheel({ className }: { className?: string }) {
         <circle cx={CX} cy={CY} r={254} fill="none" stroke="var(--color-brand)" strokeOpacity="0.28" strokeWidth="1.5" strokeDasharray="2 9" strokeLinecap="round" />
         <circle cx={CX} cy={CY} r={INNER - 16} fill="none" stroke="var(--color-brand)" strokeOpacity="0.18" strokeWidth="1.5" />
 
-        {SEGMENTS.map((s) => (
-          <path key={s.id} d={s.d} fill={`url(#${s.id}-fill)`} />
+        {segs.map((s, i) => (
+          <g key={s.id} style={{ opacity: active === undefined ? 1 : 0.32 + 0.68 * Math.max(0, 1 - Math.abs(active - i)) }}>
+            <path d={s.d} fill={`url(#${s.id}-fill)`} />
+            <text fill="#fff" fontSize={segs.length > 3 ? 21 : 26} fontWeight="800" letterSpacing="2.4" textAnchor="middle">
+              <textPath href={`#${s.id}`} startOffset="50%">
+                {stages[i].toUpperCase()}
+              </textPath>
+            </text>
+          </g>
         ))}
 
-        {SEGMENTS.map((s, i) => (
-          <text key={s.id} fill="#fff" fontSize={SEGMENTS.length > 3 ? 21 : 26} fontWeight="800" letterSpacing="2.4" textAnchor="middle">
-            <textPath href={`#${s.id}`} startOffset="50%">
-              {stages[i].toUpperCase()}
-            </textPath>
-          </text>
-        ))}
+        {/* The marker the active stage turns to, just outside the ring at the top. */}
+        {pointer && <path d={`M ${CX - 13} 0 L ${CX + 13} 0 L ${CX} 18 Z`} fill="var(--color-brand)" />}
 
         <text textAnchor="middle" fill="var(--color-ink)" fontSize="42" fontWeight="800" letterSpacing="-1.5">
           <tspan x={CX} y={CY - 24}>Scale</tspan>

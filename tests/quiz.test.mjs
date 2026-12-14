@@ -83,7 +83,7 @@ test("every constraint has its full course of attack, in the right category", ()
       const c = CONSTRAINTS[id];
       assert.equal(c.id, id);
       assert.equal(c.category, category);
-      for (const field of ["symptom", "cost", "advise", "build", "measure", "payoff"]) assert.ok(c[field].length > 10, `${id}.${field}`);
+      for (const field of ["symptom", "cost", "map", "build", "measure", "payoff"]) assert.ok(c[field].length > 10, `${id}.${field}`);
     }
   }
   assert.equal(Object.keys(CONSTRAINTS).length, SUBS_BY_CATEGORY.growth.length + SUBS_BY_CATEGORY.operations.length);
@@ -166,7 +166,7 @@ test("no mismatch when the cross-checks agree with the owner's branch", () => {
 test("the confirmation ties the constraint to the owner's outcome", () => {
   const s = scoreQuiz({ ...growth, outcome: pick("outcome", OUTCOMES[1].label), focusGrowth: focus("focusGrowth", "followup"), followUp: pick("followUp", "We don't really follow up") });
   assert.equal(confirmation(s), "So it sounds like, if we could fix follow-up, you could step back from the day-to-day. Is that right?");
-  assert.equal(bridge(s), "Fixing follow-up wins back work you've already paid to get. That's how you step back from the day-to-day.");
+  assert.equal(bridge(s), "Fixing follow-up turns the leads and quotes you already have into booked work. That's how you step back from the day-to-day.");
 });
 
 test("a pick after 'not quite' wins, can cross categories, and clears the mismatch", () => {
@@ -298,7 +298,7 @@ test("the call-time text says who to call and when, and where the invite goes", 
   assert.deepEqual(lead, { name: "Test Owner", tel: "+15128675309", email: "owner@example.com", constraint: "Lead flow" });
   assert.equal(
     callTimeAlertText("As soon as possible today", ID, lead),
-    "Call Test Owner: as soon as possible today\n+15128675309\nConstraint: Lead flow\nSet a time for the Bottleneck Map, then send the invite to owner@example.com.",
+    "Call Test Owner: as soon as possible today\n+15128675309\nConstraint: Lead flow\nSet a time for the diagnostic mapping call, then send the invite to owner@example.com.",
   );
   assert.match(callTimeAlertText("Later this week", ID, null), /^A quiz lead wants a call later this week\.\nquiz-leads\/20261130T182551Z/);
   assert.equal(leadContact({ name: "x" }), null);

@@ -14,7 +14,7 @@
  *   6. The confirmation: "So it sounds like, if we could fix X, you could Y. Is that right?"
  *      If not, the owner picks the constraint from the top candidates.
  *   7. Contact, then the pitch: the constraint, its cost, the course of attack (what we'd
- *      advise, what we'd build, what we'd measure), how fixing it gets them to their outcome,
+ *      map, what we'd automate, what we'd measure), how fixing it gets them to their outcome,
  *      and the next constraint in line.
  *
  * The constraint list is our own synthesis of how service businesses get stuck: the split
@@ -67,19 +67,25 @@ export type Constraint = {
   symptom: string;
   /** What it costs if nothing changes. Our reasoning, not a measurement. */
   cost: string;
-  /** The course of attack, in three parts: what we'd advise, build and measure. */
-  advise: string;
+  /**
+   * The course of attack, in three parts: what we'd map, what we'd automate (build) and what
+   * we'd measure. Never advice on how to run the business: we know workflows and automation,
+   * and the owner knows their business (Blake, 30 Nov 2026).
+   */
+  map: string;
   build: string;
   measure: string;
   /** Finishes "Fixing <name> …", and leads into the owner's outcome. */
   payoff: string;
-  service?: { href: string; label: string };
 };
 
-const SEO = { href: "/services/seo-and-review-management", label: "SEO and Review Management" };
-const VOICE = { href: "/services/ai-voice-receptionist", label: "AI Voice Receptionist" };
-const SMS = { href: "/services/lead-nurture-sms", label: "Lead Nurture SMS" };
-
+/**
+ * Bold pass 30 Nov 2026 (DRAFT, for Blake): every `cost`, `build`, `measure` and `payoff` below is
+ * rewritten. `cost` is now a moment from the owner's week, `build` says what runs without anyone
+ * remembering, `measure` names the before-and-after number, and `payoff` says what the owner gets.
+ * `name`, `symptom` (an answer label) and `map` are unchanged. No numbers, no advice on pricing,
+ * selling or managing: the AI disclosure ("says it's an AI") and "opted in" stay where they were.
+ */
 export const CONSTRAINTS: Record<SubId, Constraint> = {
   // ---- Marketing and sales: getting and winning the work --------------------------------
   leadflow: {
@@ -87,82 +93,80 @@ export const CONSTRAINTS: Record<SubId, Constraint> = {
     category: "growth",
     name: "Lead flow",
     symptom: "Not enough of the right leads coming in",
-    cost: "You're paying for a team with room to spare, and without a predictable flow of leads every slow week comes as a surprise.",
-    advise: "Find out which channels actually book jobs, put more into those and cut the rest. Most owners can't say which channel paid for itself last month.",
-    build: "Tracking on every call and form, so each booked job traces back to where it came from, and the getting-found work (your Google listing, reviews and ads) aimed at the jobs you want most.",
-    measure: "Booked jobs a week, and the cost of each booked job by channel.",
-    payoff: "fills the schedule with the work you actually want",
-    service: SEO,
+    cost: "You're paying a full team to wait for the phone. Every slow week is a surprise, and every busy one is luck.",
+    map: "Where every call and form comes from, and which ones turn into booked jobs, so each channel's cost per booked job is on one page.",
+    build: "Every call and form tracked to where it came from, so you can see which channels book jobs and which just cost money. Then the work that gets you found, your Google listing, reviews and ads, pointed at the jobs you want most.",
+    measure: "Booked jobs a week, and what each one cost you, by channel.",
+    payoff: "keeps the schedule full of the jobs you want, not just whatever calls",
   },
   speed: {
     id: "speed",
     category: "growth",
     name: "Speed to lead",
     symptom: "Calls and enquiries slip through before we reply",
-    cost: "Many people contact more than one business and go with whoever answers first, so a slow reply hands the job to someone else.",
-    advise: "Set a standard: every call answered or returned within minutes, and every enquiry replied to within the hour.",
-    build: "An AI receptionist for overflow and after-hours calls that says it's an AI, and instant replies to web and text enquiries that ask the right questions and book the visit.",
-    measure: "Missed calls, and minutes from enquiry to first reply.",
-    payoff: "turns the calls and clicks you already get into booked jobs",
-    service: VOICE,
+    // Copy pass 30 Nov 2026 (DRAFT, for Blake): "a competitor", not "someone else".
+    // Bold pass 30 Nov 2026 (DRAFT, for Blake): the unsourced "many people contact more than one
+    // business" came out; the moment itself (the next name on the list) carries it now.
+    cost: "The person you didn't answer didn't wait. They called the next name on the list, and that business got the job.",
+    map: "Every call and enquiry from the first ring or click to the first reply, including after hours and while everyone's out on a job.",
+    build: "An AI receptionist that picks up overflow and after-hours calls and says it's an AI, plus instant replies to web forms and texts that ask the right questions and book the visit.",
+    measure: "Missed calls a week, and minutes from first ring to first reply.",
+    payoff: "gets you to the customer before your competitor does",
   },
   followup: {
     id: "followup",
     category: "growth",
     name: "Follow-up",
     symptom: "Leads and quotes go cold because nobody follows up",
-    cost: "Leads you paid to get and quotes you took the time to write go cold, and they go to whoever follows up.",
-    advise: "Decide how long every lead and open quote gets followed up, how often, and what each message says.",
-    build: "Every lead and open quote followed up on schedule until there's a yes or a no, without anyone having to remember.",
-    measure: "Leads and quotes followed up to an answer, and jobs won from follow-up.",
-    payoff: "wins back work you've already paid to get",
-    service: SMS,
+    cost: "You paid for the lead. You drove out and wrote the quote. Then nobody called back, and the job went to whoever did.",
+    map: "What happens to each lead and open quote after the first contact: who follows up, when, and where it stops.",
+    build: "Every lead and open quote followed up on schedule until there's a yes or a no. Nobody has to remember to do it.",
+    measure: "How many leads and quotes reach a yes or a no, and how many jobs follow-up wins.",
+    payoff: "turns the leads and quotes you already have into booked work",
   },
   closing: {
     id: "closing",
     category: "growth",
     name: "Closing quotes",
     symptom: "Quotes go out but don't turn into jobs",
-    cost: "Every quote that doesn't close is a visit, a drive and an evening of writing that paid nothing.",
-    advise: "Give every quote options instead of one price, send it before you leave the driveway, and agree what happens on day 2, 5 and 10 if there's no answer.",
-    build: "Quotes drafted from visit notes and photos the same day, laid out as options, and followed up on schedule until there's an answer.",
-    measure: "Close rate, and days from visit to quote.",
-    payoff: "turns more of your visits into paid work",
+    cost: "Every quote that doesn't close cost you a drive, a visit and an evening at the kitchen table, and paid you nothing.",
+    map: "Every quote from the visit to a yes or no: how long it takes to write, how long it waits, and when it's followed up.",
+    build: "Quotes drafted the same day from the visit's notes and photos, in your format, for you to check and send, then followed up on schedule until there's an answer.",
+    measure: "Close rate, and days from the visit to a quote in the customer's hands.",
+    payoff: "turns more of your visits into paid work instead of free estimates",
   },
   offer: {
     id: "offer",
     category: "growth",
     name: "Offer and pricing",
     symptom: "We lose too many jobs on price",
-    cost: "Competing on price means more work for less margin, and that makes every other constraint worse.",
-    advise: "Package what you do so it's compared on value, not on your hourly rate: tiered options, a guarantee, and a maintenance or membership plan only you offer.",
-    build: "Quotes that lead with options and plans, and a system that offers the plan to every customer after the job.",
-    measure: "Average ticket, margin per job, and plan sign-ups.",
-    payoff: "makes every job worth more",
+    cost: "When price decides the job, you either walk away from it or do it for less. Either way, you work more for the same money, and every other problem gets worse.",
+    map: "Every quote from the visit to a yes or no, with the reason each lost job was lost, so price can be told apart from speed or follow-up.",
+    build: "Same-day quotes built from your own price book, showing the options you already sell, and the reason for every lost job recorded, so you can see whether it was really price.",
+    measure: "Close rate, average ticket, and the real reason each lost job was lost.",
+    payoff: "wins more jobs without cutting your price",
   },
   reputation: {
     id: "reputation",
     category: "growth",
     name: "Reviews and referrals",
     symptom: "Not enough reviews or referrals",
-    cost: "People read your reviews before they call, and a thin or stale profile sends them to the business that looks busier.",
-    advise: "Ask every customer the same way, at the moment they're happiest, and make referring you easy.",
-    build: "Review requests sent after every job, replies drafted for you to approve, and a referral ask built into follow-up.",
-    measure: "New reviews a month, and jobs from referrals.",
-    payoff: "makes more of the people who find you choose you",
-    service: SEO,
+    cost: "Before anyone calls, they read your reviews. A thin or stale profile sends them to the business down the street that looks busier, even if you do better work.",
+    map: "When and how customers are asked for a review or a referral today, and how many of them ever are.",
+    build: "A review request after every job, replies drafted for you to approve, and a referral ask built into your follow-up, so happy customers actually say so.",
+    measure: "New reviews each month, and jobs that came from a referral.",
+    payoff: "turns the good work you already do into the reason people pick you",
   },
   retention: {
     id: "retention",
     category: "growth",
     name: "Repeat customers",
     symptom: "Customers use us once and we never hear from them again",
-    cost: "Winning a new customer usually costs more than keeping one, so every customer who drifts away has to be paid for again.",
-    advise: "Decide what every customer should hear from you each year, and offer a plan that gives them a reason to come back.",
-    build: "Reminders, maintenance offers and check-ins that go out on their own to customers who opted in.",
-    measure: "Repeat-customer rate, and revenue from past customers.",
-    payoff: "earns more from customers you already have",
-    service: SMS,
+    cost: "They hired you once. Then they never heard from you, so the next job went to whoever reached out first, and you're paying to replace a customer you already had.",
+    map: "What a customer hears from you after the job, and how many come back, by service.",
+    build: "Reminders, maintenance offers and check-ins that go out on their own, on time, to every customer who opted in.",
+    measure: "How many customers come back, and the revenue they bring.",
+    payoff: "turns more of your finished jobs into the next one",
   },
 
   // ---- Operations and systems: delivering without the owner in the middle -------------
@@ -171,88 +175,89 @@ export const CONSTRAINTS: Record<SubId, Constraint> = {
     category: "operations",
     name: "Owner dependency",
     symptom: "Too much runs through me",
-    cost: "The business can only move as fast as you can answer, and a week off means everything waits.",
-    advise: "Write down which decisions need you and which don't, with clear limits, and hand the rest to roles rather than people.",
-    build: "Approvals that follow your rules happen on their own, your team's everyday questions get answered from your own playbook, and only real exceptions reach your phone.",
-    measure: "Decisions waiting on you each week, and your hours in the day-to-day.",
-    payoff: "means decisions stop waiting on you",
+    // Copy pass 30 Nov 2026 (DRAFT, for Blake): ends on the owner's agency, the site's second reason.
+    cost: "Every question, approval and decision waits for you. A week off means a week of texts. You're not running the business. It's running you.",
+    map: "Every decision and question that reaches you in a week, who asked, and how long the work waited for your answer.",
+    build: "Approvals that follow your rules happen without you. Your team's everyday questions get answered from your own playbook. Only the real exceptions reach your phone.",
+    measure: "Decisions waiting on you each week, and the hours you spend in the day-to-day.",
+    payoff: "takes you out of the middle of every decision",
   },
   process: {
     id: "process",
     category: "operations",
     name: "Undocumented processes",
     symptom: "How we do things lives in people's heads",
-    cost: "Quality depends on who's working that day, and every new hire learns by shadowing someone who could be doing the work.",
-    advise: "Write down how your core jobs are done, step by step, starting with the ones that go wrong most often.",
-    build: "Your processes turned into checklists and an AI assistant your team can ask on the job, so the right way is the easy way.",
-    measure: "Callbacks and rework, and how long until a new hire works unsupervised.",
-    payoff: "makes the work consistent without you watching it",
+    cost: "The job gets done right when the right person is on it. Every new hire learns by shadowing someone who should be working, and when someone good leaves, the know-how walks out with them.",
+    map: "How your core jobs are actually done, step by step, by the people who do them, and where they go wrong.",
+    build: "How your best people do the job, turned into checklists and an AI assistant your team can ask on the job. The right way becomes the easy way.",
+    measure: "Callbacks and rework, and weeks until a new hire works on their own.",
+    payoff: "gets the job done your way, whether or not you're there",
   },
   scheduling: {
     id: "scheduling",
     category: "operations",
     name: "Scheduling and dispatch",
     symptom: "The schedule is constant chaos",
-    cost: "Crews drive past each other, gaps go unfilled, and someone spends the day on the phone rearranging it.",
-    advise: "Set clear rules for job length, territory and priority, so the schedule isn't rebuilt by hand every morning.",
-    build: "Jobs booked into the right slot by type and area, changes sent to the team and the customer automatically, and cancellations refilled from a waitlist.",
-    measure: "Jobs per person per day, and drive time.",
-    payoff: "fits more paid work into the same team's week",
+    cost: "Crews drive past each other. A cancellation leaves a hole nobody fills. Someone spends all day on the phone moving jobs around, and some days that someone is you.",
+    map: "How a job gets onto the schedule and every change after that: who moves it, how often, and the drive time it adds.",
+    build: "Jobs booked into the right slot by type and area, every change sent to the crew and the customer on its own, and cancellations refilled from a waitlist.",
+    measure: "Jobs per person per day, and drive time between them.",
+    payoff: "fits more paid work into the same week, with the same team",
   },
   hiring: {
     id: "hiring",
     category: "operations",
     name: "Hiring and training",
     symptom: "We can't find or train good people fast enough",
-    cost: "Growth stops at the size of your team, and every new hire takes months before they pay for themselves.",
-    advise: "Define each role by what it delivers and write the training down, so you can hire for attitude and train the skill.",
-    build: "AI job aids that let newer team members handle work that used to take years of experience, and recruiting follow-up that runs on its own.",
-    measure: "Time to hire, and time until a new hire works unsupervised.",
-    payoff: "lets the people you can hire do more of the skilled work",
+    cost: "Your growth stops at the size of your team. Every job you turn away goes to a competitor, and every new hire takes months to pull their weight.",
+    map: "The tasks a new hire can't do yet, how long each one takes to learn, and whose time the training uses.",
+    build: "AI job aids that put your senior people's know-how in a newer hire's pocket, and recruiting follow-up that runs on its own.",
+    measure: "Days to hire, and weeks until a new hire works on their own.",
+    payoff: "lets the people you can hire do work that used to take years to learn",
   },
   admin: {
     id: "admin",
     category: "operations",
     name: "Admin and data entry",
     symptom: "We're buried in admin and typing the same thing twice",
-    cost: "Skilled people spend paid hours copying details between systems, and mistakes creep in at every copy.",
-    advise: "Pick one place each piece of information lives, and stop entering anything twice.",
-    build: "Your tools connected, so a job's details flow from the call to the schedule to the invoice without anyone retyping them.",
-    measure: "Hours a week on admin, by role.",
-    payoff: "gives your team back the hours they spend typing",
+    cost: "You're paying skilled people to copy and paste. The same details get typed again and again, and every copy is another chance to get it wrong.",
+    map: "Every place a job's details get typed, by whom, and how many minutes each copy takes.",
+    build: "Your tools connected, so a job's details flow from the first call to the schedule to the invoice, typed once.",
+    measure: "Hours a week on admin, by role, before and after.",
+    payoff: "gives your team back the hours they spend typing, for work that pays",
   },
   cash: {
     id: "cash",
     category: "operations",
     name: "Invoicing and cash flow",
     symptom: "We're slow to invoice and slower to get paid",
-    cost: "You've done the work and bought the parts, but the money sits in unbilled jobs and overdue invoices.",
-    advise: "Set one rule for when a job is finished and invoiced, and take payment on the spot wherever you can.",
-    build: "Finished jobs become invoices with a payment link the same day, and overdue ones get reminders without anyone chasing.",
-    measure: "Days from job done to paid, and the overdue total.",
-    payoff: "turns finished work into cash faster",
+    cost: "You did the work and paid for the parts. Now your money sits in unbilled jobs and overdue invoices, and you're the one chasing it.",
+    map: "Each job from finished to invoiced to paid: who does each step, and how long it waits in between.",
+    build: "Every finished job becomes an invoice with a payment link the same day. Overdue ones get reminders without anyone picking up the phone.",
+    measure: "Days from job done to money in the bank, and the overdue total.",
+    payoff: "gets you paid for work you've already done, without the chasing",
   },
   visibility: {
     id: "visibility",
     category: "operations",
     name: "Visibility on the numbers",
     symptom: "I don't know my numbers until it's too late",
-    cost: "Without weekly numbers you find problems after they've cost you, and you can't tell what's working.",
-    advise: "Pick the five numbers that tell you how the week went, and look at them every Monday.",
-    build: "A weekly scorecard built from your own systems and sent to your phone, with no one compiling it.",
-    measure: "Whether last week's numbers are in front of you on Monday morning.",
-    payoff: "lets you run the business from the numbers instead of from the job site",
+    cost: "You find out about a bad month after it's over. By then it's cost you, and you still can't tell which part of the business caused it.",
+    map: "Where your numbers live today, who pulls them together, and how many days late they arrive.",
+    build: "A weekly scorecard pulled from your own systems and sent to your phone every Monday. Nobody spends Friday afternoon building it.",
+    measure: "Whether last week's numbers are on your phone by Monday morning.",
+    payoff: "shows you a problem the week it starts, not the month after",
   },
   communication: {
     id: "communication",
     category: "operations",
     name: "Customer updates",
     symptom: "Customers keep calling to ask what's happening",
-    cost: "Every \"when will you be here?\" call takes someone off real work, and customers left wondering are the ones who complain.",
-    advise: "Decide what a customer should hear at each stage of a job, before they have to ask.",
-    build: "Confirmations, on-the-way texts and job updates that go out on their own, so customers know what's happening without calling.",
-    measure: "Status calls coming in each week.",
-    payoff: "frees your phones and your people for real work",
+    cost: "Every \"when will you be here?\" call pulls someone off real work, and the customer left wondering is the one who complains.",
+    map: "Every call a customer makes to ask what's happening, at which stage of the job, and who stops work to answer it.",
+    build: "Confirmations, on-the-way texts and job updates that go out on their own. Customers know what's happening before they think to call.",
+    measure: "Status calls coming in each week, before and after.",
+    payoff: "clears the phones so your people can do the work customers pay for",
   },
 };
 
@@ -640,26 +645,38 @@ export function direction(answers: QuizAnswers): { title: string; body: string[]
   const branch = branchOf(answers) ?? "operations";
   const focusId = branch === "growth" ? "focusGrowth" : "focusOps";
   const focus = question(focusId).options[answers[focusId]];
+  // Bold pass 30 Nov 2026 (DRAFT, for Blake): the title plays back what the owner said, and the
+  // last line pushes on their guess (cause, not symptom) before the diagnostic questions.
   return {
-    title: "Here's where we're heading.",
+    title: "Here's what you told us.",
     body: [
       `You want to ${outcome.phrase}.`,
       focus
-        ? `And you think what's in the way is: "${focus.label.charAt(0).toLowerCase()}${focus.label.slice(1)}."`
-        : `And you think what's in the way is ${CATEGORIES[branch].short}.`,
-      "The thing that hurts most isn't always the thing holding you back. A business only moves as fast as its slowest step, so the next few questions check where that step really is.",
+        ? `And you think what's stopping you is: "${focus.label.charAt(0).toLowerCase()}${focus.label.slice(1)}."`
+        : `And you think what's stopping you is ${CATEGORIES[branch].short}.`,
+      // Copy pass 30 Nov 2026 (DRAFT, for Blake): tightened, same meaning.
+      "Could be. But the thing that hurts most isn't always the thing holding you back. The next few questions find the one step everything else waits on, so we go after the cause, not the symptom.",
     ],
   };
 }
 
-/** The usual fixes, and why they stall. Shown on every result, before our approach. */
+/**
+ * The usual fixes, and why they stall. Shown on every result, before our approach.
+ * Copy pass 30 Nov 2026 (DRAFT, for Blake): "Do it yourself" added first, because it's the fix
+ * most owners reach for and the one that costs them the business they meant to own; `ours` now
+ * ends the way the home hero does (found and automated as you grow).
+ * Bold pass 30 Nov 2026 (DRAFT, for Blake): each fix now ends on the moment it fails, "Do it
+ * yourself" names what it costs the owner (the reason they went out on their own), and `ours`
+ * opens on the contrast with a demo.
+ */
 export const USUAL_FIXES = {
-  title: "Why the usual fixes don't stick",
+  title: "Three fixes that don't stick",
   items: [
-    { title: "Hire someone", body: "It adds a salary and someone to manage, and as you grow the same step jams again." },
-    { title: "Buy an AI tool", body: "It adds another login, chosen from a demo rather than from where your work actually waits, so it rarely gets used." },
+    { title: "Do it yourself", body: "Free on paper. It costs your evenings, your weekends and the reason you went into business for yourself, and the business still can't run a week without you." },
+    { title: "Hire someone", body: "A salary, someone else to manage, and months before they're up to speed. Then you grow, and the same step jams again." },
+    { title: "Buy an AI tool", body: "Another login, picked from a demo instead of from where your work actually waits. A few months later, nobody opens it." },
   ],
-  ours: "We start from your numbers. We advise you on what to change, build the automation at the step that's holding you back, then measure it and move to the next one.",
+  ours: "We start from your numbers, not a demo. We map the workflow, automate the one step holding it back, measure it before and after, and move to the next. The measuring keeps running, so each new hold-up gets found and automated as you grow, instead of landing back on your desk.",
 } as const;
 
 /** The plain-text summary of a result, for an email. */

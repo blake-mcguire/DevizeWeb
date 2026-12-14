@@ -78,7 +78,15 @@ export type Industry = {
   metaDescription: string;
   /** The carousel card's line: this trade's own bad moment. */
   hook: string;
-  /** The card's short line, which fades out. Cut down from the trade page's own opening. */
+  /**
+   * The card's short line, which fades out. Cut down from the trade page's own opening.
+   * Copy pass 30 Nov 2026 (DRAFT, for Blake): the dental, law, walk-in, vet and plumbing lines
+   * now point at the call nobody gets to and the hours it takes, from each trade's own workflow
+   * below, instead of listings and reviews. The bar-rule clause on law stays word for word.
+   * Bold pass 30 Nov 2026 (DRAFT, for Blake): every `hook` and `line` rewritten so each card ends
+   * on who gets the job when nobody answers, or the hours the desk loses. The workflow steps and
+   * notes below are unchanged, and so is law's bar-rule clause.
+   */
   line: string;
   /** One search someone types in that moment. */
   search: string;
@@ -102,10 +110,10 @@ export const INDUSTRIES: Industry[] = [
     name: "HVAC",
     title: "HVAC Companies",
     metaDescription:
-      "Where work gets stuck in an HVAC company, from the after-hours call to the maintenance plan, what AI can take on at each step, and the Texas license number rule.",
-    hook: "The AC quit after you went home.",
+      "Where work gets stuck in an HVAC company, from the after-hours call to the maintenance plan, and what AI can take on at each step.",
+    hook: "The AC quit after you went home. Someone else picked up.",
     line:
-      "Nobody looks for AC repair on a nice day. They look when the house is hot, and they keep calling until someone picks up.",
+      "Nobody shops for AC repair on a nice day. They call when the house is hot and keep dialling until somebody answers. That somebody gets the job.",
     search: "ac not cooling",
     compared: true,
     workflow: [
@@ -121,10 +129,10 @@ export const INDUSTRIES: Industry[] = [
     name: "Dental Clinics",
     title: "Dental Clinics",
     metaDescription:
-      "Where work gets stuck in a dental practice, from intake and insurance checks to recall, what AI can take on at each step, and the privacy work that comes first.",
-    hook: "One patient has a toothache at 7am, and a new family is looking on Saturday.",
+      "Where work gets stuck in a dental practice, from intake and insurance checks to recall, and what AI can take on at each step.",
+    hook: "A toothache at 7am. A new family looking on Saturday.",
     line:
-      "The first needs to be seen today. The second checks that you take their insurance and reads your reviews before calling.",
+      "One needs to be seen today. One needs to know you take their plan. Both call while your front desk is checking someone in.",
     search: "emergency dentist near me",
     compared: true,
     workflow: [
@@ -141,10 +149,10 @@ export const INDUSTRIES: Industry[] = [
     name: "Law Firms",
     title: "Law Firms",
     metaDescription:
-      "Where work gets stuck in a law firm, from first contact to client updates, what AI can take on at each step, and what we need from you before anything goes live.",
-    hook: "Some of your callers will never tell anyone they called.",
+      "Where work gets stuck in a law firm, from first contact to client updates, and what AI can take on at each step.",
+    hook: "They call once, quietly, and rarely leave a message.",
     line:
-      "People find a lawyer quietly, whether it's a DUI at 2am, a custody order or a will they've put off for years, and bar rules limit what your ads and review replies can say.",
+      "A DUI at 2am, or a will put off for years. Miss that one call and the next firm on the list gets it. And bar rules limit what your ads and review replies can say.",
     search: "dui lawyer near me",
     compared: false,
     workflow: [
@@ -161,10 +169,10 @@ export const INDUSTRIES: Industry[] = [
     name: "Walk-In Clinics",
     title: "Walk-In Clinics",
     metaDescription:
-      "Where work gets stuck in a walk-in clinic, from \"are you open\" to follow-up, what AI can take on at each step, and the privacy work that comes first.",
-    hook: "They check if you're open, close by and take their plan.",
+      "Where work gets stuck in a walk-in clinic, from \"are you open\" to follow-up, and what AI can take on at each step.",
+    hook: "Are you open? How long's the wait? Do you take my plan?",
     line:
-      "Someone with a sore throat on a Sunday checks those facts on a phone and goes, so your listing answers before anyone reads a review.",
+      "Someone with a sore throat on a Sunday checks on a phone and goes wherever answers. Your staff answer the same three questions all day, instead of the patient at the desk.",
     search: "walk in clinic open now",
     compared: false,
     workflow: [
@@ -180,10 +188,10 @@ export const INDUSTRIES: Industry[] = [
     name: "Veterinary Clinics",
     title: "Veterinary Clinics",
     metaDescription:
-      "Where work gets stuck in a vet clinic, from the worried 9pm call to wellness reminders, what AI can take on at each step, and how to answer a review written in grief.",
-    hook: "The dog ate something at 9pm.",
+      "Where work gets stuck in a vet clinic, from the worried 9pm call to wellness reminders, and what AI can take on at each step.",
+    hook: "The dog ate something at 9pm. Who answers?",
     line:
-      "The owner is scared and on a phone. If you don't see emergencies, the kindest thing your listing can do is say where to go instead.",
+      "The owner is scared and calling now. If you see emergencies, they need to get through. If you don't, the kindest thing your phone can do is say where to go instead.",
     search: "emergency vet near me",
     compared: false,
     workflow: [
@@ -198,10 +206,10 @@ export const INDUSTRIES: Industry[] = [
     name: "Plumbing Companies",
     title: "Plumbing Companies",
     metaDescription:
-      "Where work gets stuck in a plumbing company, from the emergency call to the quote that never got followed up, what AI can take on at each step, and the Texas license number rule.",
-    hook: "Water is on the floor.",
+      "Where work gets stuck in a plumbing company, from the emergency call to the quote that never got followed up, and what AI can take on at each step.",
+    hook: "Water on the floor. Nobody waits for a callback.",
     line:
-      "A burst pipe goes to whoever answers, and a water heater quote goes to whoever looks trustworthy after a few minutes of reading.",
+      "A burst pipe goes to whoever answers first. A water heater quote waits for your evening at the kitchen table, and the customer doesn't wait with it.",
     search: "emergency plumber",
     compared: false,
     workflow: [

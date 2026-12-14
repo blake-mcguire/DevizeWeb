@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SampleDevices } from "@/components/device-frame";
 import { JsonLd } from "@/components/json-ld";
-import { ArrowLink, Container, DotList, Eyebrow, GetInTouch, H2, NumberBand, Section, Sources, citer } from "@/components/page-parts";
+import { AdsFinePrint, ArrowLink, Container, DotList, Eyebrow, GetInTouch, H2, NumberBand, Section, Sources, citer } from "@/components/page-parts";
 import { ServiceSample } from "@/components/service-samples";
 import { cn } from "@/lib/cn";
 import { SERVICE_PAGES, servicePageBySlug, type ServiceItem } from "@/lib/services";
@@ -290,7 +290,8 @@ export default async function ServicePageRoute({ params }: Props) {
         )}
       </Section>
 
-      <GetInTouch />
+      {/* 1 Dec 2026: Google's notices print here, not in the site-wide footer. */}
+      <GetInTouch note={<AdsFinePrint />} />
 
       <JsonLd data={schemaFor(page)} />
     </>

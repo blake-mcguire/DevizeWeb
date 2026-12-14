@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CaseStudies } from "@/components/case-studies";
 import { Flywheel } from "@/components/flywheel";
-import { InvestorQuotes, YcRequests } from "@/components/investors";
 import { JsonLd } from "@/components/json-ld";
-import { Eyebrow, Findings, GetInTouch, H2, H3, PageHero, Section, Sources, citer, type Source } from "@/components/page-parts";
+import { ArrowLink, Eyebrow, Findings, GetInTouch, H2, H3, PageHero, Section, Sources, citer, type Source } from "@/components/page-parts";
+import { caseStudiesFor } from "@/lib/case-studies";
 import { cn } from "@/lib/cn";
 import { INDUSTRIES } from "@/lib/industries";
 import { SEO_REVIEWS } from "@/lib/menu";
@@ -11,15 +12,16 @@ import {
   ADOPTION_BASIS,
   ECOMMERCE_BASIS,
   EMAIL,
+  ENGAGEMENT,
   HOW_WE_DO_IT,
   HOW_WE_DO_IT_HEADING,
   LABEL,
   POSITIONING,
+  QUIZ,
   THESIS_SOURCES,
   TIME_TRACKING,
-  WHAT_WE_DO_HEADER,
+  WHAT_WE_DO_HERO,
 } from "@/lib/offer-copy";
-import { SERVICE_PAGES, STAGES } from "@/lib/services";
 
 export const metadata: Metadata = {
   title: "What We Do and How It Works",
@@ -28,26 +30,44 @@ export const metadata: Metadata = {
 };
 
 // In the order the page first cites them (the numbers near the bottom). Read 30 November 2026.
-const SOURCES: Source[] = [THESIS_SOURCES.kutcher, THESIS_SOURCES.soundVentures, THESIS_SOURCES.yc, THESIS_SOURCES.ecommerce, THESIS_SOURCES.ecommerce1999, THESIS_SOURCES.aiUse, THESIS_SOURCES.mckinsey];
+// 1 Dec 2026 (Blake): the investors section came off.
+const SOURCES: Source[] = [THESIS_SOURCES.ecommerce, THESIS_SOURCES.ecommerce1999, THESIS_SOURCES.aiUse, THESIS_SOURCES.mckinsey];
 const cite = citer(SOURCES);
 
-/** Rewritten 30 Nov 2026 for the AI transformation positioning. DRAFT: for Blake to confirm. It feeds both the list and the FAQPage JSON-LD. */
+/**
+ * Rewritten 30 Nov 2026 for the AI transformation positioning. DRAFT: for Blake to confirm. It feeds both the list and the FAQPage JSON-LD.
+ * Bold pass 30 Nov 2026 (DRAFT, for Blake): every answer sharpened, and two questions added that
+ * an owner weighing this asks first (why now, and why this isn't another tool). The cancel
+ * answer is unchanged: it states the terms.
+ */
 const QUESTIONS: { q: string; a: string; sources?: Source[] }[] = [
   {
-    q: "Is this about replacing my staff?",
-    a: "No. It's about not having to hire every time the work grows. We take the repetitive part of a job off your people, so the team you have can handle more of the work that needs a person.",
+    q: "Why now, and not next year?",
+    // 1 Dec 2026: the same first mover as the home page's Why now, in work every trade has.
+    a: "Because somebody in your market will be first to put the calls, scheduling, follow-ups and paperwork on systems and take on more work without adding a hire. Every month you wait is a month you compete with that by hand. And the sooner the measuring starts, the sooner you know what to take off your plate first.",
   },
   {
-    q: "Where does AI actually fit in a service business?",
-    a: "Usually in the front office and the paperwork: answering and routing calls, intake, quotes, scheduling, follow-up, and the data entry between them. Where it goes first depends on where your work gets stuck, which is why we map it before we build anything.",
+    q: "Is this about replacing my staff?",
+    a: "No. It's about not having to hire every time the work grows. We take the repetitive part of each job off your people: the retyping, the reminders, the \"are you open?\" calls. The team you already have spends its day on the work that needs a person.",
+  },
+  {
+    q: "I've tried AI tools. Why would this be different?",
+    a: "Because we don't start from a tool. We start from your hours: where they go, and which step is holding the rest back. Then we build for that step, measure it before and after, and keep running it. A tool picked from a demo has none of that.",
+  },
+  {
+    q: "Where would AI actually fit in my business?",
+    a: "Wherever your hours pile up. For a service business that tends to be the front office and the paperwork: answering and routing calls, intake, quotes, scheduling, follow-up, and the data entry in between. Which step goes first depends on what it would return in your business, and that's why we measure before we build anything.",
   },
   {
     q: "Why not automate everything at once?",
-    a: "Because a business moves only as fast as its slowest step. Speed up any other step and the work just piles up in front of the bottleneck. We fix the constraint, measure, and then go after the next one.",
+    // 1 Dec 2026 (Blake): the one rule is what a step returns (time, revenue, better work) against
+    // what it costs; the slowest-step answer said other automation "changed nothing", which the
+    // promise doesn't hold.
+    a: "Because every build has to earn its place. We rank what's worth automating by what it returns, in time back, more revenue or better work, against what it costs. Then we build one step at a time and check each against the numbers before the next. Do it all at once and you pay for steps that return little, with no way to tell which ones worked.",
   },
   {
     q: "Do I have to change the software I use?",
-    a: "Usually not. We start from the tools you already run and connect AI to them. If something you use can't do the job, we'll say so and explain why.",
+    a: "Usually not. We start from the tools you already run and connect AI to them, so your people keep working where they work today. If something you use can't do the job, we'll tell you, and tell you why.",
   },
   {
     q: "What happens if I cancel?",
@@ -78,13 +98,42 @@ function OldAnchor({ id }: { id: string }) {
  * questions owners ask, all moved here when /services went (Blake, 5 Nov: "WE are strategic
  * marketing partners not order and go marketers"). No price prints here or on the seven
  * pages. src/lib/menu.ts is the private list. Then what we've measured and the small close.
+ *
+ * 30 Nov 2026 (Blake): one engagement (diagnose, implement, manage) instead of a list of
+ * services, and case studies in place of the specifics. The seven service pages still exist
+ * at their addresses, but nothing on the site links to them.
  */
 export default function WhatWeDoPage() {
   return (
     <>
-      <PageHero title={WHAT_WE_DO_HEADER} />
+      <PageHero title={WHAT_WE_DO_HERO.title} subhead={WHAT_WE_DO_HERO.subhead} />
 
-      <Section id="how-we-do-it">
+      <Section id="engagement">
+        {/* Old links into the services list that used to be on this page land here. */}
+        <OldAnchor id="your-plan" />
+        <OldAnchor id="menu" />
+        <OldAnchor id="tiers" />
+        <OldAnchor id="tier-1" />
+        <OldAnchor id="ads" />
+        <OldAnchor id="google-ads" />
+        <OldAnchor id="add-ons" />
+        <div className="max-w-3xl">
+          <Eyebrow>{ENGAGEMENT.eyebrow}</Eyebrow>
+          <H2 className="mt-3">{ENGAGEMENT.head}</H2>
+          <p className="mt-5 text-lg leading-relaxed text-[var(--color-ink-soft)]">{ENGAGEMENT.intro}</p>
+        </div>
+        <ol className="mt-12 grid grid-cols-1 gap-y-10 md:grid-cols-3">
+          {ENGAGEMENT.parts.map((part, i) => (
+            <li key={part.title} className={cn("min-w-0 md:px-8", i === 0 ? "md:pl-0" : "md:border-l md:border-[var(--color-border)]", i === ENGAGEMENT.parts.length - 1 && "md:pr-0")}>
+              <span className="brand-text-gradient font-[family-name:var(--font-display)] text-[2.5rem] leading-none">{i + 1}</span>
+              <H3 className="mt-3 md:text-[2rem]">{part.title}</H3>
+              <p className="mt-3 text-lg leading-relaxed text-[var(--color-ink-soft)]">{part.body}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section id="how-we-do-it" tint>
         <H2>{HOW_WE_DO_IT_HEADING}</H2>
         <div className="mt-10 grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
           <ol className="min-w-0 divide-y divide-[var(--color-border)]">
@@ -100,9 +149,13 @@ export default function WhatWeDoPage() {
             <Flywheel />
           </div>
         </div>
+        {/* Copy pass 30 Nov 2026 (DRAFT, for Blake): the quiz is the first step, so it follows the method. */}
+        <ArrowLink href={QUIZ.href} className="mt-12">
+          {QUIZ.cta}
+        </ArrowLink>
       </Section>
 
-      <Section id="how-we-work" tint>
+      <Section id="how-we-work">
         <div className="max-w-3xl">
           <Eyebrow>{TIME_TRACKING.eyebrow}</Eyebrow>
           <H2 className="mt-3">{TIME_TRACKING.head}</H2>
@@ -148,39 +201,15 @@ export default function WhatWeDoPage() {
         </figure>
       </Section>
 
-      <Section id="your-plan">
-        <OldAnchor id="menu" />
-        <OldAnchor id="tiers" />
-        <OldAnchor id="tier-1" />
-        <OldAnchor id="ads" />
-        <OldAnchor id="google-ads" />
-        <OldAnchor id="add-ons" />
-        <H2>Where we often start: the front office.</H2>
-        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-[var(--color-ink-soft)]">
-          For many service businesses the first constraint is how new work comes in: getting found, answering, booking and following up. These are the pieces we can put to work there.
-        </p>
-        <div className="mt-12 grid grid-cols-1 gap-y-10 md:grid-cols-3">
-          {STAGES.map((stage, i) => (
-            <div key={stage} className={cn("min-w-0 md:px-8", i === 0 ? "md:pl-0" : "md:border-l md:border-[var(--color-border)]", i === STAGES.length - 1 && "md:pr-0")}>
-              <H3>{stage}</H3>
-              <ul className="mt-5 space-y-3">
-                {SERVICE_PAGES.filter((page) => page.stage === stage).map((page) => (
-                  <li key={page.slug} id={page.anchor} className="scroll-mt-24">
-                    <Link href={`/services/${page.slug}`} className="font-bold leading-snug text-[var(--color-brand)] underline decoration-[var(--color-brand)]/30 underline-offset-4 hover:decoration-[var(--color-brand)]">
-                      {page.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </Section>
+      {/* Hidden until src/lib/case-studies.ts has one. */}
+      <CaseStudies tint />
 
-      <Section id="questions" narrow className="pt-0 md:pt-0">
+      {/* Straight after a white section the questions need no top padding of their own. */}
+      <Section id="questions" narrow className={caseStudiesFor().length > 0 ? undefined : "pt-0 md:pt-0"}>
         <OldAnchor id="open-to" />
         <OldAnchor id="if-you-leave" />
-        <H2>Questions you&apos;ll probably have.</H2>
+        {/* Bold pass 30 Nov 2026 (DRAFT, for Blake). */}
+        <H2>Fair questions, straight answers.</H2>
         <div className="mt-9 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
           {QUESTIONS.map((item) => (
             <details key={item.q} className="group py-5">
@@ -200,7 +229,7 @@ export default function WhatWeDoPage() {
           ))}
         </div>
         <p className="mt-8 leading-relaxed text-[var(--color-ink-soft)]">
-          Your business has its own rules:{" "}
+          How work usually moves through yours:{" "}
           {INDUSTRIES.map((i, n) => (
             <span key={i.slug}>
               <Link href={`/industries/${i.slug}`} className="underline decoration-[var(--color-ink)]/25 underline-offset-4 hover:decoration-[var(--color-ink)]">{i.name}</Link>
@@ -214,23 +243,20 @@ export default function WhatWeDoPage() {
         </div>
       </Section>
 
-      <Section id="investors">
-        <div className="max-w-3xl">
-          <Eyebrow>Who else sees it</Eyebrow>
-          <H2 className="mt-3">Investors are saying it out loud, and funding it.</H2>
-          <InvestorQuotes cite={cite} />
-          <YcRequests cite={cite} />
-        </div>
-      </Section>
-
+      {/* 1 Dec 2026 (Blake): the investors section (Kutcher, the Y Combinator requests) came off.
+          Old links to #investors land on the numbers. */}
       <Section id="measured" band>
+        <OldAnchor id="investors" />
         <Findings
           eyebrow="Why now"
           title="AI is this decade's e-commerce. Most businesses haven't moved yet."
+          // Bold pass 30 Nov 2026 (DRAFT, for Blake): the `detail` lines end on what each figure
+          // means for the reader. The figures and their basis are unchanged.
           items={[
-            { count: "17.9%", title: "of US retail sales were online in Q3 2026.", detail: "Up from under 1% in late 1999. A side channel became the way nearly a fifth of retail gets done." },
-            { count: "1 in 5", title: "US businesses use AI today.", detail: "Between 17% and 20% from December 2025 to May 2026. The other four in five aren't using it yet." },
-            { count: "Only 37%", title: "of companies in McKinsey's 2026 survey say AI has added anything to profit.", detail: "In McKinsey's 2026 survey nearly 9 in 10 used AI, and only about 6% said it made a significant difference. Using it isn't the hard part. Putting it where it pays is." },
+            { count: "17.9%", title: "of US retail sales were online in Q3 2026.", detail: "Up from under 1% in late 1999. What looked like a side channel became nearly a fifth of all retail. Service businesses are next." },
+            { count: "1 in 5", title: "US businesses use AI today.", detail: "Between 17% and 20% from December 2025 to May 2026. Four in five haven't started yet. That's the window." },
+            // 1 Dec 2026: back as part of the set, without McKinsey's "nearly 9 in 10 used AI".
+            { count: "Only 37%", title: "of companies in a 2026 survey say AI has added anything to profit.", detail: "In McKinsey's 2026 survey only about 6% said it made a significant difference. Buying AI is easy. Putting it where it pays back is the whole job." },
           ]}
           basis={
             <>

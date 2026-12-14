@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
-import { CONTACT_LINE, OFFER } from "@/lib/offer-copy";
+import { ADVERTISER_GUIDE } from "@/lib/menu";
+import { ADS_FINE_PRINT, CONTACT_LINE, OFFER } from "@/lib/offer-copy";
 
 /**
  * Small building blocks for the marketing pages. Plain server components: all the
@@ -207,6 +208,7 @@ export function PageHero({
   lead,
   imageTop = false,
   corner,
+  actionsClassName,
   children,
 }: {
   eyebrow?: ReactNode;
@@ -215,6 +217,8 @@ export function PageHero({
   lead?: ReactNode;
   /** What sits in the white corner beside the panel on a wide screen. Nothing unless a page passes it. */
   corner?: ReactNode;
+  /** Classes for the box around `children` in the panel, e.g. to hide it where `corner` takes over. */
+  actionsClassName?: string;
   /** Show the top of the image, so its busiest part sits behind the panel and not the words. */
   imageTop?: boolean;
   children?: ReactNode;
@@ -236,7 +240,7 @@ export function PageHero({
         <HeroPanel corner={corner}>
           {subhead && <p className="text-[1.375rem] font-extrabold leading-snug tracking-[-0.025em] text-white [text-wrap:balance] md:text-[1.75rem]">{subhead}</p>}
           {lead && <p className="mt-3 max-w-2xl text-white/90 leading-relaxed">{lead}</p>}
-          {children && <div className="mt-6">{children}</div>}
+          {children && <div className={cn("mt-6", actionsClassName)}>{children}</div>}
         </HeroPanel>
       )}
     </section>
@@ -356,6 +360,8 @@ export function Findings({
 /**
  * One small call to action after a page's content. Since the 30 Nov repositioning it is
  * CONTACT_LINE in src/lib/offer-copy.ts; Blake's 5 Nov audit-and-roadmap line is in git history.
+ * Bold pass 30 Nov 2026 (DRAFT, for Blake): the line itself was rewritten there, and no longer
+ * repeats the call to action, which the button beside it (and the home heading above it) says.
  */
 export const GET_IN_TOUCH = CONTACT_LINE;
 
@@ -380,6 +386,24 @@ export function GetInTouch({ className, note }: { className?: string; note?: Rea
         {note && <p className="mt-4 max-w-4xl text-sm leading-relaxed text-[var(--color-ink-soft)]">{note}</p>}
       </Container>
     </section>
+  );
+}
+
+/**
+ * Google's third-party notices (the separate management fee, Business Profile being free) and
+ * the link to Google's advertiser guide, which Google asks to be clearly visible wherever ads
+ * or listing management is sold. Since 1 Dec 2026 that's only the unlisted /services/* pages
+ * and /sample-audit, so it prints there, as the note under GetInTouch, and not in the footer.
+ */
+export function AdsFinePrint() {
+  return (
+    <>
+      {ADS_FINE_PRINT.join(" ")}{" "}
+      <a href={ADVERTISER_GUIDE.url} className="underline decoration-[var(--color-ink)]/25 underline-offset-4 hover:decoration-[var(--color-ink)]">
+        {ADVERTISER_GUIDE.label}
+      </a>
+      .
+    </>
   );
 }
 

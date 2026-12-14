@@ -38,51 +38,59 @@ export const LABEL = "AI strategy and implementation advisor";
 /** The line under the logo: the footer, the site's metadata and the share image. */
 export const TAGLINE = "AI strategy and implementation for service-based businesses.";
 
-/** The one-line positioning, used in page metadata. */
+/**
+ * The one-line positioning, used in page metadata. 1 Dec 2026 (Blake): the promise is what
+ * automation returns, in one of three ways: time back to the business, more revenue, or better
+ * work than people can do by hand. Not "bottleneck" (his word: borrowed, not ours).
+ */
 export const POSITIONING =
-  "We measure how work moves through your service business, show you where AI pays off and what to skip, and build the automation ourselves, so you can work on the business, not in it.";
+  "We map how work moves through your service business and automate what pays back the most: time back, more revenue, or better work than doing it by hand. So you can work on the business, not in it.";
 
 // ---------------------------------------------------------------------------
 // The thesis (Blake, 2026-11-30). The tailwinds behind the business. Every outside fact
 // carries a source from THESIS_SOURCES, read on 2026-11-30.
 //
-// TODO(Blake): two attributions from your brief are kept off the site on purpose:
-// - The e-commerce comparison is printed as our own view. The Kutcher remark on record
-//   (Milken Global Conference, May 2023) is about AI and going out of business; no source
-//   found has him making the e-commerce comparison.
-// - "The next billion-dollar business will be a software company masquerading as a service
-//   business" could not be traced to Alex Hormozi in any transcript or interview found.
-//   THESIS_LINE below says the idea in our own words. Send the episode and timestamp and
-//   it can go back up with his name on it.
+// The e-commerce comparison is printed as our own view.
+//
+// The software-company line (THESIS_LINE) reached Blake by word of mouth, and no transcript or
+// interview found has Alex Hormozi saying it. Blake, 30 Nov 2026: "it doesn't need to be tagged
+// as a quote... Just use it." So it's printed as our own line: no quotation marks and no name,
+// ever. Blake reworded it on 1 Dec 2026 (no billion-dollar startup thesis).
+//
+// 1 Dec 2026 (Blake): no investor quotes, funding news or startup lists. Kutcher, Sound
+// Ventures and the Y Combinator requests came off ("early 2023 jargon"; everyone knows how much
+// money is going into AI, and an owner looking at automation already believes in it).
+//
+// The AI figures stay as a set (Blake: "They all cumulatively told the story"): 1 in 5 US
+// businesses use AI (Census), only 37% of companies in McKinsey's survey say it added anything to
+// profit, 6% a significant difference. What came off is McKinsey's "nearly 9 in 10 used AI",
+// which read as contradicting 1 in 5 (a global survey vs. all US businesses).
 // ---------------------------------------------------------------------------
 
 export const THESIS_SOURCES = {
   ecommerce: { label: "U.S. Census Bureau: Quarterly Retail E-Commerce Sales, third quarter 2026 (released 19 November 2026)", url: "https://www.census.gov/retail/ecommerce.html" },
   ecommerce1999: { label: "FRED: E-Commerce Retail Sales as a Percent of Total Sales, from the fourth quarter of 1999", url: "https://fred.stlouisfed.org/series/ECOMPCTSA" },
   aiUse: { label: "U.S. Census Bureau, May 2026: AI use by businesses (Business Trends and Outlook Survey)", url: "https://www.census.gov/library/stories/2026/05/ai-use-businesses.html" },
-  kutcher: { label: "Yahoo News: Ashton Kutcher says your company will probably be 'out of business' if you're 'sleeping' on AI (Milken Global Conference, May 2023)", url: "https://news.yahoo.com/ashton-kutcher-says-company-probably-135933579.html" },
-  soundVentures: { label: "Fortune, May 2023: Ashton Kutcher's Sound Ventures launches a $240 million AI fund", url: "https://fortune.com/2023/05/03/ashton-kutcher-artificilal-intelligence-fund-sound-ventures-launch/" },
   mckinsey: { label: "McKinsey: The state of AI in 2026, On the road to ROI (survey of 1,719 participants, 4 May to 8 June 2026)", url: "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" },
-  yc: { label: "Y Combinator: Requests for Startups, Summer 2024 to Winter 2027 (choose the season at the top of the page)", url: "https://www.ycombinator.com/rfs" },
 } as const;
 
-/** Our own words for the idea in Blake's brief. Not attributed to anyone. */
-export const THESIS_LINE = "The next great service company will run like a software company.";
+/** The line from Blake's brief, as our own. Never in quotation marks, never with a name. */
+export const THESIS_LINE = "Service businesses of the future will be software companies masquerading as service companies.";
 
-/** The public numbers behind the e-commerce comparison. Each prints with its basis. */
+/** The public numbers behind the home page's band. Each prints with its basis. */
 export const ADOPTION_COUNTS: { count: string; label: string }[] = [
   { count: "1 in 5", label: "US businesses use AI today" },
-  { count: "Only 37%", label: "of companies in McKinsey's 2026 survey say AI has added anything to profit" },
+  { count: "Only 37%", label: "of companies in a 2026 survey say AI has added anything to profit" },
   { count: "6%", label: "say it has made a significant difference" },
 ];
 
 /**
- * McKinsey's 2026 State of AI: nearly 9 in 10 respondents report regular AI use, 37%
- * attribute at least some EBIT impact to it, and about 6% (its "high performers")
- * attribute 5% or more of EBIT and call the impact significant. Read 30 Nov 2026.
+ * McKinsey's 2026 State of AI: 37% attribute at least some EBIT impact to AI, and about 6% (its
+ * "high performers") attribute 5% or more of EBIT and call the impact significant. Read 30 Nov
+ * 2026. Its "nearly 9 in 10 use AI" is left out on purpose (see the note above THESIS_SOURCES).
  */
 export const IMPACT_BASIS =
-  "Profit: McKinsey's State of AI survey, 1,719 participants in 97 countries, 4 May to 8 June 2026. Nearly 9 in 10 used AI regularly; 37% attributed any EBIT impact to it, and about 6% a significant one.";
+  "Profit: McKinsey's State of AI survey, 1,719 participants in 97 countries, 4 May to 8 June 2026. 37% attributed any EBIT impact to AI, and about 6% a significant one.";
 
 export const ADOPTION_BASIS =
   `AI use: U.S. Census Bureau Business Trends and Outlook Survey, 17% to 20% of businesses from December 2025 to May 2026. ${IMPACT_BASIS}`;
@@ -91,67 +99,80 @@ export const ADOPTION_BASIS =
 export const ECOMMERCE_BASIS =
   "E-commerce share: U.S. Census Bureau, seasonally adjusted, fourth quarter 1999 and third quarter 2026.";
 
-/** The home page's numbers band (Blake, 30 Nov 2026: "skip the noise"). DRAFT. */
+/**
+ * The home page's numbers band (Blake, 30 Nov 2026: "skip the noise"). DRAFT: for Blake to
+ * confirm. Copy pass 30 Nov 2026: "how early it still is" reads off the 1-in-5 figure printed
+ * right under it, without restating any number.
+ * Bold pass 30 Nov 2026 (DRAFT, for Blake): the head contrasts the pitch with the payoff (the 37%
+ * and 6% figures under it), and the body turns the gap into the reader's opening against
+ * competitors. Still no number restated outside the band, so every figure keeps its footnote.
+ * 1 Dec 2026 (Blake): his point in place of the old head: most people have used AI to make
+ * themselves faster, but the business as a whole hasn't been wired together, and a faster person
+ * only moves the pile-up to the next hand-off. (His picture: workers are the cell's mitochondria,
+ * the business needs a brain. It's said here in plain words.) The figures under it carry the
+ * rest: 1 in 5 backs "few businesses", and 37% and 6% that using AI isn't the same as it paying.
+ * DRAFT: for Blake.
+ */
 export const NOISE = {
-  head: "Using AI is easy. Getting something back from it is not.",
-  body: "There's no shortage of AI tools, demos and promises, and most of them won't pay for themselves in your business. We start from your business, not from the tool.",
+  head: "Plenty of people use AI. Few businesses run on it.",
+  body: "Your people may already use AI to write an email or look something up faster. That makes one person quicker, not the business. The work still moves between people by hand, so when one of them speeds up, it just piles up at the next hand-off. The payoff comes when the business works as one system, with the calls, scheduling, follow-ups and paperwork connected and measured. That's what we build.",
 } as const;
 
 /**
- * The pain, in the owner's own week (copy review, 30 Nov 2026). Our reasoning about a
- * typical service business, not a claim about anyone. DRAFT: for Blake to confirm.
+ * "Sound familiar?" (Blake, 30 Nov 2026): owners go into business for freedom, and without
+ * systems the business takes it back. In order: the pain, the recognition that this is how
+ * service businesses go without systems, AI flipping it, THESIS_LINE, and what we do about it.
+ * No survey figures (the Census and Gallup lines came off at Blake's word); the list is our
+ * reasoning about a typical service business, not a claim about anyone. DRAFT: for Blake to
+ * confirm.
+ * Bold pass 30 Nov 2026 (DRAFT, for Blake): `head` is locked (Blake's words). Everything under it
+ * is rewritten as moments from the owner's week, a day off spent on texts added, and the close now
+ * names both reasons: growth without hires, and the business no longer running through the owner.
+ * The list stays free of numbers on purpose ("half the day" came out with the rest).
+ * 1 Dec 2026 (Blake: "we target many industries"): every line has to fit all six on
+ * /industries, trades, clinics and law firms alike. Out went "on a job", the quotes and "job
+ * details"; the slow reply to someone asking a price or a time is its own line now, and the
+ * lines run across the business: the front desk, the back office, the owner's week, and the
+ * last tool that didn't stick. DRAFT: for Blake.
  */
 export const PAIN = {
   eyebrow: "Sound familiar?",
-  head: "Every new job means another hire.",
+  /** The headline, with the last "business" set in bold italics (Blake, 30 Nov 2026). */
+  head: { before: "You started a business to be your own boss, and now the ", em: "business", after: " is." },
+  lead: "Everything still runs through you. Here's what that looks like:",
   items: [
-    "The phone rings while everyone is on a job, and the caller tries the next name.",
-    "Quotes get written at the kitchen table after the kids are in bed.",
-    "Your best people spend half the day typing the same details into three systems.",
-    "You've tried an AI tool or two. Nobody uses them now, and nobody can say what they paid back.",
+    "The phone rings while everyone's busy with someone else. The caller hangs up and tries the next name on the list.",
+    "Someone asks what you charge or when you can fit them in, and the answer waits until somebody has a minute.",
+    "You catch up on paperwork at the kitchen table after the kids are asleep.",
+    "Your best people burn their day typing the same details into three different systems.",
+    "You take a day off and spend it answering texts from the office.",
+    "You tried an AI tool. Nobody uses it now, and nobody can tell you what it paid back.",
   ],
-  turn: "None of that is a people problem. It's how service businesses have always grown: more work, more people. That's the part AI changes, if it goes in the right place.",
+  recognition: "It isn't you, and it isn't your people. It's what a service business turns into without systems. Every new customer takes more of your hours, then another hire, and the business moves only as fast as you do. You didn't build a business you own. You built a job you can't quit.",
+  flip: "AI changes the math. The calls, follow-ups, scheduling and paperwork that used to mean another hire can now run on systems. Systems answer at 2am, never forget a follow-up, and take on more work without another salary.",
+  close: "We build those systems into the business you already run. It keeps charging service prices, starts running like software, and stops running through you.",
 } as const;
 
-/** The first tailwind: our own reading of the e-commerce shift, with the Census numbers. */
+/**
+ * The first tailwind: our own reading of the e-commerce shift, with the Census numbers.
+ * `body` is the cited figure and prints with its footnote; `next` is our reasoning and prints
+ * after it. DRAFT: for Blake to confirm. Copy pass 30 Nov 2026: the "shops that called it a fad
+ * aren't around" guess came out (a hedged fear claim with nothing behind it), and the stakes
+ * are now the competitor who automates first, from Blake's brief.
+ * Bold pass 30 Nov 2026 (DRAFT, for Blake): `body` (the cited figure) is untouched. The title says
+ * service businesses are next, as our own reading; `next` makes the first mover concrete and ends
+ * on the customer's side of it. No forecast of anyone closing, no new number.
+ * 1 Dec 2026 (Blake): this is now the only place the first mover appears, after the evidence,
+ * and it names what the first mover gets: the customers you're too stretched to get back to.
+ * The work it lists is PAIN.flip's (calls, scheduling, follow-ups, paperwork), which every
+ * trade has, not one trade's quotes. DRAFT: for Blake.
+ */
 export const ECOMMERCE_TAILWIND = {
-  title: "E-commerce already showed us how this goes.",
-  body: "Online sales went from under 1% of US retail in 1999 to 17.9% today. We'd bet most of the shops that called it a fad aren't around to argue the point. We think AI is the same kind of shift for service businesses, and it's early.",
+  title: "Retail already went through this. Service businesses are next.",
+  body: "Online sales went from under 1% of US retail in 1999 to 17.9% today.",
+  next: "AI is that shift for service businesses, and it's early. Somebody in your market will be first to put the calls, scheduling, follow-ups and paperwork on systems, and take on more work without adding a hire. The customers you're too stretched to get back to will end up with them. Every month you wait is another month you compete with that business by hand.",
 } as const;
 
-/**
- * The second tailwind: what investors are saying and funding (Blake, 30 Nov 2026: one group,
- * as a list). Quotes are word for word from the source. Kutcher co-founded Sound Ventures
- * and was a partner there when he said it; he isn't its CEO, and he has since left to start
- * a new firm, so the attribution is dated.
- */
-export type InvestorQuote = { quote: string; who: string; role: string; when: string };
-
-export const INVESTOR_QUOTES: InvestorQuote[] = [
-  {
-    quote: "If you're a company, and you're sleeping on this, you're probably going to be out of business.",
-    who: "Ashton Kutcher",
-    role: "Co-founder, Sound Ventures",
-    when: "Milken Global Conference, May 2023",
-  },
-];
-
-/**
- * Every Y Combinator Request for Startups about AI doing service work or a company scaling
- * without headcount, newest first. Read on ycombinator.com/rfs on 30 Nov 2026, season by
- * season back to Summer 2024. The `line` is our one-sentence summary, not YC's words.
- */
-export type YcRequest = { season: string; title: string; author: string; line: string };
-
-export const YC_REQUESTS: YcRequest[] = [
-  { season: "Winter 2027", title: "The $15-an-Hour Expert", author: "Brad Flora", line: "AI that lets ordinary workers do work that used to need specialists." },
-  { season: "Summer 2026", title: "AI-Native Service Companies", author: "Gustaf Alströmer", line: "Companies that don't sell software. They sell the service, and do the work." },
-  { season: "Spring 2026", title: "AI-Native Agencies", author: "Aaron Epstein", line: "Agencies that grow without the old rule that more work means more people." },
-  { season: "Fall 2025", title: "The First 10-Person, $100B Company", author: "Aaron Epstein", line: "Small teams using AI to scale with far fewer people." },
-  { season: "Summer 2025", title: "Full-Stack AI Companies", author: "Jared Friedman", line: "Instead of selling AI to a law firm, start the firm and staff it with AI." },
-  { season: "Spring 2025", title: "Vertical AI Agents", author: "Jared Friedman", line: "Software that automates real work, like an AI medical biller or phone support agent." },
-  { season: "Summer 2024", title: "LLMs for Manual Back Office Processes", author: "Tom Blomfield", line: "Automating invoices, contracts and customer service requests." },
-];
 /**
  * TODO(Blake): clear this name before launch. "BookingOS" is already used by other
  * products: a vacation-rental product on Capterra and a German live-booking tool.
@@ -172,8 +193,64 @@ export const BOOKING_OS = "BookingOS";
 // these describe how we work, never a result, and nothing implies past clients.
 // ---------------------------------------------------------------------------
 
-export const WHAT_WE_DO_HEADER =
-  "We help service businesses do more work without hiring more people.";
+/**
+ * What We Do's opening (Blake, 30 Nov 2026): "We do one thing that is very broadly
+ * encompassing. We diagnose how AI can best benefit your business and implement and manage the
+ * systems." What we build is bespoke, so the page names the one engagement, not a menu of
+ * services; case studies (src/lib/case-studies.ts) show what it changed. The subhead is the copy
+ * pass's line (both reasons: growth without hires, and the owner's own hours). DRAFT: for Blake
+ * to confirm.
+ * Bold pass 30 Nov 2026 (DRAFT, for Blake): the title is locked; the subhead keeps both reasons
+ * and makes the owner's hours concrete (an evening).
+ */
+export const WHAT_WE_DO_HERO = {
+  title: "We diagnose how AI can best benefit your business, then implement and manage the systems.",
+  subhead: "So the business grows without another hire, or another one of your evenings.",
+} as const;
+
+/**
+ * The "What We Do" links in the header menu and the footer (30 Nov 2026): parts of the What We
+ * Do page and the quiz, in place of the seven service pages, which are unlisted now. Add a
+ * "Case studies" link (/what-we-do#case-studies) once the first one is in src/lib/case-studies.ts.
+ */
+export const WHAT_WE_DO_LINKS = [
+  { href: "/what-we-do#engagement", label: "Diagnose, implement, manage" },
+  { href: "/what-we-do#how-we-do-it", label: "How we do it" },
+  // 1 Dec 2026: one label per anchor; the home page links here as "How we track the time".
+  { href: "/what-we-do#how-we-work", label: "How we track the time" },
+  { href: "/bottleneck", label: "Get your Personalized AI Roadmap" },
+];
+
+/**
+ * The one engagement, in three parts (Blake, 30 Nov 2026). The five steps in HOW_WE_DO_IT are
+ * how each part is done: Diagnose is Measure, Map and Roadmap; Implement is Build; Manage is
+ * Repeat, plus running what we built. DRAFT: for Blake to confirm.
+ * Bold pass 30 Nov 2026 (DRAFT, for Blake): the intro says why there's no menu in one line and
+ * that we don't leave after the build; each part now ends on what it means for the owner.
+ * 1 Dec 2026 (Blake): "No two businesses are the same, however they do have commonalities." And
+ * the ladder in, each with one name: the free Personalized AI Roadmap (the three-minute quiz, a
+ * quick diagnostic), then the free diagnostic mapping call for the fuller picture (the sales
+ * call), then the engagement.
+ */
+export const ENGAGEMENT = {
+  eyebrow: "One engagement, start to finish",
+  head: "Diagnose. Implement. Manage.",
+  intro: "There's no menu of services. No two businesses are the same, even if most share the same kinds of work, so what we build is made for yours. How we work never changes: three parts, one engagement, and we don't leave after the build.",
+  parts: [
+    {
+      title: "Diagnose",
+      body: "We measure where every hour in the business goes, map how work moves from first call to paid invoice, and rank what's worth automating by what it returns. Before any of that, the free Personalized AI Roadmap gives you a quick first read, and a free diagnostic mapping call goes further.",
+    },
+    {
+      title: "Implement",
+      body: "We build one step at a time into the tools you already run, connect it, and train your people on it. Every step starts with a before number and a target, so nobody has to take our word for it.",
+    },
+    {
+      title: "Manage",
+      body: "We run and maintain what we build, keep measuring, and take on the next step as soon as the numbers point to it. The systems keep getting better, and you're not the one babysitting them.",
+    },
+  ],
+} as const;
 
 export const HOW_WE_DO_IT_HEADING = "How we do it";
 
@@ -186,32 +263,46 @@ export const HOW_WE_DO_IT_HEADING = "How we do it";
  * an author of the idea). Outside names appear only beside data we cite: statistics, the
  * investor quote and the Y Combinator requests. The titles also label the ring in flywheel.tsx, so
  * keep them to one short word each.
+ *
+ * Copy pass 30 Nov 2026 (DRAFT, for Blake): "often for the first time" and "Often it's the
+ * owner" came out, because "often" reads as experience with clients we don't have. Map now
+ * ends on the owner's time, and Repeat on the hire it saves.
+ *
+ * Bold pass 30 Nov 2026 (DRAFT, for Blake): titles unchanged (they label the flywheel). Subs and
+ * bodies rewritten: Measure counts the owner in, Map names the owner as the constraint when
+ * everything waits on them, Roadmap and Build end on proof, Repeat on the hire it heads off.
+ *
+ * 1 Dec 2026 (Blake): no "bottleneck" or "constraint". The promise is what a step returns: time
+ * back, more revenue, or better work than by hand. Map shows where the time goes and where work
+ * waits; Roadmap ranks by return against cost (the one rule, everywhere); Repeat checks each step
+ * delivered. The paid Roadmap says it's built on measured hours, so it isn't mistaken for the
+ * free Personalized AI Roadmap, which is built on quiz answers.
  */
 export const HOW_WE_DO_IT: { title: string; sub: string; body: string }[] = [
   {
     title: "Measure",
-    sub: "Where every hour goes",
-    body: "For two weeks, everyone on your team logs what they worked on in a quick daily check-in, and we pull the timestamps your tools already keep: calls, calendar, jobs, quotes and invoices. AI sorts it all into tasks, so you see the hours by person and by task, often for the first time.",
+    sub: "Every hour, accounted for",
+    body: "For two weeks, everyone in the business, you included, logs what they worked on in a quick daily check-in. We pull the timestamps your tools already keep: calls, calendar, jobs, quotes and invoices. AI sorts all of it into tasks, so you see your week in hours, by person and by task.",
   },
   {
     title: "Map",
-    sub: "Find the constraint",
-    body: "We draw how a job moves from the first call to the final invoice and lay those hours over it. The constraint is where hours pile up and work waits. Often it's the owner, doing something nobody else does, like writing every quote or making the ads.",
+    sub: "See where the time goes",
+    body: "We draw how work moves through the business, from the first call to the paid invoice, and lay those hours on top. You see where the time goes and where work sits waiting. If every schedule change, every approval and every follow-up waits for you, the business is waiting on you. Not your effort. Your hours.",
   },
   {
     title: "Roadmap",
-    sub: "Decide what's worth doing",
-    body: "Every opportunity gets ranked on the hours it would free and what those hours are worth, against what it costs to build and run. You get a roadmap: what we'd do first, what comes after, and what to skip.",
+    sub: "What to automate, in order",
+    body: "Every step we could automate gets ranked by what it would return, in time back, more revenue or better work than doing it by hand, against what it costs to build and run. That's your full roadmap, built on measured hours instead of quiz answers: what we'd automate first, what comes next, and what isn't worth the money.",
   },
   {
     title: "Build",
-    sub: "One step at a time",
-    body: "We build one step, connect it to the tools you already use and train the people who'll use it. Each step starts with a number, the hours it takes today, and a target.",
+    sub: "One step, done properly",
+    body: "We build one step, wire it into the tools you already use and train the people who'll use it. Every step starts with two numbers: where it stands today, and the target.",
   },
   {
     title: "Repeat",
-    sub: "Then the next one",
-    body: "The tracking keeps running. Once a step is live, we check the hours actually came down, and whatever now takes the most time becomes the next step on the roadmap.",
+    sub: "Then the next step",
+    body: "The tracking keeps running. Once a step is live, we check it delivered what the roadmap said it would. Then whatever would return the most now becomes the next step, so as you grow, the next hold-up gets found before the only answer left is another hire.",
   },
 ];
 
@@ -221,24 +312,29 @@ export const HOW_WE_DO_IT: { title: string; sub: string; body: string }[] = [
  * the "never" list all have to be true of the first engagement. The example is invented
  * and says so on the page.
  */
+// Bold pass 30 Nov 2026 (DRAFT, for Blake): eyebrow, head, intro, panels, caption and note
+// rewritten. The facts are the same: two weeks, a daily check-in of a minute or two, the
+// timestamps in your own tools, and the "never" list unchanged in substance. The example's
+// numbers are unchanged and it still says it's invented.
 export const TIME_TRACKING = {
-  eyebrow: "How we find the constraint",
-  head: "We measure where the hours go before we automate anything.",
-  intro: "Owners usually know something is slow. They rarely know how many hours it takes, or whose. So the first thing we build is a picture of the week.",
+  eyebrow: "Before we build anything",
+  head: "Two weeks. Every hour. Then we know where to start.",
+  // Copy pass 30 Nov 2026 (DRAFT, for Blake): second person, and the owner's own hours named.
+  intro: "You already know something is slow. What you don't have is the number: how many hours it eats, and whose. Including yours. So before we automate anything, we build a picture of your week.",
   parts: [
-    { title: "What we track", body: "Hours by person and by task: answering calls, quoting, scheduling, paperwork, marketing, follow-up. Plus how long work waits between steps." },
-    { title: "How we track it", body: "A daily check-in that takes a minute or two, and the timestamps already sitting in your phone system, calendar, job software and invoices. AI sorts both into the same list of tasks." },
-    { title: "What we never do", body: "No screen recording and no keystroke logging. Your team knows what's measured and why, and you see the numbers by task and by role." },
+    { title: "What we track", body: "Hours by person and by task: calls, quotes, scheduling, paperwork, marketing, follow-up. And how long work sits waiting between steps, the hours nobody logs." },
+    { title: "How we track it", body: "A daily check-in that takes a minute or two, plus the timestamps already sitting in your phone system, calendar, job software and invoices. AI sorts both into one list of tasks." },
+    { title: "What we never do", body: "No screen recording. No keystroke logging. Your team knows what's measured and why, and you see the numbers by task and by role." },
   ],
   example: {
-    caption: "An example of what the tracking shows: a six-person HVAC company. Invented for illustration, not a client.",
+    caption: "What the tracking looks like for a six-person HVAC company. Invented for illustration, not a client.",
     rows: [
       { task: "Making ads and posts", who: "Owner", before: 8, after: 1 },
       { task: "Writing quotes", who: "Owner", before: 7, after: 7, next: true },
       { task: "Scheduling calls", who: "Office manager", before: 6, after: 6 },
       { task: "Job paperwork", who: "Technicians", before: 5, after: 5 },
     ],
-    note: "Step one took the owner's ad work from 8 hours a week to 1. The tracking now shows quoting is where the owner's time goes, so that's the next step on the roadmap.",
+    note: "Step one cut the owner's ad work from 8 hours a week to 1. Now the tracking shows quoting is where the owner's evenings go, so quoting is next.",
   },
 } as const;
 // ---------------------------------------------------------------------------
@@ -371,19 +467,29 @@ export const REVIEWS: Review[] = [];
 // breach plan and signed agreements at every link.
 // ---------------------------------------------------------------------------
 
+// 1 Dec 2026 (Blake: "take it off"): the ad-fee and Google Business Profile lines left the
+// site-wide footer, because the site no longer sells ads or listing work. They're in
+// ADS_FINE_PRINT now, which prints only on the unlisted pages that still describe that work
+// (/services/* and /sample-audit), with the link to Google's advertiser guide.
 export const FINE_PRINT: string[] = [
   "Results aren't guaranteed.",
+  "Healthcare and legal practices have extra privacy and advertising rules. We set those up first.",
+  // 1 Dec 2026 (Blake): the same two commitments without the product names (AI Voice
+  // Receptionist, Lead Nurture SMS), which the site no longer lists. Still for counsel (see above).
+  "Any AI phone system we set up tells callers at the start that it's an AI system and that the call may be recorded.",
+  "Any text messages we set up go only to people who opted in. Message and data rates may apply. Reply STOP to opt out.",
+  "Nothing on this site is legal advice.",
+  "Devize is independent and not connected to Google.",
+];
+
+/** The Google third-party notices, for the unlisted pages about ads and listing work only. */
+export const ADS_FINE_PRINT: string[] = [
   // Google's third-party policy: a separate fee must be stated clearly, in writing before
   // the first purchase and on every invoice.
   "Ad spend is separate and paid directly to the platform. Our management fee is separate from what Google charges you. You get it in writing before your first purchase, and it's on every invoice.",
   // Google's Business Profile third-party policy: tell customers it's free, fee in writing
   // before managing, on invoices.
   "Google Business Profile is free to use. Our fee is for the work we do on it.",
-  "Healthcare and legal practices have extra privacy and advertising rules. We set those up first.",
-  "The AI Voice Receptionist tells callers at the start that it's an AI system and that the call may be recorded.",
-  "Lead Nurture SMS texts go only to people who opted in. Message and data rates may apply. Reply STOP to opt out.",
-  "Nothing on this site is legal advice.",
-  "Devize is independent and not connected to Google.",
 ];
 
 // ---------------------------------------------------------------------------
@@ -414,26 +520,36 @@ export const PEOPLE: Person[] = [
     // written. *Asterisks* print as italics on /about.
     // "Owner" comes from Terms (sole proprietor). If you want people to call, the top bar
     // needs a public number. Today the only number on the site is in Terms and Privacy.
+    // Bold pass 30 Nov 2026 (DRAFT, for Blake): rewritten at the brief's request, so this
+    // replaces "keep as written" only once you approve it; your 5 Nov words are in git history.
+    // Every fact is yours and unchanged: an entrepreneur before 21, real estate wholesaling, not
+    // good at real estate, strength in systematizing the marketing, selling the leads to former
+    // competitors, Devize born from that, 4 years. The last paragraph keeps your vision line
+    // (*of service*) but no longer ends on leads, which the site no longer sells.
     name: "Blake McGuire",
     initials: "BM",
     photoFile: "blake.jpg",
     role: "Owner",
     bio: [
-      "Blake has been an entrepreneur since before he was legally allowed to buy a beer. Getting his feet wet in the real estate wholesaling space initially, he realized 2 things. The first, that he was not actually very good at real estate. The second, and more important, realization is that his strengths actually lay in the systematizing of the marketing efforts.",
-      "From there he pivoted to selling the leads that he was so adept at getting to what were previously his competitors in the space, and thus Devize was born.",
-      "4 years later, the company may have evolved but the vision never did: service-based businesses are made to be *of service*, and they deserve the best possible leads without the headache of getting them.",
+      "Blake has been an entrepreneur since before he was legally allowed to buy a beer. He started out in real estate wholesaling and came away with two lessons. First, he wasn't very good at real estate. Second, and more important, his real strength was systematizing the marketing.",
+      "So he pivoted. He sold the leads his systems brought in to the people who had been his competitors, and that's how Devize was born.",
+      "Four years later the company has evolved, and the vision hasn't: service-based businesses are made to be *of service*. That's hard to do when the owner is buried in the work. Devize builds the systems that carry it, so owners can get back to running the business.",
     ],
   },
   {
     // Blake, 5 Nov 2026: this role and bio are his, with only typos and punctuation fixed.
     // Keep as written. Conner should read this before it goes up.
+    // Bold pass 30 Nov 2026 (DRAFT, for Blake, and for Conner to read): tightened at the brief's
+    // request; the 5 Nov words are in git history. Facts unchanged: top sales representative at
+    // Alliance HCM, then a business consultant for Alex Hormozi at Acquisition.com, where he
+    // quickly rose to the top (Blake's claim, kept as he made it), and what he brought to Devize.
     name: "Conner Lienemann",
     initials: "CL",
     photoFile: "conner.jpg",
     role: "Strategic Advisor",
     bio: [
-      "After being the top sales representative at Alliance HCM, Conner decided to take his talents to a higher level. He then transitioned to work for Alex Hormozi at Acquisition.com as a business consultant, where he quickly rose to the top.",
-      "Conner took much of the knowledge learned from doing both enterprise technical sales, as well as what he learned about how the highest-level companies operate, to help mold the ideals we hold at Devize around service and delivery that got us to where we are today.",
+      "Conner was the top sales representative at Alliance HCM. Then he took his talents up a level, as a business consultant for Alex Hormozi at Acquisition.com, where he quickly rose to the top.",
+      "He brought two things to Devize: what enterprise technical sales taught him, and what he learned about how the highest-level companies operate. Both shaped how Devize serves and delivers.",
     ],
   },
 ];
@@ -453,33 +569,57 @@ export const JUDGE_LINE = "See how we work and read the terms before you commit 
  * we'd fix first, and a straight answer when there's nothing worth fixing, so both have to
  * be what the first call actually delivers. No length prints until one has been timed.
  */
+// 1 Dec 2026 (Blake): the call is the "diagnostic mapping call", the fuller picture after the
+// quiz, and in practice the sales call. Lower case: it's a description, and it reads in a sentence.
 export const OFFER = {
-  name: "Bottleneck Map",
-  cta: "Get your Bottleneck Map",
-  short: "Get your map",
+  name: "diagnostic mapping call",
+  cta: "Book a diagnostic mapping call",
+  short: "Book a call",
 } as const;
 
-/** The self-serve quiz at /bottleneck, the first step for most visitors (30 Nov 2026). */
+/**
+ * The self-serve quiz at /bottleneck, the first step for most visitors (30 Nov 2026). `cta` is
+ * Blake's wording (30 Nov 2026), in line with what the result gives (the constraint, the course of
+ * attack and the order we'd go in) and with the engagement (Diagnose, then the roadmap). `short`
+ * is the header button. 1 Dec 2026 (Blake): the quiz is the "Personalized AI Roadmap" everywhere,
+ * the header button included (it was "Find your bottleneck"). The address stays /bottleneck so
+ * links already out keep working.
+ */
 export const QUIZ = {
   href: "/bottleneck",
-  cta: "Find your bottleneck in 3 minutes",
-  short: "Find your bottleneck",
+  cta: "Get your Personalized AI Roadmap in 3 minutes",
+  short: "Get your Personalized AI Roadmap",
+  /** The header button on a phone, where the full name doesn't fit beside the logo and menu. */
+  phone: "Get your AI Roadmap",
 } as const;
 
+/**
+ * Bold pass 30 Nov 2026 (DRAFT, for Blake): it no longer opens with "Get your Bottleneck Map",
+ * because every place it prints already has that as the button or the heading beside it. It
+ * says what the Map is (a free phone call, the real process) and what the owner walks away with.
+ */
+// 1 Dec 2026 (Blake): renamed, and it says plainly that it's where we talk about working together.
 export const CONTACT_LINE =
-  "Get your Bottleneck Map: a free walkthrough of how work moves through your business, ending with the one step we'd fix first and what it would take.";
+  "The diagnostic mapping call is free. We walk through how work moves through your business, where AI would give back the most time, bring in more revenue or do better work, and what it would take. If it's a fit, we'll talk about working together.";
 
-/** Risk reversal, in the band before the form. DRAFT: for Blake to confirm. */
+/**
+ * Risk reversal, in the band before the form. DRAFT: for Blake to confirm.
+ * Bold pass 30 Nov 2026 (DRAFT, for Blake): same promise, said harder, and the worst case named
+ * (one call, no length printed, since none has been timed).
+ */
 export const NOTHING_TO_FIX = {
-  head: "If there's nothing worth fixing, we'll tell you.",
-  body: "The Bottleneck Map is free. If we don't find a step where AI would pay for itself, you'll hear that from us, not a pitch.",
+  head: "If AI won't pay for itself in your business, we'll tell you.",
+  body: "The diagnostic mapping call is free. If we can't find a place where automation pays for itself, you get a straight answer, not a pitch. The worst case is one phone call and a clearer picture of where your week goes.",
 } as const;
 
 /**
  * Who you'd work with, cut down from PEOPLE for the home page. Only facts already in the
  * bios Blake wrote. DRAFT: for Blake (and Conner) to confirm.
+ * Bold pass 30 Nov 2026 (DRAFT, for Blake): each line now says why that person matters to the
+ * owner. Facts only from the bios: real estate wholesaling, systematizing the marketing, four
+ * years, Alliance HCM, Acquisition.com, how the highest-level companies operate.
  */
 export const PEOPLE_SHORT: { name: string; line: string }[] = [
-  { name: "Blake McGuire", line: "Found early that his strength was building systems, not doing the work by hand. Devize builds those systems for service businesses." },
-  { name: "Conner Lienemann", line: "Business consultant at Acquisition.com, Alex Hormozi's firm, after being the top sales rep at Alliance HCM." },
+  { name: "Blake McGuire", line: "Started in real estate wholesaling and found his real strength was systematizing the marketing, not doing the work by hand. Four years ago he built Devize on that strength." },
+  { name: "Conner Lienemann", line: "Top sales rep at Alliance HCM, then a business consultant at Acquisition.com, Alex Hormozi's firm, learning how the highest-level companies operate. That's the standard he holds Devize to." },
 ];

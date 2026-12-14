@@ -4,12 +4,12 @@ import { MobileNav } from "@/components/mobile-nav";
 import { NavMenu } from "@/components/site-nav";
 import { Button } from "@/components/ui/button";
 import { INDUSTRIES } from "@/lib/industries";
-import { EMAIL } from "@/lib/offer-copy";
-import { SERVICE_LINKS } from "@/lib/services";
-import { QUIZ } from "@/lib/offer-copy";
+import { EMAIL, QUIZ, WHAT_WE_DO_LINKS } from "@/lib/offer-copy";
 
 const MENUS = [
-  { label: "What We Do", href: "/what-we-do", allLabel: "How we work", items: SERVICE_LINKS },
+  // 30 Nov 2026 (Blake): one engagement, not a list of services, so the menu points into What
+  // We Do. The seven /services/ pages still exist, unlisted.
+  { label: "What We Do", href: "/what-we-do", allLabel: "All of What We Do", items: WHAT_WE_DO_LINKS },
   {
     label: "Industries",
     href: "/industries",
@@ -62,7 +62,9 @@ export default function SiteHeader() {
                 first time, because a second click finds the address already there and does
                 nothing. The browser's own anchor scrolls every time. */}
             <Button href={CTA.href} native size="sm" className="max-[367px]:!hidden lg:h-12 lg:px-6 lg:text-base">
-              {CTA.label}
+              {/* 1 Dec 2026: the full name is too long for a phone's header, so phones get the short one. */}
+              <span className="sm:hidden">{QUIZ.phone}</span>
+              <span className="max-sm:hidden">{CTA.label}</span>
             </Button>
             <MobileNav menus={MENUS} links={LINKS} cta={CTA} />
           </div>

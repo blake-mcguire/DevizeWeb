@@ -1,15 +1,13 @@
 import Link from "next/link";
 import Logo from "@/components/logo";
 import { INDUSTRIES } from "@/lib/industries";
-import { ADVERTISER_GUIDE } from "@/lib/menu";
-import { EMAIL, FINE_PRINT, TAGLINE } from "@/lib/offer-copy";
-import { SERVICE_LINKS } from "@/lib/services";
-import { OFFER } from "@/lib/offer-copy";
+import { EMAIL, FINE_PRINT, OFFER, TAGLINE, WHAT_WE_DO_LINKS } from "@/lib/offer-copy";
 
 const footerNav = [
   {
     heading: "What we do",
-    links: [...SERVICE_LINKS, { href: "/what-we-do", label: "How we work" }],
+    // 30 Nov 2026: the same links as the header's menu; the service pages are unlisted.
+    links: WHAT_WE_DO_LINKS,
   },
   {
     heading: "Industries",
@@ -19,8 +17,9 @@ const footerNav = [
     heading: "Devize",
     links: [
       { href: "/about", label: "About" },
-      // The sample page is reachable from here only (Blake, 5 Nov: the audit isn't pushed as a product).
-      { href: "/sample-audit", label: "Sample Audit" },
+      // 1 Dec 2026 (Blake): the Sample Audit (the Google listing and map audit) is unlisted: live at
+      // /sample-audit for anyone sent there, but linked from nowhere on the site and out of the
+      // sitemap, like the /services/ pages. It sells a different thing from the rest of the site.
       { href: "/#contact", label: OFFER.cta },
     ],
   },
@@ -30,13 +29,12 @@ const footerNav = [
       { href: "/terms", label: "Service Terms" },
       { href: "/privacy", label: "Privacy Policy" },
       { href: "/sms-terms", label: "SMS Terms" },
-      // Google's third-party policy: this notice must be linked somewhere clearly
-      // visible on the site, such as a footer.
+      // 1 Dec 2026 (Blake): Google's advertiser guide left the footer with the ad-fee lines; it
+      // prints with them on the unlisted ads and listing pages (AdsFinePrint in page-parts.tsx).
       // TODO(Blake): which Vecteezy licence is public/hero-bg.jpg under? It's on every hero.
       // The licence PDF that came with a sibling Vecteezy file says a Free License download
       // must credit "Vecteezy.com", with a link where possible, unless you have Pro. If Free,
       // add { href: "https://www.vecteezy.com", label: "Images: Vecteezy.com" } here.
-      { href: ADVERTISER_GUIDE.url, label: ADVERTISER_GUIDE.label },
     ],
   },
 ];

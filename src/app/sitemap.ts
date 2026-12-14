@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { INDUSTRIES } from "@/lib/industries";
-import { SERVICE_PAGES } from "@/lib/services";
 
 const SITE_URL = "https://www.devize.ai";
 
@@ -9,6 +8,9 @@ const SITE_URL = "https://www.devize.ai";
 // explicit list, so they stay out.
 // The articles section was unpublished on 2026-10-15 (it described the old
 // offer); add its URLs back here when a new piece is published.
+// The seven /services/ pages left this list on 30 Nov 2026 (Blake: keep them live but
+// unlisted; the site sells one engagement, shown through case studies). /sample-audit left it on
+// 1 Dec 2026 for the same reason (Blake: unlist it; it's the Google listing audit, not the offer).
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
@@ -16,9 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", priority: 1.0 },
     { path: "/what-we-do", priority: 0.9 },
     { path: "/bottleneck", priority: 0.9 },
-    ...SERVICE_PAGES.map((p) => ({ path: `/services/${p.slug}`, priority: 0.8 })),
     { path: "/about", priority: 0.7 },
-    { path: "/sample-audit", priority: 0.8 },
     { path: "/industries", priority: 0.8 },
     ...INDUSTRIES.map((i) => ({ path: `/industries/${i.slug}`, priority: 0.7 })),
   ];

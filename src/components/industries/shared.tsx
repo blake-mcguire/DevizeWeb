@@ -1,19 +1,28 @@
 import Link from "next/link";
-import { ArrowLink, Eyebrow, GetInTouch, H2, Section, Sources, type Source } from "@/components/page-parts";
+import { CaseStudies } from "@/components/case-studies";
+import { ArrowLink, Eyebrow, GetInTouch, H2, Section } from "@/components/page-parts";
 import { industryBySlug } from "@/lib/industries";
-import { OFFER } from "@/lib/offer-copy";
+import { QUIZ } from "@/lib/offer-copy";
 
 /**
  * All that the six trade pages share, kept small on purpose, so the pages stay free to
  * differ everywhere else. The shared fine print (not legal advice, results, the extra
  * rules for healthcare and legal) is in the footer, on every page, and not repeated here.
+ *
+ * 30 Nov 2026 (Blake): "The Industry pages will be represented by case studies for each
+ * specific industry we serve." Each page is now its own opening, the workflow map and that
+ * trade's case studies. The listing, ads and review sections (and the sources they cited)
+ * came off with the specific services; they're in git history.
  */
 
-/** The panel's link on a trade page's hero. */
+/**
+ * The panel's link on a trade page's hero. 1 Dec 2026: the roadmap, the page's one main ask (it
+ * was the call, which sent the reader off to the home page). The call stays at the bottom.
+ */
 export function TradeArrow() {
   return (
-    <ArrowLink href="/#contact" tone="light">
-      {OFFER.cta}
+    <ArrowLink href={QUIZ.href} tone="light">
+      {QUIZ.cta}
     </ArrowLink>
   );
 }
@@ -30,15 +39,15 @@ export function Crumb({ name }: { name: string }) {
   );
 }
 
-// Since 30 Nov the close offers a workflow walkthrough (CONTACT_LINE in
-// src/lib/offer-copy.ts), not a ranking comparison, so the trade pages no longer need the
-// small COVERAGE_LINE note that limited the comparison to scanned markets.
-export function TradeClose({ sources, read }: { sources: Source[]; read?: string }) {
+/**
+ * The end of every trade page: that trade's case studies (nothing until there's one), then
+ * the contact strip. Since 30 Nov the close offers a workflow walkthrough (CONTACT_LINE in
+ * src/lib/offer-copy.ts), not a ranking comparison.
+ */
+export function TradeClose({ slug }: { slug: string }) {
   return (
     <>
-      <section className="mx-auto w-full max-w-[76rem] px-5 pb-14 pt-12 md:px-6 md:pt-16">
-        <Sources items={sources} read={read} />
-      </section>
+      <CaseStudies industry={slug} tint />
       <GetInTouch />
     </>
   );
@@ -55,12 +64,14 @@ export function WorkflowMap({ slug, noun }: { slug: string; noun: string }) {
   if (!industry) throw new Error(`No industry called ${slug}`);
   return (
     <Section id="workflow">
+      {/* Bold pass 30 Nov 2026 (DRAFT, for Blake): the reader follows one job through, and the
+          intro still says plainly that this is a typical map and theirs gets redrawn from their numbers. */}
       <div className="max-w-3xl">
-        <Eyebrow>Where the work gets stuck</Eyebrow>
-        <H2 className="mt-3">How a job usually moves through {noun}.</H2>
+        <Eyebrow>Where your hours go</Eyebrow>
+        <H2 className="mt-3">{`Follow one job through ${noun}.`}</H2>
         <p className="mt-5 text-lg leading-relaxed text-[var(--color-ink-soft)]">
-          Your business moves only as fast as its slowest step. Here is where that step usually hides, and what AI can take on there. We redraw the map
-          for your business before we build anything, because yours won&apos;t match this exactly.
+          {/* 1 Dec 2026 (Blake): no two businesses are the same, but they share the same kinds of work. */}
+          {`No two businesses are the same, but most share the same kinds of work. Here's how a job usually moves through ${noun}, where it tends to get stuck, and what AI can take off your people at each step. Yours gets drawn from your own numbers before we build anything.`}
         </p>
       </div>
       <ol className="mt-12 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
@@ -82,6 +93,10 @@ export function WorkflowMap({ slug, noun }: { slug: string; noun: string }) {
         ))}
       </ol>
       {industry.workflowNote && <p className="mt-6 max-w-3xl text-sm leading-relaxed text-[var(--color-ink-soft)]">{industry.workflowNote}</p>}
+      {/* Copy pass 30 Nov 2026 (DRAFT, for Blake): the reader who has just seen the typical map can find their own step. */}
+      <ArrowLink href={QUIZ.href} className="mt-10">
+        {QUIZ.cta}
+      </ArrowLink>
     </Section>
   );
 }

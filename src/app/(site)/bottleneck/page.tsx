@@ -3,17 +3,22 @@ import { BottleneckQuiz } from "@/components/bottleneck-quiz";
 import { Container, Eyebrow } from "@/components/page-parts";
 import { longestPath } from "@/lib/quiz";
 
+// 1 Dec 2026 (Blake): the quiz is the "Personalized AI Roadmap" everywhere, a quick diagnostic
+// built from the owner's answers; the fuller picture is the diagnostic mapping call. No
+// "bottleneck" or "constraint" in what the visitor reads. The address stays /bottleneck.
 export const metadata: Metadata = {
-  title: "Find Your Bottleneck",
+  title: "Your Personalized AI Roadmap",
   description:
-    "Find the constraint holding your service business back, in marketing and sales or in operations, and get a course of attack: what we'd advise, what we'd build and what we'd measure.",
+    "A quick diagnostic for service businesses: about three minutes of questions show where your business is held up, what it's costing you, and what we'd automate first.",
   alternates: { canonical: "/bottleneck" },
 };
 
+// Bold pass 30 Nov 2026 (DRAFT, for Blake): plain words for the two categories (getting the work,
+// delivering it), and the third item names both goals the site sells.
 const YOU_GET = [
-  { title: "Your constraint", body: "Whether it's marketing and sales or operations and systems, and the specific step inside it that's capping your growth." },
-  { title: "Your course of attack", body: "What we'd advise you to change, what we'd build to automate it, and the number we'd measure to prove it worked." },
-  { title: "How it gets you there", body: "How fixing it moves you toward the goal you tell us about, and what comes next after it." },
+  { title: "Where you're held up", body: "Whether you're stuck getting the work or delivering it, and the step inside it that's holding back your growth." },
+  { title: "Your course of attack", body: "What we'd map, what we'd automate, and the one number that would prove it worked." },
+  { title: "What it gets you", body: "How fixing it moves you toward the goal you pick, whether that's growth without hiring or your week back, and what comes after it." },
 ];
 
 /**
@@ -28,14 +33,22 @@ export default function BottleneckPage() {
         {/* On a phone the quiz comes straight after the title, and the list follows it. On a
             wide screen the title and list share the left column and the quiz sits beside them. */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-x-16 lg:gap-y-0">
+          {/* Wide screens (Blake, 30 Nov 2026): the title stays on screen while the quiz scrolls,
+              until the list below reaches it. The cell stretches with its grid row, which grows
+              with the quiz beside it, and the sticky block can't leave the cell. top-28 clears
+              the sticky site header (81px). */}
           <div className="min-w-0 lg:col-start-1 lg:row-start-1">
-            <Eyebrow>The Bottleneck Finder</Eyebrow>
-            <h1 className="mt-3 font-[family-name:var(--font-display)] text-[2.25rem] leading-[1.05] text-[var(--color-ink)] md:text-[3.5rem]">
-              Find the one step holding your business back.
-            </h1>
-            <p className="mt-4 text-lg leading-relaxed text-[var(--color-ink-soft)]">
-              {`About ${longestPath()} quick questions and three minutes. Find where your business is stuck, what it's costing you, and the course of attack to fix it.`}
-            </p>
+            <div className="lg:sticky lg:top-28">
+              <Eyebrow>Free, about three minutes</Eyebrow>
+              {/* 1 Dec 2026 (Blake): the title is the name every link uses, so the click lands on what it
+                  promised. The intro says it's a quick read from the answers, and where the fuller one is. */}
+              <h1 className="mt-3 font-[family-name:var(--font-display)] text-[2.25rem] leading-[1.05] text-[var(--color-ink)] md:text-[3.5rem]">
+                Get your Personalized AI Roadmap.
+              </h1>
+              <p className="mt-4 text-lg leading-relaxed text-[var(--color-ink-soft)]">
+                {`A quick diagnostic, built from your answers. About ${longestPath()} questions show you where your business is held up, what it's costing you, and what we'd automate first. For the fuller picture, you can book a free diagnostic mapping call at the end.`}
+              </p>
+            </div>
           </div>
           <div className="min-w-0 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-5 md:p-10 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
             <BottleneckQuiz />

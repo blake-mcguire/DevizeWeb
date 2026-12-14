@@ -7,7 +7,7 @@ import { JUDGE_LINE, KEEP_PROMISE, PEOPLE } from "@/lib/offer-copy";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Meet the team behind Devize: Blake McGuire and Conner Lienemann. See how we work with you, what your monthly report shows and how you can leave any month.",
+    "Meet the two people behind Devize, Blake McGuire and Conner Lienemann. See how we work with you, what your monthly report shows and how you can leave any month.",
   alternates: { canonical: "/about" },
 };
 
@@ -31,17 +31,19 @@ const SCHEMA = {
 // true when the first client signs. The first item names no one on purpose: nothing on file
 // says who answers what, and /a/ tells prospects "Conner or Blake" will call. It says nothing
 // about taking calls because no marketing page shows a phone number.
+// Bold pass 30 Nov 2026 (DRAFT, for Blake): titles and the first two bodies sharpened; the
+// report's contents are unchanged (still the TODO above), and the third body is KEEP_PROMISE.
 const HOW = [
   {
-    title: "You talk to a person.",
-    body: "A person reads your email and writes back.",
+    title: "A person, every time.",
+    body: "Email us and a person reads it and writes back. Not a bot, not a ticket queue.",
   },
   {
-    title: "You get a report every month.",
-    body: "It shows what we automated, how much work went through it, and where the next bottleneck is forming.",
+    title: "A report every month.",
+    body: "What we automated, what it returned, and what we'd automate next. In numbers, not adjectives.",
   },
   {
-    title: "You can leave any month.",
+    title: "Leave any month.",
     body: KEEP_PROMISE,
   },
 ];
@@ -57,9 +59,16 @@ export default function AboutPage() {
       <section className="bg-white">
         <Container className="pb-10 pt-12 md:pb-14 md:pt-16">
           <Eyebrow>About</Eyebrow>
+          {/* Copy pass 30 Nov 2026 (DRAFT, for Blake): not "team", which the PEOPLE note in
+              src/lib/offer-copy.ts keeps off this page because it overstates two people. */}
+          {/* Bold pass 30 Nov 2026 (DRAFT, for Blake): the heading says who the reader deals with,
+              and the new lead says why these two, using only facts from their bios. */}
           <h1 className="mt-3 max-w-4xl font-[family-name:var(--font-display)] text-[2.75rem] leading-[1.05] text-[var(--color-ink)] md:text-[4.25rem] md:leading-[1.03]">
-            Meet the team
+            The two people who&apos;ll map your business
           </h1>
+          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[var(--color-ink-soft)]">
+            {"No sales team, no account managers, no hand-off. Blake McGuire found early that his real strength was systematizing the marketing, and built Devize on it. Conner Lienemann was the top sales rep at Alliance HCM, then a business consultant at Acquisition.com, learning how the highest-level companies operate. That's what they bring to yours."}
+          </p>
         </Container>
       </section>
 
@@ -88,7 +97,8 @@ export default function AboutPage() {
         <Container className="py-16 md:py-24">
           <div className="max-w-3xl">
             <Eyebrow>How we work with you</Eyebrow>
-            <H2 className="mt-3">You can check our work.</H2>
+            {/* Bold pass 30 Nov 2026 (DRAFT, for Blake). */}
+            <H2 className="mt-3">You never have to take our word for it.</H2>
           </div>
           <ul className="mt-12 grid grid-cols-1 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
             {HOW.map((item, i) => (

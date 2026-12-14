@@ -14,11 +14,14 @@ export const metadata: Metadata = {
 export default function IndustriesPage() {
   return (
     <>
+      {/* Copy pass 30 Nov 2026 (DRAFT, for Blake): the subhead now names both reasons, more hires and more of the owner's hours.
+          Bold pass 30 Nov 2026 (DRAFT, for Blake): the title is about the owner's hours, the subhead
+          makes both reasons concrete (a hire, a late night), and the lead tells the reader to pick one. */}
       <PageHero
         eyebrow="Industries"
-        title="Every business here gets stuck in its own places."
-        subhead="If more work means more hires in your business, Devize is built for you."
-        lead="Each page maps how a job usually moves through that kind of business, where it gets stuck, what AI can take on there, and the rules it has to follow."
+        title="Every trade loses hours in its own places."
+        subhead="If every new job means another hire or another late night, this is for you."
+        lead="Pick yours. Each page follows a job from the first call to the paid invoice, shows where it usually stalls, and what AI can take off your people at each step."
       />
 
       <div className="pt-14 md:pt-20">
@@ -46,12 +49,13 @@ export default function IndustriesPage() {
 
       {/* Full width with a capped line, so the paragraph starts on the same left edge as the strip under it. */}
       <Section className="py-12 md:py-16">
+        {/* Bold pass 30 Nov 2026 (DRAFT, for Blake): a question the reader answers, then the email. */}
         <p className="max-w-3xl leading-relaxed text-[var(--color-ink-soft)]">
-          If you run another service business that serves the public, email{" "}
+          Run a different service business that serves the public? Email{" "}
           <a href={`mailto:${EMAIL}`} className="font-bold text-[var(--color-brand)] underline decoration-[var(--color-brand)]/30 underline-offset-4 hover:decoration-[var(--color-brand)]">
             {EMAIL}
-          </a>{" "}
-          and tell us what you do, and we&apos;ll tell you where we&apos;d look first.
+          </a>
+          {", tell us what you do, and we'll tell you where we'd look first."}
         </p>
       </Section>
 
