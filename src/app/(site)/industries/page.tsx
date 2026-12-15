@@ -8,7 +8,7 @@ import { EMAIL } from "@/lib/offer-copy";
 export const metadata: Metadata = {
   title: "Industries",
   description:
-    "Accounting, tax and audit firms, law firms, insurance agencies, healthcare practices and home service businesses. A page for each, with how work moves through the business, where it gets stuck and what AI can cut or bring in there.",
+    "Accounting, tax and audit firms, law firms, insurance agencies, healthcare practices, logistics companies, ecommerce brands, construction companies and home service businesses. A page for each, with how work moves through the business, where it gets stuck and what AI can cut or bring in there.",
   alternates: { canonical: "/industries" },
 };
 

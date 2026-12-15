@@ -89,7 +89,8 @@ test("every industry page points at a real hub, so its Blog and FAQ links have s
   assert.deepEqual(tradesForHub("healthcare-practices").map((i) => i.slug), ["dental-clinics", "walk-in-clinics", "veterinary-clinics"]);
   assert.deepEqual(tradesForHub("home-services").map((i) => i.slug), ["hvac", "plumbing-companies"]);
   assert.deepEqual(tradesForHub("accounting-firms").map((i) => i.slug), ["accounting-firms"]);
-  assert.deepEqual(tradesForHub("logistics-companies"), [], "a hub with no industry page still has its own blog and FAQ");
+  assert.deepEqual(tradesForHub("logistics-companies").map((i) => i.slug), ["logistics-companies"]);
+  assert.deepEqual(tradesForHub("coaching-businesses"), [], "a hub with no industry page still has its own blog and FAQ");
 });
 
 test("what an idea and a hub need before they show", () => {
@@ -221,9 +222,9 @@ test("the public pages show live hubs and public ideas only (outside next dev)",
   }
 });
 
-test("the professional firms list first, then healthcare, then home services (Blake, 15 Dec 2026)", () => {
+test("the professional firms list first, then healthcare, logistics and ecommerce, construction and home services (Blake, 15 Dec 2026)", () => {
   assert.deepEqual(INDUSTRIES.slice(0, 5).map((i) => i.slug), ["accounting-firms", "tax-firms", "audit-firms", "law-firms", "insurance-agencies"]);
   const groups = INDUSTRIES.map((i) => i.group);
-  assert.deepEqual([...new Set(groups)], ["professional", "healthcare", "home"], "each group is listed in one run, in order");
+  assert.deepEqual([...new Set(groups)], ["professional", "healthcare", "commerce", "home"], "each group is listed in one run, in order");
   assert.deepEqual(HUB_INDUSTRIES.slice(0, 5).map((i) => i.slug), ["accounting-firms", "tax-firms", "audit-firms", "law-firms", "insurance-agencies"]);
 });

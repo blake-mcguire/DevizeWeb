@@ -115,7 +115,7 @@ export type Industry = {
   group: IndustryGroup;
 };
 
-export type IndustryGroup = "professional" | "healthcare" | "home";
+export type IndustryGroup = "professional" | "healthcare" | "commerce" | "home";
 
 /**
  * The groups, in order (Blake, 15 Dec 2026: the white-collar professions are "higher impact than
@@ -124,7 +124,8 @@ export type IndustryGroup = "professional" | "healthcare" | "home";
 export const INDUSTRY_GROUPS: { id: IndustryGroup; label: string }[] = [
   { id: "professional", label: "Professional services" },
   { id: "healthcare", label: "Healthcare" },
-  { id: "home", label: "Home services" },
+  { id: "commerce", label: "Logistics and ecommerce" },
+  { id: "home", label: "Construction and home services" },
 ];
 
 export type WorkflowStep = { step: string; stuck: string; ai: string };
@@ -221,6 +222,75 @@ const ENTRIES: Industry[] = [
       { step: "Renewals", stuck: "Renewals get worked late, and coverage gaps never get raised.", ai: "Renewals are flagged early with a remarketing draft, and gaps are noted for the producer to raise." },
     ],
     workflowNote: "Nothing here binds coverage or advises on it: a licensed agent makes every coverage decision and recommendation.",
+  },
+  // 15 Dec 2026 (Blake: "Logistics, Construction and Ecommerce should have pages"): each with its own
+  // page and the hub of the same name. No outside facts and no rules cited, so none needs a source.
+  // DRAFT: for Blake, every word.
+  {
+    slug: "logistics-companies",
+    hub: "logistics-companies",
+    group: "commerce",
+    name: "Logistics Companies",
+    title: "Logistics Companies",
+    metaDescription:
+      "Where work gets stuck in a logistics company, from quotes and load booking to proof of delivery and billing, and what AI can take on at each step.",
+    hook: "Rate requests, check calls and paperwork, all by hand.",
+    line:
+      "Quotes get built from scratch for every request, dispatchers spend the day on check calls and status emails, and invoices wait on proof of delivery that someone has to chase and match.",
+    search: "freight company near me",
+    compared: false,
+    workflow: [
+      { step: "Quotes and rate requests", stuck: "Rate requests arrive by email and phone, and each quote gets built by hand from rate sheets and past loads.", ai: "Requests are read as they arrive, and a draft quote is built from your rates and lane history for a person to check and send." },
+      { step: "Booking and dispatch", stuck: "Load details get retyped from emails into the TMS, then again into messages to carriers or drivers.", ai: "Load details land in your TMS from the email or tender, ready for a dispatcher to assign." },
+      { step: "Tracking and check calls", stuck: "Dispatchers spend hours calling for status and answering where's-my-shipment emails.", ai: "Status is gathered from tracking and driver updates, and customers get updates without a call." },
+      { step: "Proof of delivery and documents", stuck: "PODs, BOLs and lumper receipts arrive as photos and get matched to loads by hand.", ai: "Documents are read, matched to the right load, and anything missing is requested." },
+      { step: "Billing and carrier pay", stuck: "Invoices wait until the paperwork is complete, and accessorials get missed.", ai: "Invoices are drafted as soon as the documents match, with accessorials flagged for a person to approve." },
+    ],
+    workflowNote: "Nothing here commits a rate, tenders a load or pays a carrier on its own: your team approves every quote, assignment and payment.",
+  },
+  {
+    slug: "ecommerce-brands",
+    hub: "ecommerce-brands",
+    group: "commerce",
+    name: "Ecommerce Brands",
+    title: "Ecommerce Brands",
+    metaDescription:
+      "Where work gets stuck in an ecommerce brand, from product listings and customer support to inventory, returns and reporting, and what AI can take on at each step.",
+    hook: "Where's-my-order emails, listings and reorder spreadsheets, by hand.",
+    line:
+      "Order questions fill the inbox, product listings get written one channel at a time, reorders depend on someone checking a spreadsheet, and returns get processed by copy and paste.",
+    search: "shopify store help",
+    compared: false,
+    workflow: [
+      { step: "Product listings", stuck: "Titles, descriptions and specs get written and copied into each sales channel one at a time.", ai: "Listings are drafted for every channel from your product data and brand voice, for a person to approve." },
+      { step: "Customer support", stuck: "Where's-my-order, sizing and return questions fill the inbox all day.", ai: "Common questions get answered from order and tracking data, and anything unusual goes to a person." },
+      { step: "Orders and fulfillment", stuck: "Orders that need a fix, like a bad address or an item out of stock, get caught after they ship.", ai: "Problem orders are flagged before they ship, with the fix drafted for a person to confirm." },
+      { step: "Inventory and reorders", stuck: "Reorder points live in a spreadsheet that someone checks when they remember.", ai: "Stock is watched against sales, and purchase orders are drafted before you run out." },
+      { step: "Returns and reporting", stuck: "Returns get processed by copy and paste, and the weekly numbers get pulled from four dashboards.", ai: "Returns are prepared under your policy, and a weekly report is assembled from your store, ads and inventory." },
+    ],
+    workflowNote: "Nothing here issues a refund, places a purchase order or changes a price without your rules and a person's sign-off.",
+  },
+  {
+    slug: "construction-companies",
+    hub: "construction-companies",
+    group: "home",
+    name: "Construction Companies",
+    title: "Construction Companies",
+    metaDescription:
+      "Where work gets stuck in a construction company, from estimates and bids to change orders and pay applications, and what AI can take on at each step.",
+    hook: "Estimates, RFIs and change orders, typed after hours.",
+    line:
+      "Takeoffs and estimates eat evenings, RFIs and submittals live in email threads, daily reports get written from memory, and change orders get billed late or not at all.",
+    search: "general contractor near me",
+    compared: false,
+    workflow: [
+      { step: "Bids and estimates", stuck: "Plans get read and quantities counted by hand, and the estimate gets built in a spreadsheet after hours.", ai: "Quantities and line items are drafted from the plans and your past estimates, for an estimator to check and price." },
+      { step: "Sub and supplier quotes", stuck: "Bid invitations go out one by one, and quotes come back in every format to compare.", ai: "Invitations go out and follow up on their own, and quotes come back into one side-by-side comparison." },
+      { step: "RFIs and submittals", stuck: "RFIs, submittals and their answers live in email threads nobody can search.", ai: "RFIs and submittals are logged, tracked to an answer, and chased when they go quiet." },
+      { step: "Daily reports and change orders", stuck: "Daily logs get written from memory, and extra work gets done before anyone writes the change order.", ai: "Daily reports are drafted from site notes and photos, and extra work is flagged for a change order before it's forgotten." },
+      { step: "Pay applications and closeout", stuck: "Pay apps, lien waivers and closeout documents get assembled by hand every month.", ai: "Pay applications and waivers are drafted from the schedule of values and the work done, for a person to review and send." },
+    ],
+    workflowNote: "Nothing here prices a bid, signs a contract or approves a change order on its own: your estimators and project managers make every call.",
   },
   {
     slug: "hvac",
@@ -353,7 +423,7 @@ const ENTRIES: Industry[] = [
 
 /**
  * The order everywhere (menus, cards, footer, sitemap): professional firms, then healthcare, then
- * home services (Blake, 15 Dec 2026).
+ * logistics and ecommerce, then construction and home services (Blake, 15 Dec 2026).
  */
 const ORDER = [
   "accounting-firms",
@@ -364,6 +434,9 @@ const ORDER = [
   "dental-clinics",
   "walk-in-clinics",
   "veterinary-clinics",
+  "logistics-companies",
+  "ecommerce-brands",
+  "construction-companies",
   "hvac",
   "plumbing-companies",
 ];

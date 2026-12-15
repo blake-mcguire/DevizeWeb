@@ -3,10 +3,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import AccountingPage from "@/components/industries/accounting";
 import AuditPage from "@/components/industries/audit";
+import ConstructionPage from "@/components/industries/construction";
 import DentalPage from "@/components/industries/dental";
+import EcommercePage from "@/components/industries/ecommerce";
 import HvacPage from "@/components/industries/hvac";
 import InsurancePage from "@/components/industries/insurance";
 import LawPage from "@/components/industries/law";
+import LogisticsPage from "@/components/industries/logistics";
 import PlumbingPage from "@/components/industries/plumbing";
 import TaxPage from "@/components/industries/tax";
 import VeterinaryPage from "@/components/industries/veterinary";
@@ -44,6 +47,9 @@ const PAGES: Record<string, ComponentType> = {
   "tax-firms": TaxPage,
   "audit-firms": AuditPage,
   "insurance-agencies": InsurancePage,
+  "logistics-companies": LogisticsPage,
+  "ecommerce-brands": EcommercePage,
+  "construction-companies": ConstructionPage,
   hvac: HvacPage,
   "dental-clinics": DentalPage,
   "law-firms": LawPage,

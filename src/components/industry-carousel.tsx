@@ -23,7 +23,7 @@ function prefersReducedMotion() {
  *
  * The track is a native scroller with snap points, so it swipes on a phone and every link
  * works with no JavaScript at all. The script only adds the chevrons, the arrow keys and a
- * spoken "2 of 10" line. Nothing moves on its own, and a press jumps instead of glides when
+ * spoken "2 of 13" line. Nothing moves on its own, and a press jumps instead of glides when
  * reduced motion is on. The cards fit inside the track, so it never widens the page.
  */
 export function IndustryCarousel({ cards }: { cards: IndustryCard[] }) {

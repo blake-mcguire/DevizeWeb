@@ -22,7 +22,7 @@ export type HubIndustry = {
 
 export const HUB_BASE = "/ai-automation";
 
-/** In order: the professional firms first (Blake, 15 Dec 2026), then healthcare, then the rest. */
+/** In the same order as the industry pages (Blake, 15 Dec 2026): professional firms first, then healthcare, logistics and ecommerce, construction and home services, then the rest. */
 export const HUB_INDUSTRIES: HubIndustry[] = [
   { slug: "accounting-firms", name: "Accounting", audience: "accounting firms", business: "accounting firm" },
   { slug: "tax-firms", name: "Tax", audience: "tax firms", business: "tax firm" },
@@ -31,9 +31,9 @@ export const HUB_INDUSTRIES: HubIndustry[] = [
   { slug: "insurance-agencies", name: "Insurance", audience: "insurance agencies", business: "insurance agency" },
   { slug: "healthcare-practices", name: "Healthcare", audience: "healthcare practices", business: "healthcare practice" },
   { slug: "logistics-companies", name: "Logistics", audience: "logistics companies", business: "logistics company" },
-  { slug: "home-services", name: "Home Services", audience: "home service businesses", business: "home service business" },
-  { slug: "construction-companies", name: "Construction", audience: "construction companies", business: "construction company" },
   { slug: "ecommerce-brands", name: "Ecommerce", audience: "ecommerce brands", business: "ecommerce brand" },
+  { slug: "construction-companies", name: "Construction", audience: "construction companies", business: "construction company" },
+  { slug: "home-services", name: "Home Services", audience: "home service businesses", business: "home service business" },
   { slug: "coaching-businesses", name: "Coaching", audience: "coaching businesses", business: "coaching business" },
   { slug: "info-product-businesses", name: "Info Products", audience: "info product businesses", business: "info product business" },
   { slug: "saas-companies", name: "SaaS", audience: "SaaS companies", business: "SaaS company" },
