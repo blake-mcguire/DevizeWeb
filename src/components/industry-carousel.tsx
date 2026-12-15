@@ -19,11 +19,11 @@ function prefersReducedMotion() {
 /**
  * Four white cards in a row inside the page container, one card wide on a phone: a bold
  * title, a short line that fades out, and a small round icon with the trade's name. They
- * link to the six trade pages. Our cards hold no quotes, no stars and no names of people.
+ * link to the industry pages. Our cards hold no quotes, no stars and no names of people.
  *
  * The track is a native scroller with snap points, so it swipes on a phone and every link
  * works with no JavaScript at all. The script only adds the chevrons, the arrow keys and a
- * spoken "2 of 6" line. Nothing moves on its own, and a press jumps instead of glides when
+ * spoken "2 of 10" line. Nothing moves on its own, and a press jumps instead of glides when
  * reduced motion is on. The cards fit inside the track, so it never widens the page.
  */
 export function IndustryCarousel({ cards }: { cards: IndustryCard[] }) {

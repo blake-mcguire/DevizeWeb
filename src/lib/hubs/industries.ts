@@ -22,10 +22,12 @@ export type HubIndustry = {
 
 export const HUB_BASE = "/ai-automation";
 
+/** In order: the professional firms first (Blake, 15 Dec 2026), then healthcare, then the rest. */
 export const HUB_INDUSTRIES: HubIndustry[] = [
   { slug: "accounting-firms", name: "Accounting", audience: "accounting firms", business: "accounting firm" },
   { slug: "tax-firms", name: "Tax", audience: "tax firms", business: "tax firm" },
   { slug: "audit-firms", name: "Audit", audience: "audit firms", business: "audit firm" },
+  { slug: "law-firms", name: "Law", audience: "law firms", business: "law firm" },
   { slug: "insurance-agencies", name: "Insurance", audience: "insurance agencies", business: "insurance agency" },
   { slug: "healthcare-practices", name: "Healthcare", audience: "healthcare practices", business: "healthcare practice" },
   { slug: "logistics-companies", name: "Logistics", audience: "logistics companies", business: "logistics company" },
@@ -35,7 +37,6 @@ export const HUB_INDUSTRIES: HubIndustry[] = [
   { slug: "coaching-businesses", name: "Coaching", audience: "coaching businesses", business: "coaching business" },
   { slug: "info-product-businesses", name: "Info Products", audience: "info product businesses", business: "info product business" },
   { slug: "saas-companies", name: "SaaS", audience: "SaaS companies", business: "SaaS company" },
-  { slug: "law-firms", name: "Law", audience: "law firms", business: "law firm" },
 ];
 
 export function hubIndustry(slug: string): HubIndustry | undefined {

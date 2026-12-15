@@ -320,24 +320,25 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: "trade",
     // 14 Dec 2026 (Blake): the industry hubs' industries joined the trades, so the question
-    // asks about any business, not only service businesses. Grouped: trades, healthcare,
-    // professional services, the rest. Leads store the label, not the position, so the
-    // order can change. TRADE_BY_HUB below maps each hub to its options.
+    // asks about any business, not only service businesses. 15 Dec 2026 (Blake: the
+    // white-collar professions are "higher impact than any of the home service business"):
+    // grouped professional services, healthcare, trades, the rest. Leads store the label, not
+    // the position, so the order can change. TRADE_BY_HUB below maps each hub to its options.
     question: "What kind of business do you run?",
     options: [
-      { label: "HVAC" },
-      { label: "Plumbing" },
-      { label: "Electrical or another trade" },
-      { label: "Construction company" },
+      { label: "Accounting firm" },
+      { label: "Tax firm" },
+      { label: "Audit firm" },
+      { label: "Law firm" },
+      { label: "Insurance agency" },
       { label: "Dental practice" },
       { label: "Medical or walk-in clinic" },
       { label: "Veterinary clinic" },
       { label: "Another healthcare practice" },
-      { label: "Law firm" },
-      { label: "Accounting firm" },
-      { label: "Tax firm" },
-      { label: "Audit firm" },
-      { label: "Insurance agency" },
+      { label: "HVAC" },
+      { label: "Plumbing" },
+      { label: "Electrical or another trade" },
+      { label: "Construction company" },
       { label: "Logistics company" },
       { label: "Ecommerce brand" },
       { label: "Coaching business" },

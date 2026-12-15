@@ -635,7 +635,7 @@ export const COVERAGE = {
   others: "Anywhere else, we check your listing, your reviews and your website, and add the comparison when we scan your market.",
 } as const;
 
-/** The one line under the home page's form, and under the closing strip on the six trade pages. Same facts as COVERAGE, cut down. */
+/** The one line under the home page's form, and under the closing strip on the industry pages. Same facts as COVERAGE, cut down. */
 export const COVERAGE_LINE =
   "We can compare you with competitors for dental and HVAC in Houston and Dallas, and dental in San Antonio. Anywhere else, we check your listing, your reviews and your website, and add the comparison when we scan your market.";
 

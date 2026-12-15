@@ -1,10 +1,14 @@
 import type { ComponentType } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import AccountingPage from "@/components/industries/accounting";
+import AuditPage from "@/components/industries/audit";
 import DentalPage from "@/components/industries/dental";
 import HvacPage from "@/components/industries/hvac";
+import InsurancePage from "@/components/industries/insurance";
 import LawPage from "@/components/industries/law";
 import PlumbingPage from "@/components/industries/plumbing";
+import TaxPage from "@/components/industries/tax";
 import VeterinaryPage from "@/components/industries/veterinary";
 import WalkInPage from "@/components/industries/walk-in";
 import { IndustryNav } from "@/components/hubs/industry-nav";
@@ -36,6 +40,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * the small parts in src/components/industries/shared.tsx.
  */
 const PAGES: Record<string, ComponentType> = {
+  "accounting-firms": AccountingPage,
+  "tax-firms": TaxPage,
+  "audit-firms": AuditPage,
+  "insurance-agencies": InsurancePage,
   hvac: HvacPage,
   "dental-clinics": DentalPage,
   "law-firms": LawPage,
