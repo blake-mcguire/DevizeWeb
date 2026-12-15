@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# AI News Radar output: stays on this Mac (see src/lib/radar/run.ts)
+/radar/digests/
+/radar/history.json
+/radar/work/
+/radar/snapshots/

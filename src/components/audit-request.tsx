@@ -15,7 +15,7 @@ import { EMAIL, OFFER } from "@/lib/offer-copy";
 export const LEAD_FORM_LIVE: boolean = gate.leadFormReachesPerson === true;
 
 const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent(OFFER.name)}&body=${encodeURIComponent(
-  "Business name:\nWhat you do:\nWhere the work gets stuck:\n"
+  "Business name:\nWhat you do:\nYour biggest recurring costs (software, outside services, manual work):\n"
 )}`;
 
 /**
@@ -25,6 +25,8 @@ const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent(OFFER.name)}&body=$
  * TODO(Blake): the privacy line still says "to send your audit", to match the Privacy
  * page ("to prepare and send your audit, to contact you about it"). Change both together
  * or neither.
+ * 15 Dec 2026 (DRAFT, for Blake): the heading is his Sprint copy's button ("Book your fit call"),
+ * and the email asks about recurring costs, where the Sprint starts, instead of where work gets stuck.
  */
 export function AuditRequest(props: ComponentProps<typeof AuditForm>) {
   if (LEAD_FORM_LIVE) return <AuditForm {...props} />;
@@ -34,17 +36,17 @@ export function AuditRequest(props: ComponentProps<typeof AuditForm>) {
     <div id={slotId} className={cn("scroll-mt-24", className)}>
       <div className="bg-white p-7 text-left md:p-10">
         <h3 className="font-[family-name:var(--font-display)] text-2xl text-[var(--color-ink)] font-medium tracking-tight">
-          Write to us
+          Book your fit call
         </h3>
         <p className="mt-3 text-[var(--color-ink-soft)] leading-relaxed">
-          Tell us your business name, what you do and where the work gets stuck, at{" "}
+          Tell us your business name and what you do at{" "}
           <a
             href={`mailto:${EMAIL}`}
             className="text-[var(--color-ink)] underline underline-offset-4 decoration-[var(--color-ink)]/30 hover:decoration-[var(--color-ink)]"
           >
             {EMAIL}
           </a>
-          , and we&apos;ll set up a time to walk through it.
+          , and we&apos;ll set up your 15-minute fit call.
         </p>
         <div className="mt-6">
           <Button href={MAILTO} native size="lg" className="w-full sm:w-auto">

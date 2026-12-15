@@ -13,11 +13,12 @@ export default function WalkInPage() {
           questions take, from this page's workflow map. */}
       {/* Bold pass 30 Nov 2026 (DRAFT, for Blake): the title is the three questions themselves, and
           the lead walks the patient through the rest of this page's workflow map. */}
+      {/* 15 Dec 2026 (DRAFT, for Blake): the opening names the back-office work across the workflow, not only the missed call. */}
       <PageHero
         eyebrow={<Crumb name="Walk-in clinics" />}
-        title="Are you open? How long's the wait? Do you take my plan?"
-        subhead="Your staff answer those three questions all day, instead of the patient in front of them."
-        lead="Someone with a sore throat on a Sunday checks those facts on a phone and goes wherever answers. Then their clipboard gets retyped, their coverage gets checked by hand, and their follow-up waits for someone to find time."
+        title="Every patient gets typed in twice."
+        subhead="Clipboards retyped, coverage checked by hand, and claims held up at the desk."
+        lead="Your staff answer the same three questions all day: are you open, how long's the wait, do you take my plan. Then the clipboard gets retyped, coverage gets checked by hand, and claims and follow-ups wait for someone to find time."
       >
         <TradeArrow />
       </PageHero>

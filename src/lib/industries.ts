@@ -86,6 +86,10 @@ export type Industry = {
    * Bold pass 30 Nov 2026 (DRAFT, for Blake): every `hook` and `line` rewritten so each card ends
    * on who gets the job when nobody answers, or the hours the desk loses. The workflow steps and
    * notes below are unchanged, and so is law's bar-rule clause.
+   * 15 Dec 2026 (Blake: the home page's industry section was "only alluding toward the AI voice
+   * receptionist"): every `hook` and `line` now names the back-office work across the trade's own
+   * workflow below (quotes, invoices, insurance checks, intake, reminders), not the missed call.
+   * Law's bar-rule clause is unchanged. DRAFT: for Blake.
    */
   line: string;
   /** One search someone types in that moment. */
@@ -100,6 +104,12 @@ export type Industry = {
   workflow: WorkflowStep[];
   /** One line under the map: what has to be true before AI touches this step here. */
   workflowNote?: string;
+  /**
+   * The industry hub (src/lib/hubs/industries.ts) that holds this trade's blog and FAQ. Blake,
+   * 15 Dec 2026: the industry pages link to their blog and FAQ at the top, so a reader finds
+   * them from the industry page or from the blog. Several trades can share one hub.
+   */
+  hub: string;
 };
 
 export type WorkflowStep = { step: string; stuck: string; ai: string };
@@ -107,13 +117,14 @@ export type WorkflowStep = { step: string; stuck: string; ai: string };
 export const INDUSTRIES: Industry[] = [
   {
     slug: "hvac",
+    hub: "home-services",
     name: "HVAC",
     title: "HVAC Companies",
     metaDescription:
       "Where work gets stuck in an HVAC company, from the after-hours call to the maintenance plan, and what AI can take on at each step.",
-    hook: "The AC quit after you went home. Someone else picked up.",
+    hook: "Tickets on the dash. Renewals nobody chased.",
     line:
-      "Nobody shops for AC repair on a nice day. They call when the house is hot and keep dialling until somebody answers. That somebody gets the job.",
+      "Invoices go out days late, dispatch runs on phone calls and memory, and maintenance plans lapse because renewals depend on someone working down a list.",
     search: "ac not cooling",
     compared: true,
     workflow: [
@@ -126,13 +137,14 @@ export const INDUSTRIES: Industry[] = [
   },
   {
     slug: "dental-clinics",
+    hub: "healthcare-practices",
     name: "Dental Clinics",
     title: "Dental Clinics",
     metaDescription:
       "Where work gets stuck in a dental practice, from intake and insurance checks to recall, and what AI can take on at each step.",
-    hook: "A toothache at 7am. A new family looking on Saturday.",
+    hook: "Hours on insurance checks. Treatment plans nobody books.",
     line:
-      "One needs to be seen today. One needs to know you take their plan. Both call while your front desk is checking someone in.",
+      "Your front desk verifies plans by phone or portal before every clinic day, cancelled chairs sit empty, and accepted treatment stalls when nobody follows up.",
     search: "emergency dentist near me",
     compared: true,
     workflow: [
@@ -146,13 +158,14 @@ export const INDUSTRIES: Industry[] = [
   },
   {
     slug: "law-firms",
+    hub: "law-firms",
     name: "Law Firms",
     title: "Law Firms",
     metaDescription:
       "Where work gets stuck in a law firm, from first contact to client updates, and what AI can take on at each step.",
-    hook: "They call once, quietly, and rarely leave a message.",
+    hook: "The same facts, typed three times. Drafts at attorney rates.",
     line:
-      "A DUI at 2am, or a will put off for years. Miss that one call and the next firm on the list gets it. And bar rules limit what your ads and review replies can say.",
+      "Intake gets retyped from calls into forms into the case system, routine first drafts eat attorney hours, and time entries get rebuilt at month's end. And bar rules limit what your ads and review replies can say.",
     search: "dui lawyer near me",
     compared: false,
     workflow: [
@@ -166,13 +179,14 @@ export const INDUSTRIES: Industry[] = [
   },
   {
     slug: "walk-in-clinics",
+    hub: "healthcare-practices",
     name: "Walk-In Clinics",
     title: "Walk-In Clinics",
     metaDescription:
       "Where work gets stuck in a walk-in clinic, from \"are you open\" to follow-up, and what AI can take on at each step.",
-    hook: "Are you open? How long's the wait? Do you take my plan?",
+    hook: "Clipboards retyped. Claims held up at the desk.",
     line:
-      "Someone with a sore throat on a Sunday checks on a phone and goes wherever answers. Your staff answer the same three questions all day, instead of the patient at the desk.",
+      "Patients fill in forms that staff type in again, coverage checks hold up the line, and claims and follow-ups wait for someone to find time.",
     search: "walk in clinic open now",
     compared: false,
     workflow: [
@@ -185,13 +199,14 @@ export const INDUSTRIES: Industry[] = [
   },
   {
     slug: "veterinary-clinics",
+    hub: "healthcare-practices",
     name: "Veterinary Clinics",
     title: "Veterinary Clinics",
     metaDescription:
       "Where work gets stuck in a vet clinic, from the worried 9pm call to wellness reminders, and what AI can take on at each step.",
-    hook: "The dog ate something at 9pm. Who answers?",
+    hook: "Reminders that go out late. Refills piled up at close.",
     line:
-      "The owner is scared and calling now. If you see emergencies, they need to get through. If you don't, the kindest thing your phone can do is say where to go instead.",
+      "Vaccine and wellness reminders depend on someone working down a list, and discharge notes, refills and check-in calls stack up at the end of every day.",
     search: "emergency vet near me",
     compared: false,
     workflow: [
@@ -203,13 +218,14 @@ export const INDUSTRIES: Industry[] = [
   },
   {
     slug: "plumbing-companies",
+    hub: "home-services",
     name: "Plumbing Companies",
     title: "Plumbing Companies",
     metaDescription:
       "Where work gets stuck in a plumbing company, from the emergency call to the quote that never got followed up, and what AI can take on at each step.",
-    hook: "Water on the floor. Nobody waits for a callback.",
+    hook: "The big quote waits for your evening.",
     line:
-      "A burst pipe goes to whoever answers first. A water heater quote waits for your evening at the kitchen table, and the customer doesn't wait with it.",
+      "Water heater and repipe quotes get written at the kitchen table, paper tickets turn into invoices days later, and quotes that didn't close never get a follow-up.",
     search: "emergency plumber",
     compared: false,
     workflow: [
@@ -224,4 +240,9 @@ export const INDUSTRIES: Industry[] = [
 
 export function industryBySlug(slug: string): Industry | undefined {
   return INDUSTRIES.find((i) => i.slug === slug);
+}
+
+/** The trade pages whose blog and FAQ live on this hub, in menu order. */
+export function tradesForHub(hub: string): Industry[] {
+  return INDUSTRIES.filter((i) => i.hub === hub);
 }

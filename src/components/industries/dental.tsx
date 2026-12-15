@@ -13,11 +13,12 @@ export default function DentalPage() {
           card in industries.ts, the calls that land while the desk is busy. */}
       {/* Bold pass 30 Nov 2026 (DRAFT, for Blake): a shorter title, a subhead with the cost (one
           hangs up), and a lead that adds the desk's other work from this page's workflow map. */}
+      {/* 15 Dec 2026 (DRAFT, for Blake): the opening names the back-office work across the workflow, not only the missed call. */}
       <PageHero
         eyebrow={<Crumb name="Dental clinics" />}
-        title="A toothache at 7am. A new family looking on Saturday."
-        subhead="Both call while your front desk is checking someone in. One of them hangs up."
-        lead="The first needs to be seen today. The second wants to know you take their plan before they book. Meanwhile your team is verifying insurance, chasing recalls and filling cancelled chairs by phone, one name at a time."
+        title="Your front desk runs the practice by phone."
+        subhead="Insurance checks, recalls, confirmations and cancelled chairs, one call at a time."
+        lead="Every clinic day starts with plans verified by phone or portal. Cancelled chairs stay empty because nobody had time to work the short-notice list, and accepted treatment stalls without a follow-up. And anything that touches patient information has to stay inside HIPAA."
       >
         <TradeArrow />
       </PageHero>

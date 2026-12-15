@@ -8,7 +8,12 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node --import ./tests/register.mjs --test \"tests/*.test.mjs\"",
-    "check:voice-page": "node --import ./tests/register.mjs tests/check-voice-page.mjs"
+    "check:voice-page": "node --import ./tests/register.mjs tests/check-voice-page.mjs",
+    "blog": "node scripts/open-admin.mjs",
+    "radar:collect": "node --import ./tests/register.mjs scripts/radar.mjs collect",
+    "radar:finish": "node --import ./tests/register.mjs scripts/radar.mjs finish",
+    "radar:telegram": "node --import ./tests/register.mjs scripts/radar.mjs telegram",
+    "radar:snapshot": "node --import ./tests/register.mjs scripts/radar.mjs snapshot"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
@@ -17,9 +22,13 @@
     "@types/mdx": "^2.0.13",
     "@vercel/blob": "2.8.0",
     "@voice-session/web": "0.3.0",
+    "fast-xml-parser": "^5.12.1",
+    "marked": "^18.4.1",
     "next": "16.2.4",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

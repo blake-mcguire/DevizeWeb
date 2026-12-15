@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { ArrowLink, Container, Eyebrow, GetInTouch, H2 } from "@/components/page-parts";
 import { Portrait } from "@/components/people";
-import { JUDGE_LINE, KEEP_PROMISE, PEOPLE } from "@/lib/offer-copy";
+import { JUDGE_LINE, PEOPLE } from "@/lib/offer-copy";
 
 export const metadata: Metadata = {
   title: "About",
@@ -43,8 +43,10 @@ const HOW = [
     body: "What we automated, what it returned, and what we'd automate next. In numbers, not adjectives.",
   },
   {
+    // 15 Dec 2026 (DRAFT, for Blake): it promised the listing, reviews and ad account stay yours,
+    // from the old marketing services. Now it's ownership as Blake's Sprint FAQ states it.
     title: "Leave any month.",
-    body: KEEP_PROMISE,
+    body: "Month to month after the Sprint. Everything we build runs in your accounts, under your control, and you can remove our access any time.",
   },
 ];
 

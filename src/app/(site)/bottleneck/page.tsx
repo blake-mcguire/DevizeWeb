@@ -4,12 +4,12 @@ import { Container, Eyebrow } from "@/components/page-parts";
 import { longestPath } from "@/lib/quiz";
 
 // 1 Dec 2026 (Blake): the quiz is the "Personalized AI Roadmap" everywhere, a quick diagnostic
-// built from the owner's answers; the fuller picture is the diagnostic mapping call. No
+// built from the owner's answers; the next step is the 15-minute fit call (OFFER). No
 // "bottleneck" or "constraint" in what the visitor reads. The address stays /bottleneck.
 export const metadata: Metadata = {
   title: "Your Personalized AI Roadmap",
   description:
-    "A quick diagnostic for service businesses: about three minutes of questions show where your business is held up, what it's costing you, and what we'd automate first.",
+    "A quick diagnostic for your business: about three minutes of questions show where your business is held up, what it's costing you, and what we'd automate first.",
   alternates: { canonical: "/bottleneck" },
 };
 
@@ -46,7 +46,7 @@ export default function BottleneckPage() {
                 Get your Personalized AI Roadmap.
               </h1>
               <p className="mt-4 text-lg leading-relaxed text-[var(--color-ink-soft)]">
-                {`A quick diagnostic, built from your answers. About ${longestPath()} questions show you where your business is held up, what it's costing you, and what we'd automate first. For the fuller picture, you can book a free diagnostic mapping call at the end.`}
+                {`A quick diagnostic, built from your answers. About ${longestPath()} questions show you where your business is held up, what it's costing you, and what we'd automate first. At the end, you can book a 15-minute fit call.`}
               </p>
             </div>
           </div>

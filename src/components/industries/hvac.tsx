@@ -11,11 +11,12 @@ export default function HvacPage() {
     <>
       {/* Bold pass 30 Nov 2026 (DRAFT, for Blake): the subhead names who loses the job, and the
           lead carries the moment on into the quote and the follow-up, from this page's workflow map. */}
+      {/* 15 Dec 2026 (DRAFT, for Blake): the opening names the back-office work across the workflow, not only the missed call. */}
       <PageHero
         eyebrow={<Crumb name="HVAC" />}
-        title="The AC quit at 6:40. Your office closed at 5."
-        subhead="That job goes to whoever picks up. Tonight, that isn't you."
-        lead="Nobody shops for AC repair on a nice day. They call when the house is hot, and they keep dialling until someone answers. Then the replacement quote waits for your evening, and the follow-up waits for someone to remember."
+        title="The jobs get done. The paperwork doesn't."
+        subhead="Quotes written at night, invoices out days late, renewals nobody chased. That's where the money leaks."
+        lead="Your techs finish the work in the field. Then the replacement quote waits for your evening, tickets pile up on the dash, dispatch runs on phone calls and memory, and tune-up renewals depend on someone working down a list."
       >
         <TradeArrow />
       </PageHero>

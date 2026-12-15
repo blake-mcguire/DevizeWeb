@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { EMAIL, OFFER } from "@/lib/offer-copy";
 import {
@@ -14,6 +14,7 @@ import {
   ownPick,
   questionsFor,
   scoreQuiz,
+  tradeOptionsFor,
   type QuizAnswers,
   type QuizQuestion,
   type SubId,
@@ -126,7 +127,8 @@ function BookingStep({ leadId, email, fit }: { leadId: string | null; email: str
   // time, then sends a calendar invite, and the Map itself is a phone call, not a video meeting.
   // 1 Dec 2026 (Blake): the call is the fuller picture after this quick read.
   const intro = fit
-    ? `It's a free phone call, not a video meeting, and it goes further than this quick read. We walk through how work moves through your business, check what your answers pointed to, and show you what automating it would take. If there's nothing worth fixing, we'll say so.`
+    ? // 14 Dec 2026: the fit call, in Blake's AI Profit Sprint copy (section 9). DRAFT: for Blake.
+      `Fifteen minutes on the phone, not a video meeting. No logins, no uploads, no pitch deck. We check what your answers pointed to and give you a straight answer on whether we think we can help.`
     : `We usually start with businesses of five or more people. Tell us when to call anyway, and we'll tell you straight whether we can help yet.`;
 
   async function choose(choice: string) {
@@ -206,9 +208,35 @@ function BookingStep({ leadId, email, fit }: { leadId: string | null; email: str
   );
 }
 
+// The industry hub a visitor came from (/bottleneck?industry=<hub>). The page is static, so
+// this is null on the server and while hydrating, then the address's value in the browser.
+const noop = () => () => {};
+const useHubParam = () =>
+  useSyncExternalStore(
+    noop,
+    () => new URLSearchParams(window.location.search).get("industry"),
+    () => null,
+  );
+
 export function BottleneckQuiz() {
-  const [at, setAt] = useState(0);
-  const [answers, setAnswers] = useState<QuizAnswers>({});
+  // From an industry hub's button: the first question's options for that industry
+  // (tradeOptionsFor). One option is answered for them and the quiz opens on the next
+  // question; several narrow the first question to those.
+  const hub = useHubParam();
+  const preset = useMemo(() => tradeOptionsFor(hub), [hub]);
+  const presetTrade = preset?.length === 1 ? preset[0] : undefined;
+  const [showAll, setShowAll] = useState(false);
+  const narrow = preset && preset.length > 1 && !showAll ? preset : null;
+  const start = presetTrade === undefined ? 0 : 1;
+
+  const [step, setAt] = useState<number | null>(null);
+  const at = step ?? start;
+  const [picked, setAnswers] = useState<QuizAnswers>({});
+  // An answer the visitor gives (Back to the first question) always beats the preset.
+  const answers = useMemo(
+    () => (presetTrade !== undefined && typeof picked.trade !== "number" ? { ...picked, trade: presetTrade } : picked),
+    [picked, presetTrade],
+  );
   const [confirmed, setConfirmed] = useState<boolean | null>(null);
   const [pick, setPick] = useState<SubId | null>(null);
   const [sent, setSent] = useState(false);
@@ -218,6 +246,9 @@ export function BottleneckQuiz() {
   const [error, setError] = useState<string | null>(null);
   const started = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (preset) track("quiz_preset", { industry: hub });
+  }, [hub, preset]);
 
   const screens = useMemo(() => screensFor(answers, confirmed), [answers, confirmed]);
   const screen = screens[Math.min(at, screens.length - 1)];
@@ -229,7 +260,7 @@ export function BottleneckQuiz() {
   }, [at, sent]);
 
   function next() {
-    setAt((n) => n + 1);
+    setAt((n) => (n ?? start) + 1);
   }
 
   function answer(q: QuizQuestion, option: number) {
@@ -355,7 +386,7 @@ export function BottleneckQuiz() {
           <p className="font-bold text-[var(--color-ink)]">The order we&apos;d go in</p>
           <ol className="mt-3 space-y-2 text-[var(--color-ink-soft)]">
             <li>
-              <span className="font-bold text-[var(--color-ink)]">1.</span> {"Two weeks of measuring, to confirm where the hours and the leaks really are."}
+              <span className="font-bold text-[var(--color-ink)]">1.</span> {"A look at your P&L and systems, with read-only access, to confirm where the costs and the leaks really are."}
             </li>
             <li>
               <span className="font-bold text-[var(--color-ink)]">2.</span> {`Fix ${c.name.toLowerCase()}, with a before number and a target.`}
@@ -554,6 +585,13 @@ export function BottleneckQuiz() {
 
   // ---- A question ----------------------------------------------------------------------
   const q = screen.q;
+  // The kind-of-business question, arriving from a hub that covers several: just those, then
+  // the catch-all (always last), and a link to every option.
+  const shown =
+    q.id === "trade" && narrow
+      ? [...new Set([...narrow, q.options.length - 1])]
+      : q.options.map((_, i) => i);
+  const long = shown.length > 8;
   return (
     <div>
       {progress}
@@ -561,13 +599,18 @@ export function BottleneckQuiz() {
         {q.question}
       </h2>
       {q.hint && <p className="mt-2 text-[var(--color-ink-soft)]">{q.hint}</p>}
-      <ul className="mt-6 grid grid-cols-1 gap-3">
-        {q.options.map((option, i) => (
-          <li key={option.label}>
-            <Choice label={option.label} selected={answers[q.id] === i} onClick={() => answer(q, i)} />
+      <ul className={cn("mt-6 grid grid-cols-1 gap-3", long && "sm:grid-cols-2")}>
+        {shown.map((i) => (
+          <li key={q.options[i].label}>
+            <Choice label={q.options[i].label} selected={answers[q.id] === i} onClick={() => answer(q, i)} />
           </li>
         ))}
       </ul>
+      {q.id === "trade" && narrow && (
+        <button type="button" onClick={() => setShowAll(true)} className={cn(LINK, "mt-5")}>
+          See every kind of business
+        </button>
+      )}
     </div>
   );
 }

@@ -1,0 +1,257 @@
+# ---------------------------------------------------------------------------
+# AI News Radar: the feeds it reads every Monday.
+#
+# Edit this file (on GitHub or locally) to add, remove or re-weight a source.
+# The next run reads the version on the main branch, so a change here needs no
+# code change and no redeploy.
+#
+#   name:    how the source is named in the digest ("Source:" line)
+#   url:     the RSS or Atom feed address
+#   type:    primary = the company's own announcements (preferred as the Link)
+#            news    = trade press coverage
+#            roundup = discovery only; never used as the Link if a primary or
+#                      news source covers the same story
+#   weight:  1 to 3, how much to trust/boost this source in ranking
+#            (final rank = Claude's 0-10 "actionable" score x weight)
+#   enabled: false pauses a source without deleting it
+#   lane:    ready    = products and features a business can switch on now (default)
+#            frontier = research, techniques, new models, startup launches and
+#                       practitioner write-ups, for the "On the frontier" section.
+#            Claude moves a story to the other section when it fits there better.
+#   topics_only: true keeps only stories that match a frontier topic in
+#            mission.yaml (for general feeds like Hacker News)
+#
+# A url on hn.algolia.com is Hacker News's own search (free, no key): the run adds
+# the week's dates, so it covers the whole week, unlike HN's RSS feeds.
+#
+# A feed that is down, slow (over 10 seconds), malformed or stale is logged on
+# /admin/radar and skipped; it never stops the run. "Stale" means its newest
+# item is more than 30 days old.
+# ---------------------------------------------------------------------------
+sources:
+  - name: OpenAI News
+    url: https://openai.com/news/rss.xml
+    type: primary
+    weight: 3
+    enabled: true
+
+  # Anthropic has no official feed. This is a community mirror, so it could break.
+  - name: Anthropic News
+    url: https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml
+    type: primary
+    weight: 3
+    enabled: true
+
+  # Atom. Redirects to FeedBurner (redirects are followed).
+  - name: Google Workspace Updates
+    url: https://workspaceupdates.googleblog.com/feeds/posts/default
+    type: primary
+    weight: 3
+    enabled: true
+
+  - name: Google Workspace Blog
+    url: https://blog.google/products/workspace/rss/
+    type: primary
+    weight: 3
+    enabled: true
+
+  # AI search and SEO changes.
+  - name: Google Search Central
+    url: https://developers.google.com/search/blog/feed.xml
+    type: primary
+    weight: 2
+    enabled: true
+
+  # Newest item seen on Dec 14, 2026 was from May 2026. The admin page flags it if still stale.
+  - name: Google AI Blog
+    url: https://blog.google/technology/ai/rss/
+    type: primary
+    weight: 2
+    enabled: true
+
+  # Some items have empty GUIDs; the radar dedupes by URL, so that's fine.
+  - name: Microsoft 365 Blog
+    url: https://www.microsoft.com/en-us/microsoft-365/blog/feed/
+    type: primary
+    weight: 3
+    enabled: true
+
+  # Very broad; relies on the mission filter.
+  - name: Meta Newsroom
+    url: https://about.fb.com/feed/
+    type: primary
+    weight: 2
+    enabled: true
+
+  - name: Zapier Blog
+    url: https://zapier.com/blog/feeds/latest/
+    type: news
+    weight: 2
+    enabled: true
+
+  - name: TechCrunch AI
+    url: https://techcrunch.com/category/artificial-intelligence/feed/
+    type: news
+    weight: 2
+    enabled: true
+
+  # Not verified when this list was made. Check its health on the first run.
+  - name: The Verge AI
+    url: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+    type: news
+    weight: 1
+    enabled: true
+
+  - name: 9to5Google
+    url: https://9to5google.com/feed/
+    type: news
+    weight: 1
+    enabled: true
+
+  # SMB-focused but noisy.
+  - name: Small Business Trends
+    url: https://smallbiztrends.com/feed
+    type: news
+    weight: 2
+    enabled: true
+
+  # Not strictly valid XML (unescaped "&"); the radar's parser copes.
+  - name: PYMNTS SMBs
+    url: https://www.pymnts.com/category/smbs/feed/
+    type: news
+    weight: 1
+    enabled: true
+
+  # AI search and SEO changes.
+  - name: Search Engine Land
+    url: https://searchengineland.com/feed
+    type: news
+    weight: 1
+    enabled: true
+
+  # Stale since 2023. Kept here, paused, so nobody re-adds it by accident.
+  - name: Shopify News
+    url: https://www.shopify.com/news/feed
+    type: primary
+    weight: 1
+    enabled: false
+
+# Worth adding once their feed URLs are confirmed: the HubSpot product blog, the
+# QuickBooks/Intuit blog, the Xero blog, the Square newsroom, the Canva newsroom,
+# the Salesforce small business blog, and SMB-focused AI newsletters (as roundup).
+
+  # -------------------------------------------------------------------------
+  # On the frontier: research, the cutting edge, and what builders are doing.
+  # -------------------------------------------------------------------------
+
+  # Every story with 100+ points this week; only the AI ones are kept.
+  - name: Hacker News
+    url: https://hn.algolia.com/api/v1/search_by_date?tags=story&numericFilters=points>100
+    type: news
+    lane: frontier
+    topics_only: true
+    weight: 2
+
+  # Y Combinator startups launching on Hacker News ("Launch HN"), any points.
+  - name: Launch HN (YC startups)
+    url: https://hn.algolia.com/api/v1/search_by_date?tags=launch_hn
+    type: primary
+    lane: frontier
+    weight: 2
+
+  - name: Y Combinator Blog
+    url: https://www.ycombinator.com/blog/rss/
+    type: primary
+    lane: frontier
+    weight: 2
+
+  # Hands-on notes on new models and tools, almost daily.
+  - name: Simon Willison
+    url: https://simonwillison.net/atom/everything/
+    type: news
+    lane: frontier
+    weight: 3
+
+  # Ethan Mollick (Wharton): what AI changes about work, with evidence.
+  - name: One Useful Thing
+    url: https://www.oneusefulthing.org/feed
+    type: news
+    lane: frontier
+    weight: 3
+
+  # Jack Clark's weekly research roundup.
+  - name: Import AI
+    url: https://importai.substack.com/feed
+    type: roundup
+    lane: frontier
+    weight: 2
+
+  - name: Latent Space
+    url: https://www.latent.space/feed
+    type: news
+    lane: frontier
+    weight: 2
+
+  # Nathan Lambert on open models and training.
+  - name: Interconnects
+    url: https://www.interconnects.ai/feed
+    type: news
+    lane: frontier
+    weight: 2
+
+  - name: Google DeepMind Blog
+    url: https://deepmind.google/blog/rss.xml
+    type: primary
+    lane: frontier
+    weight: 2
+
+  - name: Google Research Blog
+    url: https://research.google/blog/rss/
+    type: primary
+    lane: frontier
+    weight: 1
+
+  - name: Microsoft Research Blog
+    url: https://www.microsoft.com/en-us/research/feed/
+    type: primary
+    lane: frontier
+    weight: 1
+
+  # Open models and tooling.
+  - name: Hugging Face Blog
+    url: https://huggingface.co/blog/feed.xml
+    type: primary
+    lane: frontier
+    weight: 2
+
+  - name: MIT Technology Review AI
+    url: https://www.technologyreview.com/topic/artificial-intelligence/feed
+    type: news
+    lane: frontier
+    weight: 2
+
+  # Short factual write-ups of new models, papers, repos and launches, dozens a day.
+  # Its feed holds only the latest 50 items (about two days), so a weekly run sees
+  # roughly the two days before it. A roundup, so an original source wins when both
+  # cover the same story.
+  - name: AlphaSignal
+    url: https://alphasignal.ai/feed.xml
+    type: roundup
+    lane: frontier
+    weight: 2
+
+  - name: Ahead of AI (Sebastian Raschka)
+    url: https://magazine.sebastianraschka.com/feed
+    type: news
+    lane: frontier
+    weight: 1
+
+  # Every new AI paper on arXiv: hundreds a day, so it is off by default. The
+  # sources above surface the papers that matter. Turn on if you want the firehose.
+  - name: arXiv cs.AI
+    url: https://rss.arxiv.org/rss/cs.AI
+    type: primary
+    lane: frontier
+    topics_only: true
+    weight: 1
+    enabled: false

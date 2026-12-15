@@ -1,0 +1,180 @@
+# ---------------------------------------------------------------------------
+# AI News Radar: what "aligned with the Devize mission" means.
+#
+# The filter and the ranking read this file on every run, so you can tune the
+# results without touching code. Matching ignores upper/lower case and matches
+# whole words or phrases ("Meta" does not match "metadata").
+# ---------------------------------------------------------------------------
+
+# Sent to Claude with every run, together with the audience. Claude scores each
+# story 0 to 10 for how actionable it is for this audience.
+mission: >
+  Help small and mid-sized businesses become AI-enabled companies by finding
+  AI uses that add revenue or cut recurring overhead, then building them.
+
+audience: Owners and operators of businesses with 5 to 200 employees.
+
+# Stories should map to at least one of these. A line with "and" counts each
+# part: "bookkeeping and finance" matches "bookkeeping" or "finance".
+business_functions:
+  - sales
+  - marketing
+  - customer service
+  - bookkeeping and finance
+  - operations and scheduling
+  - hiring and HR
+  - admin and back office
+
+# Boosts stories about tools SMBs already pay for. A story that names one of
+# these is also kept even if it matches an exclude signal.
+tools_smbs_use:
+  - Google Workspace
+  - Microsoft 365
+  - ChatGPT
+  - Claude
+  - Gemini
+  - QuickBooks
+  - Xero
+  - HubSpot
+  - Shopify
+  - Square
+  - Slack
+  - Zoom
+  - Zapier
+  - Meta
+
+# Phrases that suggest something shipped and is usable. Each one found boosts a story.
+include_signals:
+  - now available
+  - rolling out
+  - launches
+  - generally available
+  - new plugin
+  - integration
+  - free tier
+  - price
+
+# Dropped unless the story also names a tool or a business function above,
+# and demoted when it does.
+exclude_signals:
+  - raises
+  - funding round
+  - valuation
+  - benchmark
+  - research paper
+  - enterprise only
+  - rumor
+
+# Kinds of business Claude writes "industry angles" for: for every story that makes
+# the digest, 1 to 3 ideas for a specific automation for a specific kind of business
+# (for example, an agent inside an accounting firm's client portal that chases the
+# documents clients still owe). Ideas for posts and prospect assets; they are AI
+# research notes, so they never go into a post. Put your target industries first.
+industries:
+  - Accounting firms
+  - Tax firms
+  - Audit firms
+  - Insurance agencies
+  - Healthcare practices (dental, medical, therapy)
+  - Logistics companies
+  - Home service businesses (HVAC, plumbing, electrical, roofing)
+  - Construction companies
+  - Ecommerce brands
+  - Coaching businesses
+  - Info product businesses (courses, memberships)
+  - SaaS companies
+  - Law firms
+
+# The "On the frontier" section: research, techniques, new models, startup
+# launches and practitioner write-ups. Claude scores these 0 to 10 for how much
+# a consultant could learn from them to build something new for SMBs.
+frontier:
+  # At most this many frontier stories in a digest (6 or higher only).
+  max_items: 10
+
+  # What the frontier is about. Ranks frontier stories, and Hacker News keeps
+  # only stories that match one of these.
+  topics:
+    - AI
+    - LLM
+    - LLMs
+    - agent
+    - agents
+    - agentic
+    - model
+    - models
+    - open weights
+    - open source
+    - open-source
+    - reasoning
+    - fine-tuning
+    - RAG
+    - retrieval
+    - embeddings
+    - inference
+    - GPU
+    - voice
+    - speech
+    - multimodal
+    - computer use
+    - MCP
+    - automation
+    - machine learning
+    - neural
+    - transformer
+    - evals
+    - benchmark
+    - GPT
+    - ChatGPT
+    - Claude
+    - Gemini
+    - Copilot
+    - OpenAI
+    - Anthropic
+    - DeepMind
+    - Llama
+    - Mistral
+    - Qwen
+    - DeepSeek
+    - Launch HN
+
+  # Words that mark research or cutting-edge work. A story on a product feed
+  # (OpenAI News, say) that has one of these can move to the frontier section.
+  signals:
+    - research
+    - paper
+    - study
+    - benchmark
+    - evals
+    - open source
+    - open-source
+    - open weights
+    - technique
+    - dataset
+    - architecture
+    - fine-tuning
+    - experiment
+    - preprint
+    - arXiv
+    - Launch HN
+    - how we built
+    # Company case studies: AI put to work inside a business's existing tools.
+    - case study
+    - customer story
+    - deployed
+    - in production
+
+  # Frontier stories with any of these are dropped.
+  exclude_signals:
+    - election
+    - lawsuit
+    - sues
+    - celebrity
+    - stock price
+
+# At most this many "Ready to use" stories in a digest. Only stories Claude scores
+# 6 or higher make it in, so a quiet week can have fewer.
+max_items: 15
+
+# How far back each run looks, in days.
+lookback_days: 7

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { ADVERTISER_GUIDE } from "@/lib/menu";
-import { ADS_FINE_PRINT, CONTACT_LINE, OFFER } from "@/lib/offer-copy";
+import { ADS_FINE_PRINT, CONTACT_LINE, OFFER, QUIZ } from "@/lib/offer-copy";
 
 /**
  * Small building blocks for the marketing pages. Plain server components: all the
@@ -175,31 +175,16 @@ export function HeroImage({ src, top = false }: { src: string; top?: boolean }) 
     <>
       {/* scale-[1.12]: hero-bg.jpg has small grey tick marks near its edges. This crops them out. */}
       <Image src={src} alt="" fill sizes="100vw" loading="eager" fetchPriority="high" className={cn("-z-20 scale-[1.12] object-cover", top && "object-[50%_18%]")} />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#120739]/75 via-[#120739]/35 to-transparent" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#120739]/90 via-[#120739]/60 to-[#120739]/15" />
     </>
   );
 }
 
 /**
- * The solid purple panel that overlaps a hero's lower edge, on every width. On a wide
- * screen it runs off the page's right edge, and `corner` fills the white space left of it.
- */
-export function HeroPanel({ children, corner }: { children: ReactNode; corner?: ReactNode }) {
-  return (
-    <div className="relative z-10 mx-5 -mt-20 md:mx-6 md:-mt-32 lg:mx-0">
-      {corner && (
-        <div className="absolute bottom-0 left-0 top-32 hidden w-[33%] items-center pr-6 lg:flex lg:pl-[max(1.5rem,calc((100vw-76rem)/2+1.5rem))]">{corner}</div>
-      )}
-      <div className="on-navy bg-[var(--color-panel)] lg:ml-[33%]">
-        <div className="px-5 py-9 md:px-14 md:py-12 lg:pr-[max(3.5rem,calc((100vw-76rem)/2+1.5rem))]">{children}</div>
-      </div>
-    </div>
-  );
-}
-
-/**
- * A page's opening: the image, a big white line, and the panel with a bold subhead, one
- * short paragraph and whatever comes after them. With nothing for the panel, no panel.
+ * A page's opening: the image, then everything in one column on it: the eyebrow, the big white
+ * line, a bold subhead, one short paragraph and whatever comes after them (buttons, a link).
+ * Blake, 15 Dec 2026: "the purple square on the right hand side of the screen that holds the
+ * subheader is off putting", so the panel that overlapped the hero's lower edge is gone.
  */
 export function PageHero({
   eyebrow,
@@ -207,43 +192,71 @@ export function PageHero({
   subhead,
   lead,
   imageTop = false,
-  corner,
-  actionsClassName,
   children,
 }: {
   eyebrow?: ReactNode;
   title: ReactNode;
   subhead?: ReactNode;
   lead?: ReactNode;
-  /** What sits in the white corner beside the panel on a wide screen. Nothing unless a page passes it. */
-  corner?: ReactNode;
-  /** Classes for the box around `children` in the panel, e.g. to hide it where `corner` takes over. */
-  actionsClassName?: string;
-  /** Show the top of the image, so its busiest part sits behind the panel and not the words. */
+  /** Show the top of the image, so its busiest part sits away from the words. */
   imageTop?: boolean;
   children?: ReactNode;
 }) {
-  const panel = Boolean(subhead || lead || children);
   return (
-    <section>
-      <div className="relative isolate overflow-hidden bg-[var(--color-navy)]">
-        {/* Blake, 5 Nov 2026: every hero keeps the original image, public/hero-bg.jpg. Do not swap it per page. */}
-        <HeroImage src="/hero-bg.jpg" top={imageTop} />
-        <Container className={cn("pt-14 md:pt-24", panel ? "pb-32 md:pb-52" : "pb-24 md:pb-36")}>
-          {eyebrow && <div className="mb-5 text-[1.0625rem] font-bold text-white/90 md:text-xl">{eyebrow}</div>}
-          <h1 className="reveal max-w-5xl font-[family-name:var(--font-display)] text-[2.625rem] leading-[1.05] text-white md:text-[4.25rem] md:leading-[1.03]">
-            {title}
-          </h1>
-        </Container>
-      </div>
-      {panel && (
-        <HeroPanel corner={corner}>
-          {subhead && <p className="text-[1.375rem] font-extrabold leading-snug tracking-[-0.025em] text-white [text-wrap:balance] md:text-[1.75rem]">{subhead}</p>}
-          {lead && <p className="mt-3 max-w-2xl text-white/90 leading-relaxed">{lead}</p>}
-          {children && <div className={cn("mt-6", actionsClassName)}>{children}</div>}
-        </HeroPanel>
-      )}
+    <section className="relative isolate overflow-hidden bg-[var(--color-navy)]">
+      {/* Blake, 5 Nov 2026: every hero keeps the original image, public/hero-bg.jpg. Do not swap it per page. */}
+      <HeroImage src="/hero-bg.jpg" top={imageTop} />
+      <Container className="pb-16 pt-14 md:pb-24 md:pt-24">
+        {eyebrow && <div className="mb-5 text-[1.0625rem] font-bold text-white/90 md:text-xl">{eyebrow}</div>}
+        <h1 className="reveal max-w-5xl font-[family-name:var(--font-display)] text-[2.625rem] leading-[1.05] text-white md:text-[4.25rem] md:leading-[1.03]">
+          {title}
+        </h1>
+        {subhead && (
+          <p className="mt-6 max-w-3xl text-[1.25rem] font-bold leading-snug tracking-[-0.02em] text-white [text-wrap:pretty] md:mt-8 md:text-[1.5rem]">{subhead}</p>
+        )}
+        {lead && <p className="mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-white/80 [text-wrap:pretty] md:text-lg">{lead}</p>}
+        {children && <div className="mt-8 md:mt-10">{children}</div>}
+      </Container>
     </section>
+  );
+}
+
+/**
+ * The two asks in a hero (15 Dec 2026): the fit call as the button, the way into the AI Profit
+ * Sprint (Blake's copy, section 1), and the free quiz as the lighter link beside it. `native` on
+ * the home page, where the form is on the same page.
+ */
+export function HeroActions({ native = false }: { native?: boolean }) {
+  return (
+    <div className="flex flex-col gap-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">
+      <Button href={native ? "#contact" : "/#contact"} native={native} variant="white" size="lg" className="self-start">
+        {OFFER.cta}
+      </Button>
+      <ArrowLink href={QUIZ.href} tone="light">
+        {QUIZ.cta}
+      </ArrowLink>
+    </div>
+  );
+}
+
+/** Questions that open one at a time, with the plus that turns into a cross. What We Do and the AI Profit Sprint page. */
+export function FaqList({ items, className }: { items: { q: string; a: ReactNode }[]; className?: string }) {
+  return (
+    <div className={cn("divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]", className)}>
+      {items.map((item) => (
+        <details key={item.q} className="group py-5">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 [&::-webkit-details-marker]:hidden">
+            <span className="text-[1.125rem] font-bold leading-snug text-[var(--color-ink)]">{item.q}</span>
+            <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-[var(--color-brand)] text-[var(--color-brand)] transition-transform group-open:rotate-45">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+              </svg>
+            </span>
+          </summary>
+          <p className="mt-4 leading-relaxed text-[var(--color-ink-soft)]">{item.a}</p>
+        </details>
+      ))}
+    </div>
   );
 }
 

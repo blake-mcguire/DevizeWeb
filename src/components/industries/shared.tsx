@@ -41,7 +41,7 @@ export function Crumb({ name }: { name: string }) {
 
 /**
  * The end of every trade page: that trade's case studies (nothing until there's one), then
- * the contact strip. Since 30 Nov the close offers a workflow walkthrough (CONTACT_LINE in
+ * the contact strip. Since 14 Dec the close offers the 15-minute fit call (CONTACT_LINE in
  * src/lib/offer-copy.ts), not a ranking comparison.
  */
 export function TradeClose({ slug }: { slug: string }) {
@@ -67,11 +67,12 @@ export function WorkflowMap({ slug, noun }: { slug: string; noun: string }) {
       {/* Bold pass 30 Nov 2026 (DRAFT, for Blake): the reader follows one job through, and the
           intro still says plainly that this is a typical map and theirs gets redrawn from their numbers. */}
       <div className="max-w-3xl">
-        <Eyebrow>Where your hours go</Eyebrow>
+        <Eyebrow>Where AI pays</Eyebrow>
         <H2 className="mt-3">{`Follow one job through ${noun}.`}</H2>
         <p className="mt-5 text-lg leading-relaxed text-[var(--color-ink-soft)]">
           {/* 1 Dec 2026 (Blake): no two businesses are the same, but they share the same kinds of work. */}
-          {`No two businesses are the same, but most share the same kinds of work. Here's how a job usually moves through ${noun}, where it tends to get stuck, and what AI can take off your people at each step. Yours gets drawn from your own numbers before we build anything.`}
+          {/* 15 Dec 2026 (DRAFT, for Blake): each step's payoff in the mission's terms (a cost cut, revenue kept, hours back), and the map starts from the P&L like the offer. */}
+          {`No two businesses are the same, but most share the same kinds of work. Here's how a job usually moves through ${noun}, where it tends to get stuck, and what AI can take on at each step: a cost cut, revenue that stops slipping away, or hours back. Yours gets drawn from your own P&L and systems before we build anything.`}
         </p>
       </div>
       <ol className="mt-12 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">

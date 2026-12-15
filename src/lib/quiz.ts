@@ -2,7 +2,7 @@
  * The Bottleneck Finder (Blake, 30 Nov 2026). A branching diagnosis, run like a good sales
  * conversation:
  *
- *   1. The basics: trade and team size.
+ *   1. The basics: kind of business and team size.
  *   2. The outcome: what the owner wants the business to look like in a year.
  *   3. The fork: is the constraint getting and winning work (marketing and sales), or
  *      delivering it without the owner (operations and systems)?
@@ -319,16 +319,31 @@ function focusQuestion(category: Category): QuizQuestion {
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: "trade",
-    question: "What kind of service business do you run?",
+    // 14 Dec 2026 (Blake): the industry hubs' industries joined the trades, so the question
+    // asks about any business, not only service businesses. Grouped: trades, healthcare,
+    // professional services, the rest. Leads store the label, not the position, so the
+    // order can change. TRADE_BY_HUB below maps each hub to its options.
+    question: "What kind of business do you run?",
     options: [
       { label: "HVAC" },
       { label: "Plumbing" },
       { label: "Electrical or another trade" },
+      { label: "Construction company" },
       { label: "Dental practice" },
       { label: "Medical or walk-in clinic" },
       { label: "Veterinary clinic" },
+      { label: "Another healthcare practice" },
       { label: "Law firm" },
-      { label: "Another service business" },
+      { label: "Accounting firm" },
+      { label: "Tax firm" },
+      { label: "Audit firm" },
+      { label: "Insurance agency" },
+      { label: "Logistics company" },
+      { label: "Ecommerce brand" },
+      { label: "Coaching business" },
+      { label: "Info product business" },
+      { label: "SaaS company" },
+      { label: "Another kind of business" },
     ],
   },
   {
@@ -500,6 +515,37 @@ export function longestPath(): number {
 }
 
 /** The questions this owner is asked, in order, given the branch they picked (if any yet). */
+/**
+ * The first question's options for each industry hub (/ai-automation/<slug>), whose
+ * roadmap buttons link to /bottleneck?industry=<slug>. One option: it's answered for the
+ * visitor and the quiz opens on the next question (Back still changes it). Several: the
+ * question shows just those, with the catch-all and a way to see every option.
+ */
+export const TRADE_BY_HUB: Record<string, string[]> = {
+  "accounting-firms": ["Accounting firm"],
+  "tax-firms": ["Tax firm"],
+  "audit-firms": ["Audit firm"],
+  "insurance-agencies": ["Insurance agency"],
+  "healthcare-practices": ["Dental practice", "Medical or walk-in clinic", "Veterinary clinic", "Another healthcare practice"],
+  "logistics-companies": ["Logistics company"],
+  "home-services": ["HVAC", "Plumbing", "Electrical or another trade"],
+  "construction-companies": ["Construction company"],
+  "ecommerce-brands": ["Ecommerce brand"],
+  "coaching-businesses": ["Coaching business"],
+  "info-product-businesses": ["Info product business"],
+  "saas-companies": ["SaaS company"],
+  "law-firms": ["Law firm"],
+};
+
+/** The trade question's option indexes for a hub, or null for an unknown or missing one. */
+export function tradeOptionsFor(hub: string | null | undefined): number[] | null {
+  const labels = hub ? TRADE_BY_HUB[hub] : undefined;
+  if (!labels) return null;
+  const options = QUIZ_QUESTIONS.find((q) => q.id === "trade")?.options ?? [];
+  const found = labels.map((l) => options.findIndex((o) => o.label === l)).filter((i) => i >= 0);
+  return found.length ? found : null;
+}
+
 export function questionsFor(answers: QuizAnswers): QuizQuestion[] {
   const branch = branchOf(answers);
   return QUIZ_QUESTIONS.filter((q) => !q.branch || q.branch === branch);
@@ -676,7 +722,8 @@ export const USUAL_FIXES = {
     { title: "Hire someone", body: "A salary, someone else to manage, and months before they're up to speed. Then you grow, and the same step jams again." },
     { title: "Buy an AI tool", body: "Another login, picked from a demo instead of from where your work actually waits. A few months later, nobody opens it." },
   ],
-  ours: "We start from your numbers, not a demo. We map the workflow, automate the one step holding it back, measure it before and after, and move to the next. The measuring keeps running, so each new hold-up gets found and automated as you grow, instead of landing back on your desk.",
+  // 15 Dec 2026 (DRAFT, for Blake): the offer's order (P&L, build, verify, then the next one), in place of measuring hours.
+  ours: "We start from your numbers, not a demo. We go through your P&L, find what AI can cut or bring in, build the fix and prove it in your actual spend before we invoice. Then we take on the next one, so each new hold-up gets fixed as you grow, instead of landing back on your desk.",
 } as const;
 
 /** The plain-text summary of a result, for an email. */

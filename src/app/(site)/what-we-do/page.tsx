@@ -3,11 +3,11 @@ import Link from "next/link";
 import { CaseStudies } from "@/components/case-studies";
 import { Flywheel } from "@/components/flywheel";
 import { JsonLd } from "@/components/json-ld";
-import { ArrowLink, Eyebrow, Findings, GetInTouch, H2, H3, PageHero, Section, Sources, citer, type Source } from "@/components/page-parts";
+import { ArrowLink, Eyebrow, FaqList, Findings, GetInTouch, H2, H3, HeroActions, PageHero, Section, Sources, citer, type Source } from "@/components/page-parts";
+import { Button } from "@/components/ui/button";
 import { caseStudiesFor } from "@/lib/case-studies";
 import { cn } from "@/lib/cn";
 import { INDUSTRIES } from "@/lib/industries";
-import { SEO_REVIEWS } from "@/lib/menu";
 import {
   ADOPTION_BASIS,
   ECOMMERCE_BASIS,
@@ -15,17 +15,18 @@ import {
   ENGAGEMENT,
   HOW_WE_DO_IT,
   HOW_WE_DO_IT_HEADING,
-  LABEL,
-  POSITIONING,
   QUIZ,
+  SITE_DESCRIPTION,
+  ADVISORY_FAQ,
+  OFFER,
+  SPRINT_TEASER,
   THESIS_SOURCES,
-  TIME_TRACKING,
   WHAT_WE_DO_HERO,
 } from "@/lib/offer-copy";
 
 export const metadata: Metadata = {
   title: "What We Do and How It Works",
-  description: `Devize is an ${LABEL} for service-based businesses. ${POSITIONING}`,
+  description: SITE_DESCRIPTION,
   alternates: { canonical: "/what-we-do" },
 };
 
@@ -35,45 +36,11 @@ const SOURCES: Source[] = [THESIS_SOURCES.ecommerce, THESIS_SOURCES.ecommerce199
 const cite = citer(SOURCES);
 
 /**
- * Rewritten 30 Nov 2026 for the AI transformation positioning. DRAFT: for Blake to confirm. It feeds both the list and the FAQPage JSON-LD.
- * Bold pass 30 Nov 2026 (DRAFT, for Blake): every answer sharpened, and two questions added that
- * an owner weighing this asks first (why now, and why this isn't another tool). The cancel
- * answer is unchanged: it states the terms.
+ * 15 Dec 2026: questions about AI implementation in general (ADVISORY_FAQ in
+ * src/lib/offer-copy.ts); the Sprint's own FAQ is on /ai-profit-sprint. It feeds both the list
+ * and the FAQPage JSON-LD.
  */
-const QUESTIONS: { q: string; a: string; sources?: Source[] }[] = [
-  {
-    q: "Why now, and not next year?",
-    // 1 Dec 2026: the same first mover as the home page's Why now, in work every trade has.
-    a: "Because somebody in your market will be first to put the calls, scheduling, follow-ups and paperwork on systems and take on more work without adding a hire. Every month you wait is a month you compete with that by hand. And the sooner the measuring starts, the sooner you know what to take off your plate first.",
-  },
-  {
-    q: "Is this about replacing my staff?",
-    a: "No. It's about not having to hire every time the work grows. We take the repetitive part of each job off your people: the retyping, the reminders, the \"are you open?\" calls. The team you already have spends its day on the work that needs a person.",
-  },
-  {
-    q: "I've tried AI tools. Why would this be different?",
-    a: "Because we don't start from a tool. We start from your hours: where they go, and which step is holding the rest back. Then we build for that step, measure it before and after, and keep running it. A tool picked from a demo has none of that.",
-  },
-  {
-    q: "Where would AI actually fit in my business?",
-    a: "Wherever your hours pile up. For a service business that tends to be the front office and the paperwork: answering and routing calls, intake, quotes, scheduling, follow-up, and the data entry in between. Which step goes first depends on what it would return in your business, and that's why we measure before we build anything.",
-  },
-  {
-    q: "Why not automate everything at once?",
-    // 1 Dec 2026 (Blake): the one rule is what a step returns (time, revenue, better work) against
-    // what it costs; the slowest-step answer said other automation "changed nothing", which the
-    // promise doesn't hold.
-    a: "Because every build has to earn its place. We rank what's worth automating by what it returns, in time back, more revenue or better work, against what it costs. Then we build one step at a time and check each against the numbers before the next. Do it all at once and you pay for steps that return little, with no way to tell which ones worked.",
-  },
-  {
-    q: "Do I have to change the software I use?",
-    a: "Usually not. We start from the tools you already run and connect AI to them, so your people keep working where they work today. If something you use can't do the job, we'll tell you, and tell you why.",
-  },
-  {
-    q: "What happens if I cancel?",
-    a: `${SEO_REVIEWS.term} Tell us by email, and the service ends with the month you've paid for. We hand over every file before we remove our access. The full wording is in the Service Terms.`,
-  },
-];
+const QUESTIONS: { q: string; a: string }[] = ADVISORY_FAQ;
 
 const FAQ_SCHEMA = {
   "@context": "https://schema.org",
@@ -106,7 +73,9 @@ function OldAnchor({ id }: { id: string }) {
 export default function WhatWeDoPage() {
   return (
     <>
-      <PageHero title={WHAT_WE_DO_HERO.title} subhead={WHAT_WE_DO_HERO.subhead} />
+      <PageHero title={WHAT_WE_DO_HERO.title} subhead={WHAT_WE_DO_HERO.subhead}>
+        <HeroActions />
+      </PageHero>
 
       <Section id="engagement">
         {/* Old links into the services list that used to be on this page land here. */}
@@ -155,50 +124,34 @@ export default function WhatWeDoPage() {
         </ArrowLink>
       </Section>
 
-      <Section id="how-we-work">
-        <div className="max-w-3xl">
-          <Eyebrow>{TIME_TRACKING.eyebrow}</Eyebrow>
-          <H2 className="mt-3">{TIME_TRACKING.head}</H2>
-          <p className="mt-5 text-lg leading-relaxed text-[var(--color-ink-soft)]">{TIME_TRACKING.intro}</p>
-        </div>
-        <ul className="mt-12 grid grid-cols-1 gap-y-9 md:grid-cols-3">
-          {TIME_TRACKING.parts.map((part, i) => (
-            <li key={part.title} className={cn("min-w-0", i === 0 ? "md:pr-6 lg:pr-8" : "md:border-l md:border-[var(--color-border)] md:px-6 lg:px-8")}>
-              <h3 className="text-[1.25rem] font-extrabold leading-snug tracking-[-0.025em] text-[var(--color-ink)]">{part.title}</h3>
-              <p className="mt-2.5 text-[0.95rem] leading-relaxed text-[var(--color-ink-soft)]">{part.body}</p>
-            </li>
-          ))}
-        </ul>
-        <figure className="mt-14 overflow-hidden rounded-lg border border-[var(--color-border)] bg-white">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[32rem] text-left text-[0.95rem]">
-              <thead className="bg-[var(--color-panel)] text-white">
-                <tr>
-                  <th scope="col" className="px-5 py-3 font-bold">Task</th>
-                  <th scope="col" className="px-5 py-3 font-bold">Who</th>
-                  <th scope="col" className="px-5 py-3 text-right font-bold">Hours/week before</th>
-                  <th scope="col" className="px-5 py-3 text-right font-bold">After step 1</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--color-border)]">
-                {TIME_TRACKING.example.rows.map((row) => (
-                  <tr key={row.task} className={"next" in row && row.next ? "bg-[var(--color-surface-raised)]" : undefined}>
-                    <th scope="row" className="px-5 py-3 font-bold text-[var(--color-ink)]">
-                      {row.task}
-                      {"next" in row && row.next && <span className="ml-2 rounded-full bg-[var(--color-brand)] px-2 py-0.5 text-xs font-bold text-white">Next step</span>}
-                    </th>
-                    <td className="px-5 py-3 text-[var(--color-ink-soft)]">{row.who}</td>
-                    <td className="px-5 py-3 text-right tabular-nums text-[var(--color-ink-soft)]">{row.before}</td>
-                    <td className="px-5 py-3 text-right font-bold tabular-nums text-[var(--color-ink)]">{row.after}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+      {/* 15 Dec 2026 (Blake): the flagship has its own page; here it's the way in. Old links to
+          #how-we-work and #what-you-get land here. */}
+      <Section id="start">
+        <OldAnchor id="how-we-work" />
+        <OldAnchor id="what-you-get" />
+        <div className="on-navy grid grid-cols-1 gap-10 bg-[var(--color-navy)] px-6 py-10 md:px-12 md:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+          <div className="min-w-0">
+            <p className="text-sm font-bold uppercase tracking-[0.08em] text-[var(--color-lilac)]">{SPRINT_TEASER.eyebrow}</p>
+            <H2 className="mt-3">{SPRINT_TEASER.head}</H2>
+            <p className="mt-5 text-lg leading-relaxed text-white/90">{SPRINT_TEASER.body}</p>
+            <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">
+              <Button href="/#contact" variant="white" size="lg" className="self-start">
+                {OFFER.cta}
+              </Button>
+              <ArrowLink href="/ai-profit-sprint" tone="light">
+                See everything in the Sprint
+              </ArrowLink>
+            </div>
           </div>
-          <figcaption className="border-t border-[var(--color-border)] px-5 py-4 text-sm leading-relaxed text-[var(--color-ink-soft)]">
-            <span className="font-bold text-[var(--color-ink)]">{TIME_TRACKING.example.note}</span> {TIME_TRACKING.example.caption}
-          </figcaption>
-        </figure>
+          <ol className="min-w-0 divide-y divide-white/15 border-y border-white/15">
+            {SPRINT_TEASER.timeline.map((t) => (
+              <li key={t.when} className="grid grid-cols-[5rem_minmax(0,1fr)] gap-4 py-5">
+                <span className="font-[family-name:var(--font-display)] text-[1.5rem] leading-tight text-[var(--color-lilac)]">{t.when}</span>
+                <span className="leading-relaxed text-white/85">{t.what}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
       </Section>
 
       {/* Hidden until src/lib/case-studies.ts has one. */}
@@ -210,24 +163,7 @@ export default function WhatWeDoPage() {
         <OldAnchor id="if-you-leave" />
         {/* Bold pass 30 Nov 2026 (DRAFT, for Blake). */}
         <H2>Fair questions, straight answers.</H2>
-        <div className="mt-9 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
-          {QUESTIONS.map((item) => (
-            <details key={item.q} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 [&::-webkit-details-marker]:hidden">
-                <span className="text-[1.125rem] font-bold leading-snug text-[var(--color-ink)]">{item.q}</span>
-                <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-[var(--color-brand)] text-[var(--color-brand)] transition-transform group-open:rotate-45">
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                    <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-                  </svg>
-                </span>
-              </summary>
-              <p className="mt-4 leading-relaxed text-[var(--color-ink-soft)]">
-                {item.a}
-                {item.sources && cite(...item.sources)}
-              </p>
-            </details>
-          ))}
-        </div>
+        <FaqList items={QUESTIONS} className="mt-9" />
         <p className="mt-8 leading-relaxed text-[var(--color-ink-soft)]">
           How work usually moves through yours:{" "}
           {INDUSTRIES.map((i, n) => (
@@ -253,7 +189,7 @@ export default function WhatWeDoPage() {
           // Bold pass 30 Nov 2026 (DRAFT, for Blake): the `detail` lines end on what each figure
           // means for the reader. The figures and their basis are unchanged.
           items={[
-            { count: "17.9%", title: "of US retail sales were online in Q3 2026.", detail: "Up from under 1% in late 1999. What looked like a side channel became nearly a fifth of all retail. Service businesses are next." },
+            { count: "17.9%", title: "of US retail sales were online in Q3 2026.", detail: "Up from under 1% in late 1999. What looked like a side channel became nearly a fifth of all retail. Every other kind of business is next." },
             { count: "1 in 5", title: "US businesses use AI today.", detail: "Between 17% and 20% from December 2025 to May 2026. Four in five haven't started yet. That's the window." },
             // 1 Dec 2026: back as part of the set, without McKinsey's "nearly 9 in 10 used AI".
             { count: "Only 37%", title: "of companies in a 2026 survey say AI has added anything to profit.", detail: "In McKinsey's 2026 survey only about 6% said it made a significant difference. Buying AI is easy. Putting it where it pays back is the whole job." },

@@ -7,6 +7,7 @@ import LawPage from "@/components/industries/law";
 import PlumbingPage from "@/components/industries/plumbing";
 import VeterinaryPage from "@/components/industries/veterinary";
 import WalkInPage from "@/components/industries/walk-in";
+import { IndustryNav } from "@/components/hubs/industry-nav";
 import { INDUSTRIES, industryBySlug } from "@/lib/industries";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -46,6 +47,13 @@ const PAGES: Record<string, ComponentType> = {
 export default async function IndustryPage({ params }: Props) {
   const { slug } = await params;
   const Page = PAGES[slug];
-  if (!Page) notFound();
-  return <Page />;
+  const industry = industryBySlug(slug);
+  if (!Page || !industry) notFound();
+  // Blake, 15 Dec 2026: the trade's blog and FAQ at the top of the page (src/components/hubs/industry-nav.tsx).
+  return (
+    <>
+      <IndustryNav hub={industry.hub} current={slug} />
+      <Page />
+    </>
+  );
 }

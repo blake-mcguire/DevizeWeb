@@ -75,7 +75,7 @@ export default async function Image() {
               fontWeight: 400,
             }}
           >
-            Local SEO and AEO for local service businesses.
+            AI implementation advisory for small and mid-sized businesses.
           </div>
         </div>
       </div>

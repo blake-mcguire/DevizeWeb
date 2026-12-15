@@ -60,10 +60,10 @@ const GTM_ID = "GTM-KTFN9CLB";
 // stays light. The page's own view beacon measures visits there. The same goes,
 // since 2026-11-16, for /for/<slug> (a voice page's readable link, which leads
 // to the token) and /u/<t> (the voice email's opt-out page, keyed by its own
-// opt-out token).
+// opt-out token). Nor, since 2026-12-14, on /admin (Blake's radar and blog editor).
 // The gtag() helper below matches Google's install snippet, so later code can
 // push events with gtag('event', ...) without a second bootstrap.
-const gtmScript = `(function(w,d,s,l,i){var p=w.location.pathname;if(p.indexOf('/a/')===0||p.indexOf('/for/')===0||p.indexOf('/u/')===0)return;w[l]=w[l]||[];w[l].push({'gtm.start':
+const gtmScript = `(function(w,d,s,l,i){var p=w.location.pathname;if(p.indexOf('/a/')===0||p.indexOf('/for/')===0||p.indexOf('/u/')===0||p.indexOf('/admin')===0)return;w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);

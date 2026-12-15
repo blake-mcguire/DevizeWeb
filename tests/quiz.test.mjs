@@ -11,6 +11,7 @@ import {
   OUTCOMES,
   QUIZ_QUESTIONS,
   SUBS_BY_CATEGORY,
+  TRADE_BY_HUB,
   bridge,
   confirmation,
   direction,
@@ -18,7 +19,9 @@ import {
   questionsFor,
   quizSummary,
   scoreQuiz,
+  tradeOptionsFor,
 } from "../src/lib/quiz.ts";
+import { HUB_INDUSTRIES } from "../src/lib/hubs/industries.ts";
 import {
   CALL_SLOTS,
   LEAD_ID_RE,
@@ -298,9 +301,35 @@ test("the call-time text says who to call and when, and where the invite goes", 
   assert.deepEqual(lead, { name: "Test Owner", tel: "+15128675309", email: "owner@example.com", constraint: "Lead flow" });
   assert.equal(
     callTimeAlertText("As soon as possible today", ID, lead),
-    "Call Test Owner: as soon as possible today\n+15128675309\nConstraint: Lead flow\nSet a time for the diagnostic mapping call, then send the invite to owner@example.com.",
+    "Call Test Owner: as soon as possible today\n+15128675309\nConstraint: Lead flow\nSet a time for the 15-minute fit call, then send the invite to owner@example.com.",
   );
   assert.match(callTimeAlertText("Later this week", ID, null), /^A quiz lead wants a call later this week\.\nquiz-leads\/20261130T182551Z/);
   assert.equal(leadContact({ name: "x" }), null);
   assert.equal(leadContact(null), null);
+});
+
+// ---- The industry hubs' links (/bottleneck?industry=<hub>) -----------------------------------
+
+test("every industry hub maps to options on the first question, and the catch-all stays last", () => {
+  const labels = question("trade").options.map((o) => o.label);
+  assert.equal(labels.at(-1), "Another kind of business");
+  assert.equal(new Set(labels).size, labels.length);
+  assert.deepEqual(Object.keys(TRADE_BY_HUB).sort(), HUB_INDUSTRIES.map((i) => i.slug).sort());
+  for (const [hub, want] of Object.entries(TRADE_BY_HUB)) {
+    const found = tradeOptionsFor(hub);
+    assert.ok(found, hub);
+    assert.deepEqual(found.map((i) => labels[i]), want, hub);
+  }
+  assert.equal(tradeOptionsFor("accounting-firms").length, 1, "one option: answered for them");
+  assert.equal(tradeOptionsFor("healthcare-practices").length, 4, "several: the list narrows");
+  assert.equal(tradeOptionsFor("made-up"), null);
+  assert.equal(tradeOptionsFor(null), null);
+});
+
+test("a lead from a hub keeps its kind of business as words", () => {
+  const answers = { ...growth, trade: tradeOptionsFor("accounting-firms")[0] };
+  const out = validateQuizLead({ ...contact, answers });
+  const record = quizLeadRecord(out.lead, new Date("2026-12-14T12:00:00Z"), "test");
+  assert.equal(record.answers.trade, "Accounting firm");
+  assert.match(leadAlertText(record), /Accounting firm/);
 });

@@ -105,6 +105,7 @@ export function Flywheel({ className, turn = 0, active, pointer = false }: { cla
         {pointer && <path d={`M ${CX - 13} 0 L ${CX + 13} 0 L ${CX} 18 Z`} fill="var(--color-brand)" />}
 
         <text textAnchor="middle" fill="var(--color-ink)" fontSize="42" fontWeight="800" letterSpacing="-1.5">
+          {/* Blake's tagline, cut down. */}
           <tspan x={CX} y={CY - 24}>Scale</tspan>
           <tspan x={CX} y={CY + 22}>without</tspan>
           <tspan x={CX} y={CY + 68}>headcount</tspan>

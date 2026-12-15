@@ -13,11 +13,12 @@ export default function VeterinaryPage() {
           workflow map starts with. */}
       {/* Bold pass 30 Nov 2026 (DRAFT, for Blake): the subhead adds the urgency, and the lead ends on
           the front desk from this page's workflow map. "Say where to go instead" is unchanged. */}
+      {/* 15 Dec 2026 (DRAFT, for Blake): the opening names the back-office work across the workflow, not only the missed call. */}
       <PageHero
         eyebrow={<Crumb name="Veterinary clinics" />}
-        title="The dog ate something at 9pm."
-        subhead="The owner is scared, on the phone, and needs an answer now."
-        lead="If you see emergencies, they need to know now. If you don't, the kindest thing your phone can do is say where to go instead. And in the daytime, your front desk is checking in patients while that same phone keeps ringing."
+        title="The day ends. The follow-ups don't."
+        subhead="Discharge notes, refills, reminders and check-in calls, all waiting at close."
+        lead="Vaccine and wellness reminders go out late because they depend on someone working down a list. Appointments, boarding and grooming share one phone line. And if you see emergencies, worried owners need to reach a person fast, which is hard when the desk is buried in admin."
       >
         <TradeArrow />
       </PageHero>

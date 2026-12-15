@@ -13,11 +13,12 @@ export default function PlumbingPage() {
           waiting on the owner's evening, not the website. The lead matches the card in industries.ts. */}
       {/* Bold pass 30 Nov 2026 (DRAFT, for Blake): the subhead says where the caller goes, and the
           lead adds the quote nobody followed up, the last step of this page's workflow map. */}
+      {/* 15 Dec 2026 (DRAFT, for Blake): the opening names the back-office work across the workflow, not only the missed call. */}
       <PageHero
         eyebrow={<Crumb name="Plumbing companies" />}
-        title="Water is on the floor."
-        subhead="Nobody with a wet floor waits for a callback. They dial the next plumber."
-        lead="A burst pipe goes to whoever answers. The water heater quote waits for an evening at your kitchen table, and the customer doesn't wait with it. Neither does the quote nobody followed up."
+        title="The big job waits for your evening."
+        subhead="Water heater quotes written at the kitchen table. Invoices days late. Follow-ups never sent."
+        lead="Emergencies get fitted around booked jobs by phone, one call at a time. Bigger quotes wait until you have a quiet evening, paper tickets turn into invoices days later, and the quote that didn't close never hears from you again."
       >
         <TradeArrow />
       </PageHero>

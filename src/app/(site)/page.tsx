@@ -5,32 +5,39 @@ import { CaseStudies } from "@/components/case-studies";
 import { HowItWorks } from "@/components/how-it-works";
 import { IndustryCarousel } from "@/components/industry-carousel";
 import { JsonLd } from "@/components/json-ld";
-import { ArrowLink, Container, DotList, Eyebrow, GET_IN_TOUCH, H2, NumberBand, Section, Sources, citer } from "@/components/page-parts";
+import { ArrowLink, Container, Eyebrow, FaqList, GET_IN_TOUCH, H2, NumberBand, Section, Sources, citer } from "@/components/page-parts";
+import { Button } from "@/components/ui/button";
 import { photoSrc } from "@/components/people";
 import Hero from "@/components/sections/hero";
+import { StartPaths } from "@/components/sections/start-paths";
+import { Stories } from "@/components/sections/stories";
 import { INDUSTRIES } from "@/lib/industries";
 import {
   ADOPTION_BASIS,
   ADOPTION_COUNTS,
   ECOMMERCE_TAILWIND,
   EMAIL,
+  ENGAGEMENT,
+  FINAL_CTA,
   FOUNDER,
+  FOUNDER_LED,
+  HOME_WHAT_WE_DO,
   HOW_WE_DO_IT,
-  LABEL,
+  HOW_WE_DO_IT_HEADING,
   NOISE,
   NOTHING_TO_FIX,
-  OFFER,
-  PAIN,
   PEOPLE,
   PEOPLE_SHORT,
-  POSITIONING,
+  OFFER,
   QUIZ,
-  THESIS_LINE,
+  SITE_DESCRIPTION,
+  SPRINT_TEASER,
+  START_FAQ,
   THESIS_SOURCES,
 } from "@/lib/offer-copy";
 
 export const metadata: Metadata = {
-  description: `Devize is an ${LABEL} for service-based businesses. ${POSITIONING}`,
+  description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },
 };
 
@@ -51,7 +58,7 @@ const organizationSchema = {
   name: "Devize",
   url: SITE_URL,
   logo: `${SITE_URL}/devize-logo.svg`,
-  description: `Devize is an ${LABEL} for service-based businesses. ${POSITIONING}`,
+  description: SITE_DESCRIPTION,
   email: EMAIL,
   // TODO(Blake): no street or zip until you confirm the address should be public
   // (see the note in site-footer.tsx).
@@ -69,7 +76,13 @@ const organizationSchema = {
   },
   areaServed: { "@type": "Country", name: "United States" },
   founder: { "@type": "Person", name: FOUNDER.name },
-  knowsAbout: ["AI transformation", "Business process automation", "Workflow mapping", "Theory of constraints"],
+  knowsAbout: ["AI transformation", "AI cost reduction", "Business process automation", "Workflow mapping"],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: START_FAQ.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
 };
 
 const websiteSchema = {
@@ -88,15 +101,14 @@ const CARDS = INDUSTRIES.map((i) => ({
   line: i.line,
 }));
 
-// The three stages cut down for the home page. The full text prints on /what-we-do.
-// Bold pass 30 Nov 2026 (DRAFT, for Blake): each one ends on what the owner gets from it.
+// The five steps cut down for the home page; the full text prints on /what-we-do. 15 Dec 2026: the
+// method for any build; the Sprint's days are on /ai-profit-sprint. DRAFT: for Blake.
 const STAGE_SHORT: Record<string, string> = {
-  Measure: "For two weeks we track every hour in the business, by person and by task. A quick daily check-in and the timestamps in your own tools do the work.",
-  // 1 Dec 2026 (Blake): the promise (time back, more revenue, better work), not "the constraint".
-  Map: "We lay those hours over how work moves from first call to paid invoice. You see where the time goes and where work sits waiting.",
-  Roadmap: "Every step we could automate gets ranked by what it returns, in time, revenue or better work, against what it costs. You get the order: first, next, and not worth touching.",
-  Build: "We build one step at a time, inside the tools you already use. Each starts with a before number and a target, so you can see whether it worked.",
-  Repeat: "The tracking keeps running. Once a step delivers, whatever would return the most now is next, so each new hold-up gets found before it turns into another hire.",
+  Audit: "We learn how your business actually runs: where the money goes, where your team's hours go, and how work moves between people and systems.",
+  Rank: "Every place AI could help, ranked by what it returns against confidence and effort. One clear recommendation, and a roadmap for the rest.",
+  Build: "We build, test and launch it inside the systems your team already uses, and train the people who'll use it. You approve decisions. We do the work.",
+  Verify: "A written baseline comes first. Once it's live, we measure the change in your actual spend, revenue or hours, so nobody has to take our word for it.",
+  Repeat: "We keep what we built running and improving, and take on the next item on your roadmap.",
 };
 const STAGES = HOW_WE_DO_IT.map((s) => ({ title: s.title, sub: s.sub, body: STAGE_SHORT[s.title] ?? s.body }));
 
@@ -106,49 +118,24 @@ const PEOPLE_CARDS = PEOPLE_SHORT.map((p) => {
 });
 
 /**
- * Copy review, 30 Nov 2026 (against morningside.ai and acquisition.com). Order: hero with the
- * named offer, the owner's week, the numbers (few see a return from AI), one process, who
- * you'd work with, why now (one line of thesis and one quote; the Y Combinator list is on
- * /what-we-do), who it's built for, the risk reversal, then the offer. Every outside number
- * prints with its basis and source. Nothing here claims a client or a result; the proof
- * rule is in src/lib/menu.ts.
+ * 15 Dec 2026 (Blake): "the main site pages should play into the pain that companies have felt
+ * while attempting to implement AI into their business and then present us as the solution to
+ * those shortcomings. We are AI experts." Then "Yes, restructure", into three ways to start, and
+ * keep the explanations: "We need to make up for that lost good will with actual explanations."
+ * Order: hero (his tagline, the fit call and the quiz), the stories (which one sounds like you),
+ * the numbers, what we do, how we work, the three ways to start, the industries (learn first),
+ * who you'd work with, why now, getting-started questions, the Sprint, its guarantee, then the
+ * fit call. Every outside number prints with its basis and source. Nothing here claims a client
+ * or a result; the proof rule is in src/lib/menu.ts.
  */
 export default function Home() {
   return (
     <>
       <Hero />
 
-      <Section id="the-week">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
-          {/* Wide screens (Blake, 30 Nov 2026): the headline stays on screen while the right
-              column scrolls, until it reaches the last line ("We build those systems…"). The
-              cell stretches to the right column's height and the sticky block can't leave it.
-              top-28 clears the sticky site header. */}
-          <div className="min-w-0">
-            <div className="lg:sticky lg:top-28">
-              <Eyebrow>{PAIN.eyebrow}</Eyebrow>
-              <H2 className="mt-3">
-                {PAIN.head.before}
-                {/* The slant leans into the next word; the padding gives the space back. */}
-                <em className="pr-[0.1em] font-extrabold italic">{PAIN.head.em}</em>
-                {PAIN.head.after}
-              </H2>
-            </div>
-          </div>
-          <div className="min-w-0">
-            <p className="mb-5 text-lg font-bold leading-relaxed text-[var(--color-ink)]">{PAIN.lead}</p>
-            <DotList className="text-lg" items={[...PAIN.items]} />
-            <div className="mt-8 border-t border-[var(--color-border)] pt-8">
-              <p className="text-lg font-bold leading-relaxed text-[var(--color-ink)]">{PAIN.recognition}</p>
-              <p className="mt-4 text-lg leading-relaxed text-[var(--color-ink-soft)]">{PAIN.flip}</p>
-              <p className="mt-6 font-[family-name:var(--font-display)] text-[1.625rem] leading-[1.15] text-[var(--color-brand)] md:text-[1.875rem]">
-                {THESIS_LINE}
-              </p>
-              <p className="mt-6 text-lg font-bold leading-relaxed text-[var(--color-ink)]">{PAIN.close}</p>
-            </div>
-          </div>
-        </div>
-      </Section>
+      {/* 15 Dec 2026, later (Blake): the problem told as stories the owner can see themselves in,
+          each answered by how we help. In place of his P&L problem section (now on the Sprint page). */}
+      <Stories />
 
       <section aria-labelledby="counted" className="on-navy slant bg-[var(--color-navy)]">
         <Container className="py-10 md:py-14">
@@ -169,17 +156,37 @@ export default function Home() {
         </Container>
       </section>
 
-      <Section id="how-it-works">
+      {/* 15 Dec 2026 (Blake): the explanations stay, because a visitor who has never heard of us
+          needs them. What Devize is and the three parts of the work, before how we do it. */}
+      <Section id="what-we-do">
+        <div className="max-w-3xl">
+          <Eyebrow>{HOME_WHAT_WE_DO.eyebrow}</Eyebrow>
+          <H2 className="mt-3">{HOME_WHAT_WE_DO.head}</H2>
+          <p className="mt-5 text-lg leading-relaxed text-[var(--color-ink-soft)]">{HOME_WHAT_WE_DO.intro}</p>
+        </div>
+        <ol className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-3">
+          {ENGAGEMENT.parts.map((part, i) => (
+            <li key={part.title} className="min-w-0 border-t-[3px] border-[var(--color-brand)] pt-5">
+              <p className="brand-text-gradient font-[family-name:var(--font-display)] text-[1.25rem]">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="mt-1 text-[1.5rem] font-extrabold leading-snug tracking-[-0.025em] text-[var(--color-ink)]">{part.title}</h3>
+              <p className="mt-3 leading-relaxed text-[var(--color-ink-soft)]">{part.body}</p>
+            </li>
+          ))}
+        </ol>
+        <ArrowLink href="/what-we-do" className="mt-10">
+          What we do, in detail
+        </ArrowLink>
+      </Section>
+
+      <Section id="how-it-works" tint>
         {/* Wide screens (Blake, 30 Nov 2026): pins while the steps come in and the wheel turns to
             each one; src/components/how-it-works.tsx. Phones get the plain list. */}
         <HowItWorks
           stages={STAGES}
           heading={
             <>
-              <Eyebrow>How we do it</Eyebrow>
-              {/* Bold pass 30 Nov 2026 (DRAFT, for Blake): the method in one line, measuring first.
-                  1 Dec 2026: "pays back most" covers all three returns (time, revenue, better work). */}
-              <H2 className="mt-3 lg:text-[2.375rem] lg:[@media(max-height:860px)]:text-[2rem]">Measure first. Automate what pays back most. Then do it again.</H2>
+              <Eyebrow>How we work</Eyebrow>
+              <H2 className="mt-3 lg:text-[2.375rem] lg:[@media(max-height:860px)]:text-[2rem]">{HOW_WE_DO_IT_HEADING}</H2>
             </>
           }
           links={
@@ -188,21 +195,42 @@ export default function Home() {
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:gap-x-10 sm:gap-y-4 lg:mt-5 lg:gap-x-8 lg:gap-y-2">
               <ArrowLink href={QUIZ.href}>{QUIZ.cta}</ArrowLink>
               <ArrowLink href="/industries/hvac#workflow">See a sample workflow map</ArrowLink>
-              <ArrowLink href="/what-we-do#how-we-work">How we track the time</ArrowLink>
+              <ArrowLink href="/what-we-do">What we do</ArrowLink>
             </div>
           }
         />
       </Section>
 
       {/* The proof right after the method (Blake, 30 Nov 2026). Hidden until
-          src/lib/case-studies.ts has one; it follows a white section, so no top padding. */}
-      <CaseStudies className="pt-0 md:pt-0" />
+          src/lib/case-studies.ts has one. */}
+      <CaseStudies />
 
-      <Section id="people" tint>
+      {/* 15 Dec 2026 (Blake): the three ways to start, once the page has explained who we are. */}
+      <StartPaths />
+
+      {/* "Who it's built for", not "who we work with": copy_evidence and clickhere.md both
+          say to write "built for", because "worked with" can imply past clients. */}
+      <Section id="industries" tint>
+        <div className="max-w-3xl">
+          {/* 15 Dec 2026: "Learn first", the third of the three ways to start (StartPaths). */}
+          <Eyebrow>Learn first</Eyebrow>
+          {/* 15 Dec 2026 (DRAFT, for Blake): costs and revenue, the mission's two returns, in place of hours. */}
+          <H2 className="mt-3">Find your industry. See where AI pays.</H2>
+          <p className="mt-5 text-lg leading-relaxed text-[var(--color-ink-soft)]">
+            {"Every kind of business has its own costs AI can cut and its own revenue that slips away. Each page follows the work through a typical business and shows what AI can take on at every step."}
+          </p>
+        </div>
+        <div className="mt-12">
+          <IndustryCarousel cards={CARDS} />
+        </div>
+      </Section>
+
+      <Section id="people">
         <div className="max-w-3xl">
           <Eyebrow>Who you&apos;ll work with</Eyebrow>
-          {/* Bold pass 30 Nov 2026 (DRAFT, for Blake): two people, so no sales team and no hand-off is simply true. */}
-          <H2 className="mt-3">No sales team, no hand-off. You talk to the people mapping your business.</H2>
+          {/* The heading is the 30 Nov draft; the paragraph is FOUNDER_LED (DRAFT, for Blake). */}
+          <H2 className="mt-3">No sales team, no hand-off.</H2>
+          <p className="mt-5 text-lg leading-relaxed text-[var(--color-ink-soft)]">{FOUNDER_LED}</p>
         </div>
         <ul className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-12">
           {PEOPLE_CARDS.map((p) => (
@@ -229,7 +257,7 @@ export default function Home() {
         </ArrowLink>
       </Section>
 
-      <Section id="why-now">
+      <Section id="why-now" tint>
         {/* 1 Dec 2026 (Blake): the investors' column (Kutcher, the Y Combinator link) came off. */}
         <div className="max-w-3xl">
           <Eyebrow>Why now</Eyebrow>
@@ -246,19 +274,38 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* "Who it's built for", not "who we work with": copy_evidence and clickhere.md both
-          say to write "built for", because "worked with" can imply past clients. */}
-      <Section id="industries" tint>
-        <div className="max-w-3xl">
-          <Eyebrow>Who it&apos;s built for</Eyebrow>
-          {/* Bold pass 30 Nov 2026 (DRAFT, for Blake): a heading that asks the reader to act, and one line on what each page shows. */}
-          <H2 className="mt-3">Find your trade. See where the hours go.</H2>
-          <p className="mt-5 text-lg leading-relaxed text-[var(--color-ink-soft)]">
-            {"Every kind of service business loses time in its own places. Each page follows a job from the first call to the paid invoice, and shows what AI can take off your people at every step."}
-          </p>
-        </div>
-        <div className="mt-12">
-          <IndustryCarousel cards={CARDS} />
+      {/* 15 Dec 2026: questions about getting started (START_FAQ), with FAQPage data. */}
+      <Section id="questions" narrow>
+        <Eyebrow>Getting started</Eyebrow>
+        <H2 className="mt-3">Questions owners ask before they start.</H2>
+        <FaqList items={START_FAQ} className="mt-9" />
+        <ArrowLink href="/what-we-do#questions" className="mt-8">
+          More questions about how we work
+        </ArrowLink>
+      </Section>
+
+      {/* 15 Dec 2026 (Blake): the funnel lands on the Sprint, "the outcome of the funnel". */}
+      <Section id="start" tint>
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
+          <div className="min-w-0">
+            <Eyebrow>{SPRINT_TEASER.eyebrow}</Eyebrow>
+            <H2 className="mt-3">{SPRINT_TEASER.head}</H2>
+            <p className="mt-5 text-lg leading-relaxed text-[var(--color-ink-soft)]">{SPRINT_TEASER.body}</p>
+            <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">
+              <Button href="#contact" native size="lg" className="self-start">
+                {OFFER.cta}
+              </Button>
+              <ArrowLink href="/ai-profit-sprint">See everything in the Sprint</ArrowLink>
+            </div>
+          </div>
+          <ol className="min-w-0 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+            {SPRINT_TEASER.timeline.map((t) => (
+              <li key={t.when} className="grid grid-cols-[5rem_minmax(0,1fr)] gap-4 py-5">
+                <span className="brand-text-gradient font-[family-name:var(--font-display)] text-[1.5rem] leading-tight">{t.when}</span>
+                <span className="leading-relaxed text-[var(--color-ink-soft)]">{t.what}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </Section>
 
@@ -269,9 +316,11 @@ export default function Home() {
       <div className="bg-[var(--color-surface-raised)]">
         <section id="menu" className="on-navy slant-top scroll-mt-24 bg-[var(--color-navy)]">
           <span id="tiers" aria-hidden="true" className="block scroll-mt-24" />
-          <Container className="py-10 text-center md:py-14">
-            <H2 className="mx-auto max-w-3xl">{NOTHING_TO_FIX.head}</H2>
+          <Container className="py-12 text-center md:py-16">
+            <p className="text-sm font-bold uppercase tracking-[0.08em] text-[var(--color-lilac)]">{NOTHING_TO_FIX.eyebrow}</p>
+            <H2 className="mx-auto mt-3 max-w-3xl">{NOTHING_TO_FIX.head}</H2>
             <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-white/90 md:text-xl">{NOTHING_TO_FIX.body}</p>
+            <p className="mx-auto mt-5 max-w-2xl font-bold leading-relaxed text-white md:text-xl">{NOTHING_TO_FIX.close}</p>
           </Container>
         </section>
       </div>
@@ -283,8 +332,10 @@ export default function Home() {
       <section id="contact" className="cta-diagonal on-navy -mt-px">
         <Container className="py-16 md:py-24">
           <div className="mx-auto max-w-2xl">
-            <H2>{OFFER.cta}.</H2>
+            {/* 15 Dec 2026: Blake's section 9 heading; the line under it is CONTACT_LINE. */}
+            <H2>{FINAL_CTA.head}</H2>
             <p className="mt-5 leading-relaxed text-white/90 md:text-xl">{GET_IN_TOUCH}</p>
+            <p className="mt-3 text-sm font-bold uppercase tracking-[0.08em] text-[var(--color-lilac)]">{FINAL_CTA.under}</p>
             <div className="mt-9 md:mt-10">
               {/* slotId "audit": the form keeps its old anchor, so any #audit link still out there lands on it. */}
               <AuditRequest slotId="audit" source="contact" />
@@ -301,7 +352,7 @@ export default function Home() {
         </Container>
       </section>
 
-      <JsonLd data={[organizationSchema, websiteSchema]} />
+      <JsonLd data={[organizationSchema, websiteSchema, faqSchema]} />
     </>
   );
 }

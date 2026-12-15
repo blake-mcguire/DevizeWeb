@@ -15,11 +15,12 @@ export default function LawPage() {
           replies; it's now about whatever answers for the firm, which the same rules govern. */}
       {/* Bold pass 30 Nov 2026 (DRAFT, for Blake): the subhead names who gets the case, and the lead
           adds the hours from this page's workflow map. The bar-rules clause is unchanged. */}
+      {/* 15 Dec 2026 (DRAFT, for Blake): the opening names the back-office work across the workflow, not only the missed call. */}
       <PageHero
         eyebrow={<Crumb name="Law firms" />}
-        title="Some of your callers will never tell anyone they called."
-        subhead="They call once and rarely leave a message. Miss it, and the next firm on the list gets the case."
-        lead="It might be a DUI at 2am or a will someone has put off for years. Meanwhile your paralegals retype intake notes and your attorneys draft routine documents by hand. And anything that answers for you has to stay inside your bar's rules on AI and client confidentiality."
+        title="Your attorneys bill hours. Your intake eats them."
+        subhead="The same facts get typed three times, and routine first drafts cost attorney time."
+        lead="A call becomes a form, the form becomes a record in the case system, and someone types it each time. First drafts of routine documents wait for an attorney, and time entries get rebuilt at month's end. And anything that answers for you has to stay inside your bar's rules on AI and client confidentiality."
       >
         <TradeArrow />
       </PageHero>

@@ -33,18 +33,263 @@ export const EMAIL = "admin@devize.ai";
  * strategic and implementation advisors for how AI can be used to automate people's
  * service business so they can work on the business and not in it." Not marketing.
  */
-export const LABEL = "AI strategy and implementation advisor";
+// 15 Dec 2026 (Blake): "at the end of the day we are AI Implementation Advisory and we do more
+// than just the sprint... We are AI experts."
+export const LABEL = "AI implementation advisory firm";
 
-/** The line under the logo: the footer, the site's metadata and the share image. */
-export const TAGLINE = "AI strategy and implementation for service-based businesses.";
+/**
+ * The line under the logo: the footer, the site's metadata and the share image. 15 Dec 2026: the
+ * audience of the mission (radar/mission.yaml: "Help small and mid-sized businesses become
+ * AI-enabled companies by finding AI uses that add revenue or cut recurring overhead, then
+ * building them"), in place of "service-based businesses". DRAFT: for Blake.
+ */
+export const TAGLINE = "AI implementation advisory for small and mid-sized businesses.";
 
 /**
  * The one-line positioning, used in page metadata. 1 Dec 2026 (Blake): the promise is what
  * automation returns, in one of three ways: time back to the business, more revenue, or better
  * work than people can do by hand. Not "bottleneck" (his word: borrowed, not ours).
  */
+// 15 Dec 2026 (Blake): the main pages present Devize as AI implementation advisors, and the AI
+// Profit Sprint is where the funnel lands ("That can absolutely be the outcome of the funnel").
+// DRAFT: for Blake.
+// 15 Dec 2026, later (Blake: "all of the statements seem to lead to the AI profit Sprint"): the
+// description says what we do, not which offer comes first. DRAFT: for Blake.
 export const POSITIONING =
-  "We map how work moves through your service business and automate what pays back the most: time back, more revenue, or better work than doing it by hand. So you can work on the business, not in it.";
+  "We find where AI actually pays in your business, build it into the systems your team already uses, and keep it running.";
+
+/** The page description the home page, What We Do and the structured data share. */
+export const SITE_DESCRIPTION = `Devize is an ${LABEL} for small and mid-sized businesses. ${POSITIONING}`;
+
+/**
+ * The home page's opening (15 Dec 2026, Blake: "the main site pages should play into the pain
+ * that companies have felt while attempting to implement AI into their business and then present
+ * us as the solution to those shortcomings. We are AI experts."). The headline is his original
+ * tagline, back at his word ("I liked my initial tag line"); the subhead carries the pain and
+ * the answer. Later on 15 Dec (Blake: too much P&L, and everything led to the Sprint) the subhead
+ * names the four stories below it and the trust line is about us, not the Sprint. The subhead
+ * and trust line are DRAFT: for Blake.
+ */
+export const HOME_HERO = {
+  eyebrow: "AI implementation advisory",
+  title: "Scale your service business",
+  accent: "without adding headcount.",
+  subhead: "AI was supposed to make that possible. Whether you're still curious, tried the tools, paid for advice or tried building it yourself, we're the AI implementation experts who find where it pays in your business, build it, and keep it running.",
+  trust: "Strategy, build and upkeep from one team. Everything we build runs in your accounts, and you own it.",
+} as const;
+
+/**
+ * The AI Profit Sprint page's opening: Blake's Sprint copy (10 Dec 2026, section 1), word for word.
+ * On its own page the Sprint's audience line fits, so his eyebrow is back.
+ */
+export const SPRINT_HERO = {
+  eyebrow: "For businesses doing $1M+ in revenue",
+  title: "Cut your operating costs with AI.",
+  accent: "Keep the savings.",
+  subhead: "We go through your P&L, find the recurring costs AI can eliminate, and build the fix for you. Our fee is one month of the savings. Every month after that is yours.",
+  trust: "No upfront fee. No new software for your team. If we don't save you money, you don't pay us.",
+} as const;
+
+/**
+ * The home page's stories (15 Dec 2026). Blake: people are "A. Curious about AI in their
+ * business", "B. Have attempted to integrate AI using specific tools but it never really saw the
+ * impact", "C. Have worked with someone in the past... exorbitant consulting fees to simply give
+ * them advice and they still have to pay someone else to build it (Acceptable if they have a team
+ * of developers)", "D. ...implement AI themselves... scope creep... spinning their wheels", told
+ * "as telling stories to the business owners that they can resonate with". The fifth, the AI
+ * person on staff, is ours (he said there are "several others"), and it sets up Manage.
+ *
+ * Written to the reader ("you"), never about a named person, so no story can read as a client
+ * (the proof rule). Each `help` is how we work, from the facts already on the site, and none of
+ * them sells the Sprint. `id` names each tab and its panel. DRAFT: for Blake.
+ */
+export const STORIES = {
+  eyebrow: "Sound familiar?",
+  head: "Which of these sounds like you?",
+  intro: "Most businesses are in one of these places with AI. Find yours.",
+  helpLabel: "How we help",
+  items: [
+    {
+      id: "curious",
+      label: "Curious, not sure where to start",
+      hook: "You know AI matters. You just don't know where it fits.",
+      story: [
+        "You've seen the headlines and the demos. A competitor mentioned they're \"using AI now.\" Your inbox fills up with vendors promising to transform your business, and every one of them says something different.",
+        "You'd like to do something about it. But you don't want to spend real money finding out what doesn't work, and nobody can tell you where AI would actually make a difference in a business like yours.",
+      ],
+      help: "We start with how your business really runs: where the money goes, where the hours go, and what slips through the cracks. Then we tell you plainly where AI would pay, where it wouldn't, and what to do first.",
+    },
+    {
+      id: "tried-tools",
+      label: "Tried the tools",
+      hook: "You signed up for the tools. The business looks the same.",
+      story: [
+        "You got the team ChatGPT accounts. Maybe you added an AI note-taker, a writing assistant or a chatbot on the website. Some of it is genuinely handy: emails go out faster, and meeting notes write themselves.",
+        "But when you look at the month's numbers, nothing moved. Costs are the same, the workload is the same, and the subscriptions are one more line on the card statement.",
+      ],
+      help: "We tie every AI project to a number before we build it: a cost that goes down, revenue that stops slipping away, or hours your team gets back. Then we measure it, so you can see exactly what it changed.",
+    },
+    {
+      id: "paid-for-advice",
+      label: "Paid for advice",
+      hook: "You paid for a strategy. Then you had to pay someone else to build it.",
+      story: [
+        "You brought in a consultant. There were workshops, interviews, a polished deck full of opportunities, and a sizeable invoice. Then they left.",
+        "The roadmap sat in a shared folder, because nobody on your team could build any of it, and the quotes to have it built cost almost as much as the advice. If you have developers on staff, a plan might be all you need. Most businesses don't.",
+      ],
+      help: "We give the advice and do the build. The same team that finds the opportunity builds it into the systems you already use, launches it, trains your people, and stays to keep it running.",
+    },
+    {
+      id: "built-it-yourself",
+      label: "Building it yourself",
+      hook: "You decided to build it yourself. Three months later, you're still building.",
+      story: [
+        "You're the hands-on type, so you figured you'd set it up yourself. You watched the tutorials, connected a few apps and wrote prompts late at night. Every fix turned up two more things to handle.",
+        "The simple automation now has exceptions, workarounds and a spreadsheet holding it together, and it breaks when someone changes a form. Add up the evenings, and you've spent more building it than it will ever save you.",
+      ],
+      help: "We scope it before we build it: what it has to do, what it doesn't, and what it's worth. Then we build it, test it against your real exceptions, and look after it, so you get your evenings back.",
+    },
+    {
+      id: "ai-person",
+      label: "The AI person on staff",
+      hook: "One person on your team became \"the AI person.\" Now everything depends on them.",
+      story: [
+        "Someone on your team was good with this stuff, so AI became their side project, on top of their actual job. They built a few automations that mostly work. Nobody else knows how.",
+        "When something breaks, it waits until they have time. And you've quietly started to wonder what happens if they leave.",
+      ],
+      help: "We build it properly, document it, and keep it running month to month, in your accounts, so it doesn't depend on anyone's spare time. And your team member gets their real job back.",
+    },
+  ],
+  close: "Wherever you're starting from, we're the AI implementation experts who take it from idea to a system that runs, and keep it running.",
+} as const;
+
+/**
+ * The home page's "What we do" (15 Dec 2026, Blake: keep the explanations, because a visitor who
+ * has never heard of Devize needs them: "We need to make up for that lost good will with actual
+ * explanations"). The three parts are ENGAGEMENT's, so the home page and What We Do say the same
+ * thing; this intro says what Devize is first. DRAFT: for Blake.
+ */
+export const HOME_WHAT_WE_DO = {
+  eyebrow: "What we do",
+  head: "Diagnose. Implement. Manage.",
+  intro: "Devize is an AI implementation advisory firm for small and mid-sized businesses. We find where AI will pay in your business, build it, and keep it running. All three come from the same team, so nothing gets lost between the advice and the build.",
+} as const;
+
+/**
+ * Three ways in, for three kinds of visitor (Blake, 15 Dec 2026: "Yes, restructure", into a fit
+ * call for the ready, the roadmap quiz for the curious, and the free reading for the rest). The
+ * quiz's body is the line its own page and the hub boxes use. The third path's Resources link
+ * shows only once Resources has a post or a guide (the header's rule). DRAFT: for Blake.
+ */
+export const PATHS = {
+  eyebrow: "Start here",
+  head: "Three ways to start. Pick the one that fits.",
+  intro: "All three are free, and none of them commits you to anything.",
+  ready: {
+    when: "Ready to talk",
+    title: "Book a 15-minute fit call.",
+    body: "Tell us about your business and where AI has or hasn't worked for you. We'll tell you plainly whether we can help and where AI would pay first. No logins, no uploads, no pitch deck.",
+    link: "What's in the AI Profit Sprint",
+  },
+  roadmap: {
+    when: "Want a starting point",
+    title: "Get your Personalized AI Roadmap.",
+    body: "About three minutes of questions show where your business is held up, what it's costing you, and what we'd automate first.",
+  },
+  learn: {
+    when: "Still exploring",
+    title: "Learn first, on your own time.",
+    body: "Find your industry and follow the work through a typical business, step by step, with what AI can take on at each one.",
+    cta: "Find your industry",
+    resources: "Browse the resources",
+  },
+} as const;
+
+/**
+ * The home page's questions (15 Dec 2026): about getting started, so they don't repeat What We
+ * Do's (ADVISORY_FAQ) or the Sprint page's (SPRINT_FAQ). The Sprint answer is Blake's Sprint
+ * copy; the fit answer is his "who it's for" (WHO_FOR). DRAFT: for Blake.
+ */
+export const START_FAQ: { q: string; a: string }[] = [
+  { q: "Where do I start?", a: "Wherever you are. If you want a straight answer about your business, book a 15-minute fit call. If you want a starting point first, take the roadmap quiz. If you're still learning, start with your industry's page. All three are free." },
+  { q: "What happens on the fit call?", a: "Fifteen minutes. You tell us about your business and where AI has or hasn't worked for you, and we tell you plainly whether we think we can help. No logins, no uploads, no pitch deck." },
+  { q: "What is the AI Profit Sprint?", a: "Our first engagement. We go through your P&L, find the recurring costs AI can eliminate, and build the fix for you. There's no upfront fee: our fee is one month of the verified savings, and if we don't save you money, you don't pay us." },
+  { q: "Is it only about cutting costs?", a: "No. The Sprint starts with costs because they're the fastest to prove. Your roadmap covers every place AI could pay, including revenue that slips away and hours your team gets back, and we build those too." },
+  { q: "Is my business a fit?", a: "The AI Profit Sprint is built for established businesses: $1M or more in annual revenue, meaningful recurring costs for software, outside services or manual work, and an owner who wants proof before investing. If you're earlier than that, the roadmap quiz and the industry pages are the place to start." },
+  { q: "What happens after the first build?", a: "We keep what we built running, keep measuring it, and take on the next item on your roadmap, month to month. Everything we build runs in your accounts, and you own it." },
+];
+
+/**
+ * The home page's last step before the guarantee: the funnel lands on the Sprint (Blake, 15 Dec
+ * 2026). The body is his Sprint subhead and the days are his section 4, cut down.
+ */
+export const SPRINT_TEASER = {
+  eyebrow: "Where to start",
+  head: "Start with the AI Profit Sprint.",
+  body: "We go through your P&L, find the recurring costs AI can eliminate, and build the fix for you. Our fee is one month of the savings. Every month after that is yours.",
+  timeline: [
+    { when: "Day 1", what: "A 30-minute kickoff. You grant read-only access to your financial reports, or send a few exports." },
+    { when: "Day 7", what: "Your Savings Briefing: what we found, ranked by savings and effort, and the build we recommend." },
+    { when: "Day 14", what: "Your full AI roadmap and your AI-Enabled Company Scorecard." },
+    { when: "Day 30", what: "Target go-live for your savings automation. Once the savings show up, we verify them with you and invoice one month." },
+  ],
+} as const;
+
+/** How the Sprint works, from Blake's copy (section 4), word for word. His italic note is for him, not the page. */
+export const SPRINT_STEPS = {
+  head: "From P&L to proven savings in four steps",
+  steps: [
+    { label: "Step 1", title: "15-minute fit call.", body: "We confirm you're a fit. No logins, no file uploads." },
+    { label: "Step 2", title: "Day 1 kickoff.", body: "A 30-minute call. You grant read-only access to your financial reports, or send a few exports. That's most of your involvement." },
+    { label: "Step 3", title: "Day 7 Savings Briefing.", body: "We show you what we found in your numbers, ranked by savings and effort, and the savings build we recommend. You decide whether we build it." },
+    { label: "Step 4", title: "Day 14 Roadmap Session.", body: "You get your full AI roadmap: every opportunity we found across your business, including the ones that save time rather than money, and your AI-Enabled Company Scorecard." },
+  ],
+  then: "Then: we build, test and launch your savings automation, targeting go-live by Day 30. Once the savings show up in your actual spend, we verify them with you and invoice one month. That's it.",
+} as const;
+
+/** Blake's section 8. "Rotate each quarter" is his note for the seasonal line. "3 a month" has to stay true. */
+export const SPRINT_LIMITED = {
+  head: "3 Sprints a month",
+  body: "Every AI Profit Sprint is led personally by our founder, from the first P&L review to the final verification. That's why we take on only 3 new Sprints each month. When they're filled, the next opening is the following month.",
+  seasonal: "Sprints that start in January deliver findings before Q1 budgets lock. Start 2027 with lower overhead.",
+} as const;
+
+/** Blake's section 9, word for word, for the Sprint page's close. */
+export const SPRINT_CTA = {
+  head: "Find out what AI can cut from your overhead",
+  line: "Fifteen minutes. No logins, no uploads, no pitch deck. Just a straight answer on whether we think we can save you money.",
+  button: "Book your fit call",
+  under: "3 Sprints a month. No upfront fee. Keep the savings.",
+} as const;
+
+/**
+ * The problem, from Blake's Sprint copy (section 2), word for word. It replaced the "Sound
+ * familiar?" section about the owner's week on 15 Dec 2026; that text is in git history.
+ */
+// Blake's Sprint copy (section 2), word for word. On the Sprint page since later on 15 Dec 2026
+// (Blake: the home page had too much P&L focus); the home page tells the stories instead.
+export const PROBLEM = {
+  eyebrow: "Sound familiar?",
+  head: "Everyone says you need AI. Nobody shows you where it pays.",
+  body: [
+    "You've seen the demos. You've been pitched the chatbots. Maybe you've paid someone to \"explore AI\" and got a slide deck back.",
+    "Meanwhile, the real opportunity is sitting in your P&L: software you overpay for, outside services doing work a well-built automation could do, and hours your team spends on tasks that should run themselves.",
+    "The problem isn't AI. It's that most AI projects start with the technology instead of the numbers, and you're asked to pay before anyone proves it works.",
+  ],
+} as const;
+
+/** The Devize difference, from Blake's Sprint copy (section 3), word for word. On the Sprint page. */
+export const DIFFERENCE = {
+  eyebrow: "The Devize difference",
+  head: "We start with your numbers. We get paid from your savings.",
+  columns: [
+    { title: "Profit first, not AI first.", body: "We read your P&L line by line before we suggest anything. Every recommendation is tied to a cost you're paying today or revenue you're losing today." },
+    { title: "Done for you.", body: "We do the analysis, build the automation and hand it over working, inside the systems your team already uses. You approve decisions. We do the work." },
+    { title: "Paid from results.", body: "We set a written baseline before we build. Once your costs actually drop, our fee is the first month of verified savings. You keep every dollar after that." },
+    { title: "One month, not years.", body: "Most cost-reduction firms take a share of your savings for a year or more. We take one month. Everything after that stays in your business." },
+  ],
+  why: "Why we work this way: because if an automation's value doesn't show up in your P&L, an invoice from us shouldn't either.",
+} as const;
 
 // ---------------------------------------------------------------------------
 // The thesis (Blake, 2026-11-30). The tailwinds behind the business. Every outside fact
@@ -74,7 +319,11 @@ export const THESIS_SOURCES = {
   mckinsey: { label: "McKinsey: The state of AI in 2026, On the road to ROI (survey of 1,719 participants, 4 May to 8 June 2026)", url: "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" },
 } as const;
 
-/** The line from Blake's brief, as our own. Never in quotation marks, never with a name. */
+/**
+ * The line from Blake's brief, as our own. Never in quotation marks, never with a name. Not
+ * printed since 15 Dec 2026: it sat in the "Sound familiar?" section, which became his Sprint
+ * copy's problem section. Kept because it's his.
+ */
 export const THESIS_LINE = "Service businesses of the future will be software companies masquerading as service companies.";
 
 /** The public numbers behind the home page's band. Each prints with its basis. */
@@ -113,44 +362,11 @@ export const ECOMMERCE_BASIS =
  * rest: 1 in 5 backs "few businesses", and 37% and 6% that using AI isn't the same as it paying.
  * DRAFT: for Blake.
  */
+// 15 Dec 2026: the body ends on AI built into how the business runs and seen in the numbers,
+// instead of the calls and paperwork. The head is unchanged. DRAFT: for Blake.
 export const NOISE = {
   head: "Plenty of people use AI. Few businesses run on it.",
-  body: "Your people may already use AI to write an email or look something up faster. That makes one person quicker, not the business. The work still moves between people by hand, so when one of them speeds up, it just piles up at the next hand-off. The payoff comes when the business works as one system, with the calls, scheduling, follow-ups and paperwork connected and measured. That's what we build.",
-} as const;
-
-/**
- * "Sound familiar?" (Blake, 30 Nov 2026): owners go into business for freedom, and without
- * systems the business takes it back. In order: the pain, the recognition that this is how
- * service businesses go without systems, AI flipping it, THESIS_LINE, and what we do about it.
- * No survey figures (the Census and Gallup lines came off at Blake's word); the list is our
- * reasoning about a typical service business, not a claim about anyone. DRAFT: for Blake to
- * confirm.
- * Bold pass 30 Nov 2026 (DRAFT, for Blake): `head` is locked (Blake's words). Everything under it
- * is rewritten as moments from the owner's week, a day off spent on texts added, and the close now
- * names both reasons: growth without hires, and the business no longer running through the owner.
- * The list stays free of numbers on purpose ("half the day" came out with the rest).
- * 1 Dec 2026 (Blake: "we target many industries"): every line has to fit all six on
- * /industries, trades, clinics and law firms alike. Out went "on a job", the quotes and "job
- * details"; the slow reply to someone asking a price or a time is its own line now, and the
- * lines run across the business: the front desk, the back office, the owner's week, and the
- * last tool that didn't stick. DRAFT: for Blake.
- */
-export const PAIN = {
-  eyebrow: "Sound familiar?",
-  /** The headline, with the last "business" set in bold italics (Blake, 30 Nov 2026). */
-  head: { before: "You started a business to be your own boss, and now the ", em: "business", after: " is." },
-  lead: "Everything still runs through you. Here's what that looks like:",
-  items: [
-    "The phone rings while everyone's busy with someone else. The caller hangs up and tries the next name on the list.",
-    "Someone asks what you charge or when you can fit them in, and the answer waits until somebody has a minute.",
-    "You catch up on paperwork at the kitchen table after the kids are asleep.",
-    "Your best people burn their day typing the same details into three different systems.",
-    "You take a day off and spend it answering texts from the office.",
-    "You tried an AI tool. Nobody uses it now, and nobody can tell you what it paid back.",
-  ],
-  recognition: "It isn't you, and it isn't your people. It's what a service business turns into without systems. Every new customer takes more of your hours, then another hire, and the business moves only as fast as you do. You didn't build a business you own. You built a job you can't quit.",
-  flip: "AI changes the math. The calls, follow-ups, scheduling and paperwork that used to mean another hire can now run on systems. Systems answer at 2am, never forget a follow-up, and take on more work without another salary.",
-  close: "We build those systems into the business you already run. It keeps charging service prices, starts running like software, and stops running through you.",
+  body: "Your people may already use AI to write an email or look something up faster. That makes one person quicker, and it rarely changes the business. The payoff comes when AI is built into how the business runs, and you can see it in your numbers. That's the work we do.",
 } as const;
 
 /**
@@ -167,10 +383,12 @@ export const PAIN = {
  * The work it lists is PAIN.flip's (calls, scheduling, follow-ups, paperwork), which every
  * trade has, not one trade's quotes. DRAFT: for Blake.
  */
+// 15 Dec 2026: every kind of business the mission names, not only service businesses, and the
+// first mover's edge is its costs. `body` (the cited figure) is unchanged. DRAFT: for Blake.
 export const ECOMMERCE_TAILWIND = {
-  title: "Retail already went through this. Service businesses are next.",
+  title: "Retail already went through this. Every other business is next.",
   body: "Online sales went from under 1% of US retail in 1999 to 17.9% today.",
-  next: "AI is that shift for service businesses, and it's early. Somebody in your market will be first to put the calls, scheduling, follow-ups and paperwork on systems, and take on more work without adding a hire. The customers you're too stretched to get back to will end up with them. Every month you wait is another month you compete with that business by hand.",
+  next: "AI is that shift for small and mid-sized businesses, and it's early. Somebody in your market will be first to run on it: lower overhead, faster answers, more work without another hire. Every month you wait is another month you compete with that business on yesterday's costs.",
 } as const;
 
 /**
@@ -203,9 +421,11 @@ export const BOOKING_OS = "BookingOS";
  * Bold pass 30 Nov 2026 (DRAFT, for Blake): the title is locked; the subhead keeps both reasons
  * and makes the owner's hours concrete (an evening).
  */
+// 15 Dec 2026: the subhead says what kind of firm this is (Blake: "we are AI Implementation
+// Advisory"). The title is Blake's and unchanged. DRAFT: for Blake.
 export const WHAT_WE_DO_HERO = {
   title: "We diagnose how AI can best benefit your business, then implement and manage the systems.",
-  subhead: "So the business grows without another hire, or another one of your evenings.",
+  subhead: "AI implementation advisory: the strategy, the build and the upkeep, from one team that measures everything in your numbers.",
 } as const;
 
 /**
@@ -216,8 +436,8 @@ export const WHAT_WE_DO_HERO = {
 export const WHAT_WE_DO_LINKS = [
   { href: "/what-we-do#engagement", label: "Diagnose, implement, manage" },
   { href: "/what-we-do#how-we-do-it", label: "How we do it" },
-  // 1 Dec 2026: one label per anchor; the home page links here as "How we track the time".
-  { href: "/what-we-do#how-we-work", label: "How we track the time" },
+  // 15 Dec 2026: the flagship has its own page now.
+  { href: "/ai-profit-sprint", label: "The AI Profit Sprint" },
   { href: "/bottleneck", label: "Get your Personalized AI Roadmap" },
 ];
 
@@ -232,27 +452,33 @@ export const WHAT_WE_DO_LINKS = [
  * quick diagnostic), then the free diagnostic mapping call for the fuller picture (the sales
  * call), then the engagement.
  */
+// 14 Dec 2026 (Blake): the AI Profit Sprint is the flagship offer, and the continuity offer
+// follows it, so the site stays broad ("we dont want to be too narrow"). The intro names the
+// Sprint in the words of his website copy (10 Dec 2026); Manage is the continuity. DRAFT: for Blake.
+// 15 Dec 2026: the engagement as advisory work, any build and not only the Sprint's; the intro
+// names the Sprint as the first step, and Manage is the continuity offer. DRAFT: for Blake.
 export const ENGAGEMENT = {
   eyebrow: "One engagement, start to finish",
   head: "Diagnose. Implement. Manage.",
-  intro: "There's no menu of services. No two businesses are the same, even if most share the same kinds of work, so what we build is made for yours. How we work never changes: three parts, one engagement, and we don't leave after the build.",
+  intro: "There's no menu of services. Every business's costs, systems and people are its own, so every engagement starts with your numbers and ends with AI running in your business, measured. The first step is our flagship, the AI Profit Sprint. After it, we stay on to run what we built and take on what's next.",
   parts: [
     {
       title: "Diagnose",
-      body: "We measure where every hour in the business goes, map how work moves from first call to paid invoice, and rank what's worth automating by what it returns. Before any of that, the free Personalized AI Roadmap gives you a quick first read, and a free diagnostic mapping call goes further.",
+      body: "We learn how your business actually runs: your numbers, your systems and how work moves between your people. Then we rank every place AI could pay by what it returns, against confidence and effort. You get one clear recommendation, and a roadmap for everything after it.",
     },
     {
       title: "Implement",
-      body: "We build one step at a time into the tools you already run, connect it, and train your people on it. Every step starts with a before number and a target, so nobody has to take our word for it.",
+      body: "We build it inside the systems your team already uses, test it, launch it and train your people on it. A written baseline comes first, so the result shows up in your numbers, not in a slide.",
     },
     {
       title: "Manage",
-      body: "We run and maintain what we build, keep measuring, and take on the next step as soon as the numbers point to it. The systems keep getting better, and you're not the one babysitting them.",
+      body: "Once the first build pays, we keep it running, keep measuring, and take on the next item on your roadmap, whether it cuts a cost, brings revenue in or gives your team hours back. You're not the one babysitting it.",
     },
   ],
 } as const;
 
-export const HOW_WE_DO_IT_HEADING = "How we do it";
+// 15 Dec 2026: the method for any build, not only the Sprint's. DRAFT: for Blake.
+export const HOW_WE_DO_IT_HEADING = "How we make AI pay.";
 
 /**
  * Repositioned 2026-11-30 (Blake). The idea: a business moves only as fast as its slowest
@@ -278,65 +504,101 @@ export const HOW_WE_DO_IT_HEADING = "How we do it";
  * delivered. The paid Roadmap says it's built on measured hours, so it isn't mistaken for the
  * free Personalized AI Roadmap, which is built on quiz answers.
  */
+// 15 Dec 2026 (Blake: "we do more than just the sprint"): the five steps describe any build, in
+// the facts of his Sprint copy (read-only access, ranked by savings, confidence and effort, a
+// written baseline, you own it); the Sprint's own days are on its page. One short word each still,
+// because they label the flywheel ring. DRAFT: for Blake.
 export const HOW_WE_DO_IT: { title: string; sub: string; body: string }[] = [
   {
-    title: "Measure",
-    sub: "Every hour, accounted for",
-    body: "For two weeks, everyone in the business, you included, logs what they worked on in a quick daily check-in. We pull the timestamps your tools already keep: calls, calendar, jobs, quotes and invoices. AI sorts all of it into tasks, so you see your week in hours, by person and by task.",
+    title: "Audit",
+    sub: "How your business really runs",
+    body: "We learn how your business actually runs: where the money goes, where your team's hours go, and how work moves between people and systems. We work from read-only access, in accounts you control.",
   },
   {
-    title: "Map",
-    sub: "See where the time goes",
-    body: "We draw how work moves through the business, from the first call to the paid invoice, and lay those hours on top. You see where the time goes and where work sits waiting. If every schedule change, every approval and every follow-up waits for you, the business is waiting on you. Not your effort. Your hours.",
-  },
-  {
-    title: "Roadmap",
-    sub: "What to automate, in order",
-    body: "Every step we could automate gets ranked by what it would return, in time back, more revenue or better work than doing it by hand, against what it costs to build and run. That's your full roadmap, built on measured hours instead of quiz answers: what we'd automate first, what comes next, and what isn't worth the money.",
+    title: "Rank",
+    sub: "What pays back, in order",
+    body: "Every place AI could help gets ranked by what it would return, a cost cut, revenue kept or hours back, against confidence and effort. You get one clear recommendation, and a roadmap for what comes after it.",
   },
   {
     title: "Build",
-    sub: "One step, done properly",
-    body: "We build one step, wire it into the tools you already use and train the people who'll use it. Every step starts with two numbers: where it stands today, and the target.",
+    sub: "Done for you",
+    body: "We build, test and launch it inside the systems your team already uses, and train the people who'll use it. You approve decisions. We do the work, and you own what we build.",
+  },
+  {
+    title: "Verify",
+    sub: "Proven in your numbers",
+    body: "Every build starts with a written baseline. Once it's live, we measure the change in your actual spend, revenue or hours, line by line, so nobody has to take our word for it.",
   },
   {
     title: "Repeat",
-    sub: "Then the next step",
-    body: "The tracking keeps running. Once a step is live, we check it delivered what the roadmap said it would. Then whatever would return the most now becomes the next step, so as you grow, the next hold-up gets found before the only answer left is another hire.",
+    sub: "Then the next one",
+    body: "We keep what we built running and improving, and take on the next item on your roadmap, so the business keeps becoming more AI-enabled.",
   },
 ];
 
 /**
- * How the tracking works, for /what-we-do (Blake, 30 Nov 2026). DRAFT: for Blake to
- * confirm. Every line describes how we'd run it, so the two weeks, the daily check-in and
- * the "never" list all have to be true of the first engagement. The example is invented
- * and says so on the page.
+ * What the Sprint delivers, for /ai-profit-sprint#what-you-get, from Blake's copy (section 5), word for
+ * word. It replaced the two weeks of time tracking on 15 Dec 2026 (that text is in git history).
+ * The market values are kept here but don't print yet: his note says they reflect published rates
+ * for the same work, and a value claim needs that basis on file before it goes up (FTC). Print
+ * them, and the $54,000 total, once it is.
  */
-// Bold pass 30 Nov 2026 (DRAFT, for Blake): eyebrow, head, intro, panels, caption and note
-// rewritten. The facts are the same: two weeks, a daily check-in of a minute or two, the
-// timestamps in your own tools, and the "never" list unchanged in substance. The example's
-// numbers are unchanged and it still says it's invented.
-export const TIME_TRACKING = {
-  eyebrow: "Before we build anything",
-  head: "Two weeks. Every hour. Then we know where to start.",
-  // Copy pass 30 Nov 2026 (DRAFT, for Blake): second person, and the owner's own hours named.
-  intro: "You already know something is slow. What you don't have is the number: how many hours it eats, and whose. Including yours. So before we automate anything, we build a picture of your week.",
-  parts: [
-    { title: "What we track", body: "Hours by person and by task: calls, quotes, scheduling, paperwork, marketing, follow-up. And how long work sits waiting between steps, the hours nobody logs." },
-    { title: "How we track it", body: "A daily check-in that takes a minute or two, plus the timestamps already sitting in your phone system, calendar, job software and invoices. AI sorts both into one list of tasks." },
-    { title: "What we never do", body: "No screen recording. No keystroke logging. Your team knows what's measured and why, and you see the numbers by task and by role." },
+export const WHAT_YOU_GET = {
+  eyebrow: "The AI Profit Sprint",
+  head: "Everything you get in the AI Profit Sprint",
+  intro: "We do the work, so you don't have to. You pay nothing upfront.",
+  core: [
+    { title: "Secure, read-only access setup.", body: "We connect to your reports with read-only access, in accounts you control, so you don't have to hand over passwords or wonder where your data went.", value: "Included" },
+    { title: "P&L Profit Leak Audit.", body: "We dig through 6 to 12 months of your P&L and vendor spend, so you don't have to guess where AI could pay off or hire a CFO to find out.", value: "$7,500" },
+    { title: "Business Function Map.", body: "We map how work actually moves through your business from your reports and systems, so you don't have to write SOPs or sit through weeks of discovery interviews.", value: "$5,000" },
+    { title: "Ranked AI Opportunity Register.", body: "We rank every opportunity by savings, confidence and effort, so you don't have to sort AI hype from what will actually pay back.", value: "$7,500" },
+    { title: "Day 7 Savings Briefing.", body: "We hand you one clear recommendation with the numbers behind it, so you don't have to make a decision from a 60-page report.", value: "Included" },
+    { title: "Done-for-you savings build.", body: "We automate the systems you already use, so you don't have to add another tool to your stack or retrain your team. We build, test and launch it, so you don't have to manage a developer. You own it.", value: "$10,000" },
   ],
-  example: {
-    caption: "What the tracking looks like for a six-person HVAC company. Invented for illustration, not a client.",
-    rows: [
-      { task: "Making ads and posts", who: "Owner", before: 8, after: 1 },
-      { task: "Writing quotes", who: "Owner", before: 7, after: 7, next: true },
-      { task: "Scheduling calls", who: "Office manager", before: 6, after: 6 },
-      { task: "Job paperwork", who: "Technicians", before: 5, after: 5 },
-    ],
-    note: "Step one cut the owner's ad work from 8 hours a week to 1. Now the tracking shows quoting is where the owner's evenings go, so quoting is next.",
-  },
+  bonusesHead: "Plus these bonuses",
+  bonuses: [
+    { title: "Your Personalized AI Roadmap.", body: "We write the plan for what to automate next and in what order, so you don't have to work out an AI strategy on your own or pay a consultant to write one. Yours to keep.", value: "$15,000" },
+    { title: "The Hidden Hours Report.", body: "We find the busywork draining your team's week and show the hours each fix gives back, so you don't have to hire just to keep up.", value: "$3,000" },
+    { title: "AI-Enabled Company Scorecard.", body: "We score where you stand on AI, function by function, so you don't have to wonder whether you're falling behind your competitors.", value: "$2,000" },
+    { title: "Savings Verification Report.", body: "We prove the savings line by line before we invoice, so you don't have to take our word for it.", value: "$1,500" },
+    { title: "30 days of post-launch support.", body: "We fix anything that breaks for 30 days after launch, so you don't have to troubleshoot it yourself.", value: "$2,500" },
+  ],
+  fee: [
+    { label: "Your upfront cost", value: "$0" },
+    { label: "Our fee", value: "One month of verified savings, and only if we save you money." },
+  ],
 } as const;
+
+/** Who the Sprint is for, from Blake's copy (section 7), word for word. */
+export const WHO_FOR = {
+  head: "Built for established businesses",
+  yes: [
+    "Your business does $1M or more in annual revenue.",
+    "You pay meaningful recurring costs for software, outside services or manual work.",
+    "You want to become an AI-enabled company, but you want proof before you invest.",
+    "You can give us access to your financial reports (read-only is fine).",
+  ],
+  no: [
+    "You're pre-revenue or still finding product-market fit.",
+    "You want an AI experiment rather than a measurable result.",
+    "You aren't the decision-maker and can't bring one to the calls.",
+  ],
+} as const;
+
+/** Blake's FAQ for the Sprint (section 10), word for word. The Sprint page prints it, with FAQPage data. */
+export const SPRINT_FAQ: { q: string; a: string }[] = [
+  { q: "What does it cost?", a: "Nothing upfront. For recurring savings, our fee is the first month of verified net savings. You keep everything after that. If we don't save you money, you don't pay us." },
+  { q: "What if you find a one-time recovery, like a billing error or a refund?", a: "For one-time recoveries, our fee is 30% of the verified net amount recovered. You keep 70%." },
+  { q: "How do you verify the savings?", a: "Before we build, we agree a written baseline with you: what you spend today and how we'll measure the change. Once the savings show up in your actual spend, you get an itemized Savings Verification Report before any invoice." },
+  { q: "Will my team need to learn new software?", a: "No. We build inside the systems your team already uses." },
+  { q: "How much of my time does this take?", a: "About an hour across a few short calls, plus occasional approvals. We can work with your bookkeeper or ops lead for the details." },
+  { q: "What access do you need?", a: "Read-only access to your financial reports, or a few exports. We never ask for passwords by email, and you control and can revoke every connection." },
+  { q: "What if you don't find anything worth building?", a: "You don't pay, and you keep everything we delivered: findings, Hidden Hours Report, Scorecard and AI Roadmap." },
+  { q: "Are there any other costs?", a: "If a solution needs third-party software, we show you the cost and you approve it before anything is spent. You pay for it directly." },
+  { q: "Who owns what you build?", a: "You do. Everything runs in your accounts, under your control." },
+  { q: "How long does it take?", a: "Savings findings on Day 7, your roadmap on Day 14, and a target go-live of Day 30 for the build. Results depend on your systems and approvals, and we'll be upfront about timing at every step." },
+  { q: "Can you guarantee how much I'll save?", a: "No, and be wary of anyone who does. What we guarantee is this: if we don't save you money, you don't pay us." },
+];
 // ---------------------------------------------------------------------------
 // What stays yours
 // ---------------------------------------------------------------------------
@@ -571,10 +833,12 @@ export const JUDGE_LINE = "See how we work and read the terms before you commit 
  */
 // 1 Dec 2026 (Blake): the call is the "diagnostic mapping call", the fuller picture after the
 // quiz, and in practice the sales call. Lower case: it's a description, and it reads in a sentence.
+// 14 Dec 2026 (Blake's AI Profit Sprint website copy, 10 Dec 2026): the sales call is the
+// 15-minute fit call now, the way into the Sprint (the flagship) and the continuity offer after it.
 export const OFFER = {
-  name: "diagnostic mapping call",
-  cta: "Book a diagnostic mapping call",
-  short: "Book a call",
+  name: "15-minute fit call",
+  cta: "Book a 15-minute fit call",
+  short: "Book a fit call",
 } as const;
 
 /**
@@ -599,18 +863,61 @@ export const QUIZ = {
  * says what the Map is (a free phone call, the real process) and what the owner walks away with.
  */
 // 1 Dec 2026 (Blake): renamed, and it says plainly that it's where we talk about working together.
+// 14 Dec 2026: the fit call, in Blake's Sprint copy (section 9). DRAFT: for Blake. His last line
+// ends "whether we think we can save you money"; it's "help" here, because this line prints on
+// every page and the site covers more than the Sprint (Blake: "we dont want to be too narrow").
 export const CONTACT_LINE =
-  "The diagnostic mapping call is free. We walk through how work moves through your business, where AI would give back the most time, bring in more revenue or do better work, and what it would take. If it's a fit, we'll talk about working together.";
+  "Fifteen minutes. No logins, no uploads, no pitch deck. Just a straight answer on whether we think we can help.";
 
 /**
  * Risk reversal, in the band before the form. DRAFT: for Blake to confirm.
  * Bold pass 30 Nov 2026 (DRAFT, for Blake): same promise, said harder, and the worst case named
  * (one call, no length printed, since none has been timed).
  */
+// 14 Dec 2026: the Keep-the-Savings Guarantee from Blake's Sprint copy (sections 1, 3 and 6), in
+// place of "If AI won't pay for itself in your business, we'll tell you." It names the Sprint,
+// because the guarantee is the flagship's. DRAFT: for Blake.
+// 15 Dec 2026: Blake's section 6, word for word.
 export const NOTHING_TO_FIX = {
-  head: "If AI won't pay for itself in your business, we'll tell you.",
-  body: "The diagnostic mapping call is free. If we can't find a place where automation pays for itself, you get a straight answer, not a pitch. The worst case is one phone call and a clearer picture of where your week goes.",
+  eyebrow: "The Keep-the-Savings Guarantee",
+  head: "If we don't save you money, you don't pay us.",
+  body: "No upfront fee. No retainer. No obligation to build anything we recommend. And if we can't find savings worth billing for, you still keep your findings, your Hidden Hours Report, your Scorecard and your full AI Roadmap.",
+  close: "The only way you pay us is out of money we've already put back in your business.",
 } as const;
+
+/**
+ * The home page's close and who leads the work, from Blake's copy (sections 8 and 9), word for
+ * word. "3 Sprints a month" is a promise about capacity: it has to stay true while it prints.
+ */
+// 15 Dec 2026: the home page's close is about where AI will pay, not only overhead; the line
+// under it is Blake's (section 9). DRAFT: for Blake.
+export const FINAL_CTA = {
+  head: "Find out where AI will pay in your business.",
+  under: "3 Sprints a month. No upfront fee. Keep the savings.",
+} as const;
+
+// Ours, DRAFT for Blake. Later on 15 Dec 2026 the Sprint's founder line left the home page (it's on
+// the Sprint page, in SPRINT_LIMITED).
+export const FOUNDER_LED =
+  "You work directly with the people who diagnose your business and build the systems, from the first conversation to the upkeep.";
+
+/**
+ * What We Do's questions (15 Dec 2026): about AI implementation in general, the pain first. The
+ * ones Blake's Sprint FAQ already answers are his words (software, access, ownership); the rest
+ * are reworked from the 30 Nov drafts (git history). The Sprint's own FAQ is on its page.
+ * DRAFT: for Blake.
+ */
+export const ADVISORY_FAQ: { q: string; a: string }[] = [
+  { q: "We've tried AI before. Why would this be different?", a: "Because we don't start from a tool. We start from your numbers: where the money and hours go, and which of them AI can actually change. Then we build for that, measure it against a written baseline, and keep it running. A tool picked from a demo has none of that." },
+  { q: "Where would AI actually fit in my business?", a: "Wherever it can cut a recurring cost, bring revenue in or give your team hours back. The likely candidates are software you overpay for, outside services doing work an automation could do, and the copying, chasing and follow-up in between. Which comes first depends on what it would return in your business, which is why we start with your numbers." },
+  { q: "Is this about replacing my staff?", a: "No. It's about not having to hire every time the work grows. We take the repetitive part of each job off your people: the retyping, the chasing, the copying between systems. The team you already have spends its day on the work that needs a person." },
+  { q: "Why not automate everything at once?", a: "Because every build has to earn its place. We rank what's worth doing by what it returns against what it costs, then build one thing at a time and check each against the numbers before the next. Do it all at once and you pay for builds that return little, with no way to tell which ones worked." },
+  { q: "Will my team need to learn new software?", a: "No. We build inside the systems your team already uses." },
+  { q: "What access do you need?", a: "Read-only access to your financial reports, or a few exports. We never ask for passwords by email, and you control and can revoke every connection." },
+  { q: "Who owns what you build?", a: "You do. Everything runs in your accounts, under your control." },
+  { q: "How do we start?", a: "With a 15-minute fit call. If we think we can help, the first engagement is the AI Profit Sprint: we go through your P&L, find the recurring costs AI can eliminate and build the fix, and our fee is one month of the savings. If we don't save you money, you don't pay us." },
+  { q: "What happens after the first build?", a: "We keep it running, keep measuring, and take on the next item on your roadmap, whether it cuts a cost, brings revenue in or gives your team hours back. It's month to month, and everything we built stays in your accounts." },
+];
 
 /**
  * Who you'd work with, cut down from PEOPLE for the home page. Only facts already in the

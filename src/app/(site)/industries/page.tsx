@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IndustryBlogLinks } from "@/components/hubs/industry-nav";
 import { ArrowLink, GetInTouch, H2, PageHero, Section } from "@/components/page-parts";
 import { TradeIcon } from "@/components/trade-icon";
 import { INDUSTRIES } from "@/lib/industries";
@@ -7,21 +8,25 @@ import { EMAIL } from "@/lib/offer-copy";
 export const metadata: Metadata = {
   title: "Industries",
   description:
-    "HVAC, dental clinics, law firms, walk-in clinics, veterinary clinics and plumbing companies. A page for each, with how a job moves through the business, where it gets stuck and what AI can take on there.",
+    "HVAC, dental clinics, law firms, walk-in clinics, veterinary clinics and plumbing companies. A page for each, with how work moves through the business, where it gets stuck and what AI can cut or bring in there.",
   alternates: { canonical: "/industries" },
 };
 
 export default function IndustriesPage() {
   return (
     <>
+      {/* Blake, 15 Dec 2026: each industry's blog and FAQ, at the top of the page. */}
+      <IndustryBlogLinks />
+
       {/* Copy pass 30 Nov 2026 (DRAFT, for Blake): the subhead now names both reasons, more hires and more of the owner's hours.
           Bold pass 30 Nov 2026 (DRAFT, for Blake): the title is about the owner's hours, the subhead
           makes both reasons concrete (a hire, a late night), and the lead tells the reader to pick one. */}
       <PageHero
         eyebrow="Industries"
-        title="Every trade loses hours in its own places."
-        subhead="If every new job means another hire or another late night, this is for you."
-        lead="Pick yours. Each page follows a job from the first call to the paid invoice, shows where it usually stalls, and what AI can take off your people at each step."
+        // 15 Dec 2026 (DRAFT, for Blake): costs and revenue, the mission's two returns, in place of hours and late nights.
+        title="Every industry has its own costs AI can cut."
+        subhead="And its own revenue that slips away while everyone is busy."
+        lead="Pick yours. Each page follows the work through a typical business, shows where it usually stalls, and what AI can take on at each step. Yours gets drawn from your own P&L before we build anything."
       />
 
       <div className="pt-14 md:pt-20">
@@ -51,7 +56,7 @@ export default function IndustriesPage() {
       <Section className="py-12 md:py-16">
         {/* Bold pass 30 Nov 2026 (DRAFT, for Blake): a question the reader answers, then the email. */}
         <p className="max-w-3xl leading-relaxed text-[var(--color-ink-soft)]">
-          Run a different service business that serves the public? Email{" "}
+          Run a different kind of business? Email{" "}
           <a href={`mailto:${EMAIL}`} className="font-bold text-[var(--color-brand)] underline decoration-[var(--color-brand)]/30 underline-offset-4 hover:decoration-[var(--color-brand)]">
             {EMAIL}
           </a>

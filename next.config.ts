@@ -51,6 +51,11 @@ const nextConfig: NextConfig = {
       { source: "/services/free-audit", destination: "/#contact", permanent: true },
       { source: "/services/seo-and-reviews", destination: "/services/seo-and-review-management", permanent: true },
       { source: "/services/google-ads", destination: "/services/google-search-ads", permanent: true },
+      // 15 Dec 2026 (Blake): one Resources page in place of the blog's list and the hubs' list.
+      // Exact rules, so the posts (/blog/<slug>), the feed and the hubs
+      // (/ai-automation/<industry>) keep their addresses.
+      { source: "/blog", destination: "/resources", permanent: true },
+      { source: "/ai-automation", destination: "/resources", permanent: true },
     ];
   },
   async headers() {
