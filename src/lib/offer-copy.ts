@@ -90,6 +90,84 @@ export const SPRINT_HERO = {
   trust: "No upfront fee. No new software for your team. If we don't save you money, you don't pay us.",
 } as const;
 
+/*
+ * The AI Profit Sprint page, rebuilt 15 Dec 2026 on the order of a proven offer page (Blake: the
+ * band and the goal, the video, one button, the owner's story, typical symptoms, the four systems,
+ * the checklist, the proof and the cap, then the "no time" objection). The blocks below are ours,
+ * in that order. DRAFT: for Blake. Nothing in them may claim a client or a result (the proof rule
+ * above); the one experience line is SPRINT_PROOF's, which Blake confirmed is true.
+ */
+
+/** The offer's name, the small line at the top of the page. DRAFT: for Blake. */
+export const SPRINT_NAME = "The AI Profit Sprint";
+
+/**
+ * The owner's story, told for them under the button: the idea of a proven offer page's story, in our
+ * own sentences (no line of theirs, reworded or not). DRAFT: for Blake.
+ */
+export const SPRINT_STORY =
+  "Your business made it past a million a year on good work and people who know what they're doing. Somewhere along the way the admin grew as fast as the revenue, and too much of it lands on you and your best people: the re-keying, the chasing, the reports rebuilt by hand every month. In the AI Profit Sprint we find the recurring costs AI can take out of your P&L, build the fix inside the systems you already use, and get paid only from the savings.";
+
+/** Typical symptoms: the headline beside them, then what they mean underneath. DRAFT: for Blake. */
+export const SPRINT_SYMPTOMS = {
+  eyebrow: "Typical symptoms",
+  head: "More business shouldn't mean more admin. Right now, it does.",
+  items: [
+    "Every new client or job means another hire, not more margin.",
+    "You pay for software your team half uses, then copy data between it by hand.",
+    "Your best people lose hours every week to admin a system could do.",
+    "Busy season means late nights, every year, however many people you add.",
+    "You pay outside services every month for routine work that follows a script.",
+    "You've tried AI tools, and nothing on your P&L changed.",
+  ],
+  meaning:
+    "All of them cost you money every month: payroll, software and outside services spent on routine work that grows with every client or job. The Sprint finds which of those costs AI can take out, builds the fix, and proves the savings before we invoice.",
+} as const;
+
+/**
+ * The four systems every business runs on, each told as what it looks like from the owner's chair.
+ * Professional firms first (Blake, 15 Dec 2026), in words a trade business reads as its own too.
+ * DRAFT: for Blake.
+ */
+export const SPRINT_SYSTEMS = {
+  eyebrow: "The four systems",
+  head: "Four places your margin leaks.",
+  line: "Each one shows up as cost in your P&L. The Sprint builds first where AI saves the most for the least effort.",
+  systems: [
+    { label: "Winning the work", story: "Leads arrive by phone, form and email, and someone types each one in by hand. Quotes, proposals and engagement letters get rebuilt from scratch. Follow-up happens when someone remembers." },
+    { label: "Doing the work", story: "In the office, your team collects the same documents, re-keys the same data and builds the same reports every cycle. In the field, job notes, photos and parts lists get typed back in at the end of the day. Senior people spend review time on checks a system could run." },
+    { label: "Getting paid", story: "Invoices go out late because someone has to move time or job data from one system to another. Someone else chases payment. Nobody is quite sure what every vendor and subscription costs." },
+    { label: "Running the business", story: "Scheduling, onboarding, status updates and reports live in inboxes and spreadsheets. Software renews on its own. The work that keeps the business running takes hours nobody bills for." },
+  ],
+} as const;
+
+/**
+ * The proof and the cap. The experience line is Blake's (15 Dec 2026: "we have automated the
+ * business processes in $50 million dollar per year software businesses (This is true)"); keep it
+ * to what he said. The cap line is his too ("Capped at 3 a month on purpose so that we can make
+ * sure your business gets the attention it needs"). SPRINT_LIMITED follows it on the page.
+ * DRAFT: for Blake.
+ */
+export const SPRINT_PROOF = {
+  head: "We've automated business processes inside software businesses doing $50 million a year.",
+  body: "The AI Profit Sprint brings that experience to established businesses doing $1M or more.",
+  cap: "Capped at 3 a month on purpose, so your business gets the attention it needs.",
+} as const;
+
+/**
+ * The objection before the steps (Blake, 15 Dec 2026: an owner with no time for the Sprint is the
+ * one it's for). The hour is SPRINT_FAQ's answer. Written to the reader, never as something past
+ * clients said (the proof rule). DRAFT: for Blake.
+ */
+export const SPRINT_NO_TIME = {
+  eyebrow: "“I don't have time for this right now.”",
+  head: "Too busy for a Sprint? That's the reason to do one.",
+  body: [
+    "If your week is already full, it's because too much of the business still runs on people: you, your managers, your best staff. A quieter month won't fix that, because the quieter month never comes.",
+    "The Sprint takes about an hour of your time across a few short calls, plus occasional approvals. We do the analysis, the build and the testing. What you get back is time to work on the business, not in it.",
+  ],
+} as const;
+
 /**
  * The home page's stories (15 Dec 2026). Blake: people are "A. Curious about AI in their
  * business", "B. Have attempted to integrate AI using specific tools but it never really saw the
@@ -262,21 +340,8 @@ export const SPRINT_CTA = {
   under: "3 Sprints a month. No upfront fee. Keep the savings.",
 } as const;
 
-/**
- * The problem, from Blake's Sprint copy (section 2), word for word. It replaced the "Sound
- * familiar?" section about the owner's week on 15 Dec 2026; that text is in git history.
- */
-// Blake's Sprint copy (section 2), word for word. On the Sprint page since later on 15 Dec 2026
-// (Blake: the home page had too much P&L focus); the home page tells the stories instead.
-export const PROBLEM = {
-  eyebrow: "Sound familiar?",
-  head: "Everyone says you need AI. Nobody shows you where it pays.",
-  body: [
-    "You've seen the demos. You've been pitched the chatbots. Maybe you've paid someone to \"explore AI\" and got a slide deck back.",
-    "Meanwhile, the real opportunity is sitting in your P&L: software you overpay for, outside services doing work a well-built automation could do, and hours your team spends on tasks that should run themselves.",
-    "The problem isn't AI. It's that most AI projects start with the technology instead of the numbers, and you're asked to pay before anyone proves it works.",
-  ],
-} as const;
+// The problem (Blake's Sprint copy, section 2) left the Sprint page on 15 Dec 2026, when the page took
+// the owner's story and the typical symptoms (SPRINT_STORY, SPRINT_SYMPTOMS). Its text is in git history.
 
 /** The Devize difference, from Blake's Sprint copy (section 3), word for word. On the Sprint page. */
 export const DIFFERENCE = {

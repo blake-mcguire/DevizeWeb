@@ -43,3 +43,17 @@ const byTrade: Partial<Record<"dental" | "hvac", Partial<Vsl>>> = {};
 export function vslFor(trade: "dental" | "hvac"): Vsl {
   return { ...all, ...byTrade[trade] };
 }
+
+/**
+ * The video on the AI Profit Sprint page, between the goal and the button. The same rules as
+ * above: while `src` is null, local and preview builds show a labelled empty frame and production
+ * leaves the space out.
+ */
+export const SPRINT_VSL: Vsl = {
+  src: null,
+  kind: "file",
+  poster: null,
+  captions: null,
+  aspect: "16/9",
+  title: "A short video from Blake McGuire about the AI Profit Sprint",
+};

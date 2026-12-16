@@ -9,7 +9,7 @@ import { vslFor } from "@/lib/vsl";
 import AuditForm, { type Initial } from "./audit-form";
 import ViewBeacon from "./view-beacon";
 import VoiceView, { voiceMetadata } from "./voice-view";
-import VslPlayer from "./vsl-player";
+import VslPlayer from "@/components/vsl-player";
 import { copy, type ErrorCode } from "./copy";
 
 /**
@@ -136,7 +136,7 @@ export default async function AuditPage({ params, searchParams }: Props) {
       {showVsl && (
         <section className="mt-7" aria-label={vsl.title}>
           {vsl.src ? (
-            <VslPlayer vsl={{ ...vsl, src: vsl.src }} />
+            <VslPlayer vsl={{ ...vsl, src: vsl.src }} playLabel={copy.vslPlay} />
           ) : (
             <div className="flex aspect-[16/9] w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[var(--color-ink)]/20 bg-white/50 px-6 text-center">
               <span

@@ -2,10 +2,10 @@
 
 import { useRef, useState } from "react";
 import type { Vsl } from "@/lib/vsl";
-import { copy } from "./copy";
 
 /**
- * The video between the question and the form.
+ * A sales video: on /a/<token> between the question and the form, and on the AI Profit Sprint page
+ * between the goal and the button. `playLabel` is what a screen reader hears on the play button.
  *
  * A file plays in the browser's own player behind one large play button (the
  * small native one is easy to miss on a phone); once it has started, the
@@ -22,7 +22,7 @@ const FRAME: Record<Vsl["aspect"], string> = {
   "9/16": "aspect-[9/16] max-w-sm mx-auto",
 };
 
-export default function VslPlayer({ vsl }: { vsl: Vsl & { src: string } }) {
+export default function VslPlayer({ vsl, playLabel }: { vsl: Vsl & { src: string }; playLabel: string }) {
   const video = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
   const frame = `relative w-full overflow-hidden rounded-2xl bg-[var(--color-ink)] shadow-[0_18px_40px_-24px_rgba(28,42,57,0.6)] ${FRAME[vsl.aspect]}`;
@@ -67,7 +67,7 @@ export default function VslPlayer({ vsl }: { vsl: Vsl & { src: string } }) {
           }}
           className="group absolute inset-0 flex items-center justify-center bg-[var(--color-ink)]/25 focus-visible:outline-none"
         >
-          <span className="sr-only">{copy.vslPlay}</span>
+          <span className="sr-only">{playLabel}</span>
           <span
             aria-hidden="true"
             className="flex h-20 w-20 items-center justify-center rounded-full bg-[image:var(--gradient-brand)] shadow-[0_10px_30px_-8px_rgba(51,0,153,0.7)] ring-4 ring-white/30 transition-transform group-hover:scale-105 group-focus-visible:ring-white motion-reduce:transition-none"
