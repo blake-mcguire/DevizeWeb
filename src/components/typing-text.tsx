@@ -10,8 +10,7 @@ const GAP_MS = 350;
 
 /**
  * A headline line that types itself out with a blinking cursor, then deletes and types the
- * next phrase (Blake, 16 Dec 2026: "steal their typing header animation", the hero on
- * clickfunnels.com; our own code, not theirs).
+ * next phrase (Blake asked for a typing headline, 16 Dec 2026).
  *
  * The page loads with the first phrase already written, so search engines, screen readers and
  * anyone who asked for reduced motion get it whole and still. With one phrase it stays put

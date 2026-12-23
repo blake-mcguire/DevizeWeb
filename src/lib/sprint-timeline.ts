@@ -50,8 +50,8 @@
  *    page said "About 4 hours" here (the step times added up) and "about an hour" in SPRINT_NO_TIME and the FAQ,
  *    and now says about 4 hours everywhere. The step times are still estimates, not measured.
  * 2. Settled by Blake, 16 Dec 2026: the kickoff deposit stays out of the page copy ("it is fully
- *    refundable given compliance so we will just leave that for the terms"). So the spec's "$500
- *    deposit" lines are left out, and Step 1 costs "$0" with the page's own "No fee up front".
+ *    refundable given compliance so we will just leave that for the terms"). So the spec's deposit
+ *    lines are left out, and Step 1 costs "$0" with the page's own "No fee up front".
  * 3. Whether Step 3 or Step 5 should hint at what comes after the Sprint, without naming a plan.
  * 4. The offer's name ("AI Profit Sprint" or "Business Automation Sprint").
  * 5. Settled by Blake, 16 Dec 2026: "about two months" was "Not accurate", so the board no longer

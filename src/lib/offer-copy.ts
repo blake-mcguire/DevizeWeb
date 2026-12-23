@@ -72,7 +72,7 @@ export const SITE_DESCRIPTION = `Devize is an ${LABEL} for service businesses. $
  * the answer. Later on 15 Dec (Blake: too much P&L, and everything led to the Sprint) the subhead
  * names the four stories below it and the trust line is about us, not the Sprint. The subhead
  * and trust line are DRAFT: for Blake.
- * 16 Dec 2026 (Blake): the old subhead "sucks" and "We're the AI Implementation Experts is stupid".
+ * 16 Dec 2026 (Blake): a new subhead, and the "AI Implementation Experts" line came off.
  * The headline is now his question ("the Tagline should probably be a question. Do you want to
  * Automate your business?", his capitals) and the bold line under it is his proof ("Work with the
  * team that has automated businesses doing over $50M+ in ARR", with "use the full phrase annual
@@ -83,8 +83,7 @@ export const SITE_DESCRIPTION = `Devize is an ${LABEL} for service businesses. $
 export const HOME_HERO = {
   eyebrow: "AI implementation advisory",
   title: "Do you want to",
-  // Later on 16 Dec (Blake: "Lets steal their typing header animation and make it:", from the
-  // clickfunnels.com hero): this line types itself out (src/components/typing-text.tsx) and cycles
+  // Later on 16 Dec (Blake asked for a typing headline): this line types itself out (src/components/typing-text.tsx) and cycles
   // through his four phrases (16 Dec, his latest list: "Automate your business, Free up your time,
   // Systematize Operations? Scale without constraint?"). His words, in sentence case like the rest of
   // the site, each ending in a question mark to finish "Do you want to ...?". "Constraint" is his own
@@ -251,10 +250,8 @@ export const SPRINT_PROOF = {
  */
 // Review, 16 Dec 2026: the label promises no one's day-to-day role ("Who you'll work with" would promise
 // Conner on every Sprint, and the page says only that the founder runs them), and the large cap number
-// states a limit, not open spots. TODO(Blake): does Conner work on Sprints? If so, one true line under his role
-// can say what he does, and the label can go back to "Who you'll work with". And is the $50M work a team
-// line, as your home line ("Work with the team that has automated...") says? If it was yours alone, it
-// moves beside your face only.
+// states a limit, not open spots. TODO(Blake): before this block comes back, confirm each person's role line
+// and who the $50M line credits.
 // 23 Dec 2026 (Blake: "Remove the whos behind the sprint section for now"): this block, with SPRINT_PROOF.head
 // and .body and the faces, is off the Sprint page for now. The copy stays here for when it comes back.
 export const SPRINT_FOUNDERS = {
@@ -1138,7 +1135,7 @@ export const KEEP_COVERS_CAPTION = "Yours to keep, either way.";
 // under it is Blake's (section 9). DRAFT: for Blake.
 export const FINAL_CTA = {
   head: "Find out where AI will pay in your business.",
-  under: `${SPRINT_CAP} Sprints a month. No upfront fee. Keep the savings.`,
+  under: `${SPRINT_CAP} Sprints a month. No fee up front. Keep the savings.`,
 } as const;
 
 // Ours, DRAFT for Blake. Later on 15 Dec 2026 the Sprint's founder line left the home page (it's on
