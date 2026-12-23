@@ -125,20 +125,17 @@ body::before {
 }
 /* The home hero's typed words (Blake, 16 Dec: plain lilac, then paler lavender and then white were all
    wrong; "make it a brighter gradient as it was before but brighter"; then "white with a purplish gradient
-   rather than purple with a whiteish gradient"). Mostly white, fading into the brand's lilac and violet
-   toward the end, with a faint violet glow (Blake: the first glow was "a tad bit
-   much", so it is about half as strong). The caret keeps the span's own
+   rather than purple with a whiteish gradient"). Mostly white, fading into colour toward the end.
+   Midnight Ledger palette (Blake, 23 Dec 2026): the glow is off, since a glow reads as hype. The fade
+   ended in periwinkle for a day, then went back to a calm lavender, since blue stays off the main words. The caret keeps the span's own
    solid colour, since the words' colour is see-through to show the gradient. */
 .typing-bright .typing-text::before {
-  background-image: linear-gradient(90deg, #ffffff 0%, #f3ecff 35%, #cfb2ff 75%, #b48cff 100%);
+  background-image: linear-gradient(90deg, #ffffff 0%, #f1f0fb 35%, #dcdaf5 70%, #c6c6f1 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-}
-.typing-bright .typing-live {
-  filter: drop-shadow(0 0 12px rgba(150, 95, 255, 0.3));
 }
 @media (prefers-reduced-motion: no-preference) {
   .typing-live::after {
@@ -187,24 +184,47 @@ body:has(.site-chrome) {
      so a card still matches the page the way it did on white. */
   --color-paper: #F9F7F2;
   background: var(--color-paper);
-  color: #150b3a;
+  color: #1e1b17;
 }
 body:has(.site-chrome)::before {
   display: none;
 }
 
+/* The Midnight Ledger palette (Blake, 23 Dec 2026, "Lets go with midnight ledger"), in its bolder
+   "Deep Ink" form (same day: "Make it bolder", then "Deep Ink"; then "some of the purples ... still feel too
+   vibrant", so the indigo family is about 30% less saturated and leans navy). Warm paper, warm graphite ink, a
+   midnight navy frame, one deep indigo-ink for every action on paper, and one bright periwinkle "pen"
+   for labels, checkmarks and the line through cut costs. Sea green marks the money you keep.
+   Brand is the only clickable colour on paper; periwinkle is the only one on navy. All text pairs pass
+   WCAG AA (research, tokens and contrast table: docs/palette-research-2026-12-23.json, kept local). */
 .site-chrome {
-  --color-ink: #150b3a;
-  --color-ink-soft: #443b62;
-  --color-ink-muted: #5c5480;
+  --color-ink: #1e1b17;
+  --color-ink-soft: #47433e;
+  --color-ink-muted: #5b5752;
   --color-surface: var(--color-paper);
   --color-surface-soft: var(--color-paper);
-  --color-surface-raised: #f5f2fd;
-  --color-border: rgba(21, 11, 58, 0.14);
-  --color-brand: #5a1fbf;
-  --color-panel: #5a1fbf;
-  --color-navy: #120739;
-  --color-lilac: #cdb9fa;
+  --color-surface-raised: #f3efe7;
+  --color-border: #dad5cd;
+  --color-border-strong: #857f77;
+  --color-brand: #262a67;
+  --color-brand-hover: #383e87;
+  --color-panel: #262a67;
+  --color-navy: #0f0d33;
+  --color-navy-raised: #1c1c43;
+  --color-navy-deep: #080721;
+  /* Blue is for small marks only: checkmarks, dots, bars, the line through cut costs, picture details
+     (Blake, 23 Dec 2026: "The Blue on the buttons does feel a little strange ... Its a good accent just not on the main text and the buttons", then "The Buttons should be white or the deeper purple").
+     Words on navy use white, or this calm lavender for short labels; eyebrows on paper use the deep indigo. */
+  --color-lilac: #cfccf1;
+  --color-eyebrow: #262a67;
+  --color-accent: #2e65c0;
+  --color-accent-tint: #e7effe;
+  --color-on-dark-soft: #dfe1e9;
+  --color-on-dark-muted: #babdcb;
+  --color-success: #206c58;
+  --color-warning: #8d5d1c;
+  --color-error: #b3261e;
+  --gradient-brand: linear-gradient(#262a67, #262a67);
   --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --slant: clamp(1.75rem, 5vw, 5rem);
 }
@@ -238,25 +258,37 @@ body:has(.site-chrome)::before {
    source link inside needs no colours of its own. A paper (or white) card inside flips back. */
 .site-chrome .on-navy {
   --color-ink: #fff;
-  --color-ink-soft: rgba(255, 255, 255, 0.86);
-  --color-ink-muted: rgba(255, 255, 255, 0.72);
+  --color-ink-soft: #dfe1e9;
+  --color-ink-muted: #babdcb;
   --color-border: rgba(255, 255, 255, 0.22);
   --color-surface-raised: rgba(255, 255, 255, 0.08);
-  --color-brand: var(--color-lilac);
-  --gradient-brand: linear-gradient(135deg, #fff 0%, #cdb9fa 100%);
+  --color-brand: #ffffff;
+  --color-eyebrow: #cfccf1;
+  --color-accent: #aac8fe;
+  --color-success: #79d2b7;
+  --color-warning: #f2c275;
+  --color-error: #f28881;
+  --gradient-brand: linear-gradient(#ffffff, #ffffff);
   color: #fff;
 }
 .site-chrome .on-navy .bg-paper,
 .site-chrome .on-navy .bg-white,
 .site-chrome .on-navy .on-light {
-  --color-ink: #150b3a;
-  --color-ink-soft: #443b62;
-  --color-ink-muted: #5c5480;
-  --color-border: rgba(21, 11, 58, 0.14);
-  --color-surface-raised: #f5f2fd;
-  --color-brand: #5a1fbf;
-  --gradient-brand: linear-gradient(135deg, #330099 0%, #7a3fe5 100%);
-  color: #150b3a;
+  --color-ink: #1e1b17;
+  --color-ink-soft: #47433e;
+  --color-ink-muted: #5b5752;
+  --color-border: #dad5cd;
+  --color-surface-raised: #f3efe7;
+  --color-brand: #262a67;
+  --color-brand-hover: #383e87;
+  --color-eyebrow: #262a67;
+  --color-accent: #2e65c0;
+  --color-accent-tint: #e7effe;
+  --color-success: #206c58;
+  --color-warning: #8d5d1c;
+  --color-error: #b3261e;
+  --gradient-brand: linear-gradient(#262a67, #262a67);
+  color: #1e1b17;
 }
 
 /* Slanted edges. The page shows through the cut. */
@@ -273,12 +305,10 @@ body:has(.site-chrome)::before {
   padding-bottom: var(--slant);
 }
 
-/* The closing call to action: dark, with purple light falling across it. */
+/* The closing call to action: dark, a quiet navy step from deep to raised (Midnight Ledger: no purple
+   light beams). */
 .site-chrome .cta-diagonal {
-  background:
-    linear-gradient(128deg, transparent 0 16%, rgba(122, 63, 229, 0.34) 16.2% 29%, transparent 44%),
-    linear-gradient(128deg, transparent 0 52%, rgba(90, 31, 191, 0.5) 52.2% 70%, transparent 86%),
-    linear-gradient(128deg, #06021a 0%, #120739 46%, #2a0e7a 100%);
+  background: linear-gradient(128deg, #080721 0%, #0f0d33 46%, #1c1c43 100%);
 }
 
 /* Proof > Promises: the scrolling band of counts. Without motion it is a wrapped list and
@@ -486,7 +516,7 @@ body:has(.site-chrome)::before {
   line-height: 1.5;
 }
 .post-prose th {
-  background: #120739;
+  background: var(--color-navy, #0f0d33);
   color: #fff;
   padding: 0.75em 1em;
   text-align: left;
@@ -510,7 +540,7 @@ body:has(.site-chrome)::before {
 .post-prose pre {
   overflow-x: auto;
   border-radius: 0.5rem;
-  background: #120739;
+  background: var(--color-navy, #0f0d33);
   padding: 1em 1.25em;
   color: #fff;
   font-size: 0.9rem;

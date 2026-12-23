@@ -146,7 +146,7 @@ export function AuditForm({
           onClick={openInPlace}
           aria-controls={id("form")}
           aria-expanded={false}
-          className="audit-open lg:hidden inline-flex w-full sm:w-auto items-center justify-center gap-2 h-12 px-6 rounded-full text-base font-medium text-white bg-[image:var(--gradient-brand)] shadow-[0_6px_18px_-6px_rgba(51,0,153,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-white"
+          className="audit-open lg:hidden inline-flex w-full sm:w-auto items-center justify-center gap-2 h-12 px-6 rounded-full text-base font-medium text-white bg-[image:var(--gradient-brand)] shadow-[0_6px_18px_-6px_rgba(15,13,51,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-white"
         >
           {OPEN_LABEL}
         </a>
@@ -160,7 +160,7 @@ export function AuditForm({
 
       <div
         className={cn(
-          "audit-body rounded-2xl border border-[var(--color-border)] bg-paper text-left shadow-[0_24px_60px_-30px_rgba(10,4,32,0.45)]",
+          "audit-body rounded-2xl border border-[var(--color-border)] bg-paper text-left shadow-[0_24px_60px_-30px_rgba(8,7,33,0.45)]",
           hero ? "p-5 md:p-6" : "p-6 md:p-8",
           collapsible && !open && "hidden lg:block"
         )}
@@ -244,7 +244,7 @@ export function AuditForm({
               {status === "success" && (
                 <p className="text-sm text-[var(--color-brand)] font-medium">{LEAD_THANKS}</p>
               )}
-              {status === "error" && <p className="text-sm text-red-700">{errorMsg}</p>}
+              {status === "error" && <p className="text-sm text-[#B3261E]">{errorMsg}</p>}
             </div>
           </div>
         </form>
@@ -366,7 +366,7 @@ function Field({
         autoComplete={autoComplete}
         aria-invalid={invalid || undefined}
         aria-describedby={describedBy}
-        className="w-full h-12 rounded-xl border border-[var(--color-ink)]/15 bg-[var(--color-surface-raised)] px-4 text-[1rem] text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)] focus:outline-none focus:border-[var(--color-brand)] focus:ring-4 focus:ring-[var(--color-brand)]/10 aria-[invalid=true]:border-red-700 transition"
+        className="w-full h-12 rounded-xl border border-[var(--color-ink)]/15 bg-[var(--color-surface-raised)] px-4 text-[1rem] text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)] focus:outline-none focus:border-[var(--color-brand)] focus:ring-4 focus:ring-[var(--color-brand)]/10 aria-[invalid=true]:border-[#B3261E] transition"
       />
     </div>
   );

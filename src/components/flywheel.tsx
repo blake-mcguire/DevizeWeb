@@ -31,7 +31,7 @@ function at(radius: number, deg: number) {
 }
 
 /** Light to dark around the ring, one stop per segment edge. */
-const SHADES = ["#A87CF7", "#8A55EE", "#6A2BE0", "#5420C0", "#4316A0", "#2A0E7A", "#1E0A5C"];
+const SHADES = ["#4F5CA6", "#455097", "#3C458A", "#333A7C", "#282D6A", "#1D1F50", "#13133F"];
 
 /** One segment per stage, the first centred at the top (before `turn`), clockwise. */
 function segments(count: number, turn: number) {

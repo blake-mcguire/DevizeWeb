@@ -17,7 +17,7 @@ export default async function Image() {
           justifyContent: "space-between",
           padding: "72px",
           background:
-            "linear-gradient(135deg, #0A0420 0%, #1D1042 40%, #3A1E7A 75%, #5A1FBF 100%)",
+            "linear-gradient(135deg, #080721 0%, #0F0D33 40%, #1C1C43 100%)",
           color: "white",
           fontFamily: "system-ui, sans-serif",
         }}
@@ -30,13 +30,7 @@ export default async function Image() {
             viewBox="260 540 310 420"
             xmlns="http://www.w3.org/2000/svg"
           >
-            <defs>
-              <linearGradient id="g" x1="280" y1="900" x2="560" y2="600" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stopColor="#C084FC" />
-                <stop offset="1" stopColor="#F5E8FF" />
-              </linearGradient>
-            </defs>
-            <g fill="url(#g)">
+            <g fill="#AAC8FE">
               <polygon points="434.3,705.3 411.6,690.1 411.6,614.1 380.9,592.3 393.9,573.8 434.3,602.3" />
               <polygon points="434.3,834 411.6,818.8 411.6,727.6 342.4,677.8 355.6,659.4 434.3,716" />
               <polygon points="434.3,843.6 434.3,917.9 411.6,946.3 411.6,854.9 301.7,772.2 315.3,754.1" />
@@ -71,7 +65,7 @@ export default async function Image() {
           <div
             style={{
               fontSize: 28,
-              color: "rgba(255,255,255,0.72)",
+              color: "#BABDCB",
               fontWeight: 400,
             }}
           >

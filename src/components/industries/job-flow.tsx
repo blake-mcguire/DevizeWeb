@@ -47,15 +47,15 @@ const LEVELS: Potential[] = ["high", "medium", "low"];
 
 /** Each level's box. High is the brand's own purple, so the most automatable steps stand out. */
 const BOX: Record<Potential, string> = {
-  high: "border-transparent bg-[linear-gradient(140deg,#330099,#7a3fe5)] text-white",
-  medium: "border-[#d9c9fb] bg-[#f1eafe] text-[var(--color-ink)]",
-  low: "border-[rgba(21,11,58,0.16)] bg-paper text-[var(--color-ink)]",
+  high: "border-transparent bg-[linear-gradient(140deg,#262A67,#4F5CA6)] text-white",
+  medium: "border-[#AAC8FE] bg-[#E7EFFE] text-[var(--color-ink)]",
+  low: "border-[rgba(15,13,51,0.16)] bg-paper text-[var(--color-ink)]",
 };
 /** The same shades as small swatches, for the legend. */
 const SWATCH: Record<Potential, string> = {
-  high: "border-transparent bg-[linear-gradient(140deg,#330099,#7a3fe5)]",
-  medium: "border-[#d9c9fb] bg-[#f1eafe]",
-  low: "border-[rgba(21,11,58,0.28)] bg-paper",
+  high: "border-transparent bg-[linear-gradient(140deg,#262A67,#4F5CA6)]",
+  medium: "border-[#AAC8FE] bg-[#E7EFFE]",
+  low: "border-[rgba(15,13,51,0.28)] bg-paper",
 };
 
 /** Three bars, filled up to the level, like a signal meter. Shown beside the level's name, never alone. */
@@ -69,7 +69,7 @@ function Meter({ level, onDark = false, className }: { level: Potential; onDark?
           className={cn(
             "w-[4px] rounded-[1px]",
             b === 0 ? "h-[6px]" : b === 1 ? "h-[9px]" : "h-[12px]",
-            b < filled ? (onDark ? "bg-white" : "bg-[#5a1fbf]") : onDark ? "bg-white/35" : "bg-[rgba(21,11,58,0.15)]"
+            b < filled ? (onDark ? "bg-white" : "bg-[#2E65C0]") : onDark ? "bg-white/35" : "bg-[rgba(15,13,51,0.15)]"
           )}
         />
       ))}
@@ -80,7 +80,7 @@ function Meter({ level, onDark = false, className }: { level: Potential; onDark?
 /** The arrow from one box to the next, in the gap between them (a laptop and up). */
 function ArrowRight() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 40 12" className="absolute top-1/2 hidden h-3 -translate-y-1/2 text-[#5a1fbf] lg:block" style={{ left: "100%", width: GAP }} preserveAspectRatio="none">
+    <svg aria-hidden="true" viewBox="0 0 40 12" className="absolute top-1/2 hidden h-3 -translate-y-1/2 text-[#262A67] lg:block" style={{ left: "100%", width: GAP }} preserveAspectRatio="none">
       <path d="M5 6h26" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
       <path d="M29 1.5 35 6l-6 4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
@@ -90,7 +90,7 @@ function ArrowRight() {
 /** The arrow down to the next box, when the boxes stack. */
 function ArrowDown() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 12 28" className="mx-auto my-1.5 h-7 w-3 text-[#5a1fbf] lg:hidden">
+    <svg aria-hidden="true" viewBox="0 0 12 28" className="mx-auto my-1.5 h-7 w-3 text-[#262A67] lg:hidden">
       <path d="M6 2v20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
       <path d="M1.5 18 6 24l4.5-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
@@ -176,11 +176,11 @@ export function JobFlow({ steps, className }: { steps: readonly WorkflowStep[]; 
       <div className="mt-6 flex flex-col lg:mt-4 lg:grid lg:gap-x-10" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
         {/* The loop: from the last step back over the top to the first. */}
         <div aria-hidden="true" className="relative hidden h-10 lg:mb-2 lg:block lg:[grid-column:1/-1] lg:[grid-row:1]" style={{ marginInline: inset }}>
-          <div className="absolute inset-x-0 bottom-1 top-3 rounded-t-xl border-x-2 border-t-2 border-dashed border-[#7a3fe5]" />
-          <svg viewBox="0 0 12 10" className="absolute bottom-0 left-0 h-2.5 w-3 -translate-x-1/2 text-[#7a3fe5]">
+          <div className="absolute inset-x-0 bottom-1 top-3 rounded-t-xl border-x-2 border-t-2 border-dashed border-[#4F5CA6]" />
+          <svg viewBox="0 0 12 10" className="absolute bottom-0 left-0 h-2.5 w-3 -translate-x-1/2 text-[#4F5CA6]">
             <path d="M1 1.5 6 8l5-6.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          <span className="absolute left-1/2 top-0 -translate-x-1/2 bg-paper px-3 text-[0.8125rem] font-semibold leading-6 text-[#5a1fbf]">Then the next job starts again at step 1</span>
+          <span className="absolute left-1/2 top-0 -translate-x-1/2 bg-paper px-3 text-[0.8125rem] font-semibold leading-6 text-[#2E65C0]">Then the next job starts again at step 1</span>
         </div>
 
         {steps.map((s, i) => {
@@ -215,12 +215,12 @@ export function JobFlow({ steps, className }: { steps: readonly WorkflowStep[]; 
                     "outline-none focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-current focus-visible:outline-solid",
                     "print-keep",
                     BOX[s.potential],
-                    open ? "shadow-[0_0_0_3px_var(--color-paper),0_0_0_6px_#5a1fbf] lg:-translate-y-0.5" : "hover:shadow-[0_0_0_3px_var(--color-paper),0_0_0_5px_#b9a2f3]"
+                    open ? "shadow-[0_0_0_3px_var(--color-paper),0_0_0_6px_#262A67] lg:-translate-y-0.5" : "hover:shadow-[0_0_0_3px_var(--color-paper),0_0_0_5px_#90B2F0]"
                   )}
                 >
                   <span className="flex items-center justify-between gap-3">
                     <span className={cn("font-[family-name:var(--font-display)] text-[1.5rem] leading-none", s.potential === "high" ? "text-white/90" : "brand-text-gradient")}>{i + 1}</span>
-                    <span className={cn("inline-flex items-center gap-1.5 text-[0.75rem] font-bold uppercase tracking-[0.06em]", s.potential === "high" ? "text-white" : "text-[#5a1fbf]")}>
+                    <span className={cn("inline-flex items-center gap-1.5 text-[0.75rem] font-bold uppercase tracking-[0.06em]", s.potential === "high" ? "text-white" : "text-[#2E65C0]")}>
                       <Meter level={s.potential} onDark={s.potential === "high"} />
                       <span>
                         <span className="sr-only">Automation potential: </span>
@@ -229,7 +229,7 @@ export function JobFlow({ steps, className }: { steps: readonly WorkflowStep[]; 
                     </span>
                   </span>
                   <span className="mt-2 text-[1rem] font-extrabold leading-snug tracking-[-0.02em]">{s.step}</span>
-                  <span className={cn("mt-1 text-[0.8125rem] leading-snug", s.potential === "high" ? "text-white/85" : "text-[var(--color-ink-soft)]")}>{s.who}</span>
+                  <span className={cn("mt-1 text-[0.8125rem] leading-snug", s.potential === "high" ? "text-white/90" : "text-[var(--color-ink-soft)]")}>{s.who}</span>
                 </button>
                 {i < n - 1 && <ArrowRight />}
               </div>
@@ -244,13 +244,13 @@ export function JobFlow({ steps, className }: { steps: readonly WorkflowStep[]; 
                 {/* The point at its box: on the card's top edge, under the box's centre. */}
                 <span
                   aria-hidden="true"
-                  className="absolute -top-[7px] left-8 h-3.5 w-3.5 rotate-45 border-l border-t border-[rgba(21,11,58,0.14)] bg-paper lg:left-[var(--at)] lg:-translate-x-1/2"
+                  className="absolute -top-[7px] left-8 h-3.5 w-3.5 rotate-45 border-l border-t border-[rgba(15,13,51,0.14)] bg-paper lg:left-[var(--at)] lg:-translate-x-1/2"
                   style={{ "--at": centre(i) } as CSSProperties}
                 />
-                <div className="rounded-xl border border-[rgba(21,11,58,0.14)] bg-paper px-5 py-4 shadow-[0_24px_48px_-32px_rgba(21,11,58,0.45)] md:px-6">
+                <div className="rounded-xl border border-[rgba(15,13,51,0.14)] bg-paper px-5 py-4 shadow-[0_24px_48px_-32px_rgba(15,13,51,0.45)] md:px-6">
                   <div className="flex flex-col gap-x-6 gap-y-2 md:flex-row md:items-start md:justify-between">
                     <h3 className="text-[1.125rem] font-extrabold leading-snug tracking-[-0.025em] text-[var(--color-ink)]">
-                      <span className="text-[#5a1fbf]">Step {i + 1}.</span> {s.step}
+                      <span className="text-[#2E65C0]">Step {i + 1}.</span> {s.step}
                     </h3>
                     <div className="shrink-0 text-sm md:max-w-[19rem] md:text-right">
                       <p className="inline-flex items-center gap-2 font-bold text-[var(--color-ink)]">
@@ -260,7 +260,7 @@ export function JobFlow({ steps, className }: { steps: readonly WorkflowStep[]; 
                       <p className="mt-0.5 leading-snug text-[var(--color-ink-soft)]">{level.line}</p>
                     </div>
                   </div>
-                  <div className="mt-3 grid grid-cols-1 gap-x-8 gap-y-3 border-t border-[#ece8f6] pt-3 text-[0.9375rem] leading-[1.55] md:grid-cols-3">
+                  <div className="mt-3 grid grid-cols-1 gap-x-8 gap-y-3 border-t border-[#DAD5CD] pt-3 text-[0.9375rem] leading-[1.55] md:grid-cols-3">
                     <div>
                       <p className="text-sm font-bold text-[var(--color-ink)]">What happens</p>
                       <p className="mt-0.5 text-[var(--color-ink-soft)]">{s.does}</p>
@@ -270,12 +270,12 @@ export function JobFlow({ steps, className }: { steps: readonly WorkflowStep[]; 
                       <p className="mt-0.5 text-[var(--color-ink-soft)]">{s.stuck}</p>
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-[#5a1fbf]">What AI can take on</p>
+                      <p className="text-sm font-bold text-[#2E65C0]">What AI can take on</p>
                       <p className="mt-0.5 text-[var(--color-ink-soft)]">{s.ai}</p>
                     </div>
                   </div>
                   {/* Who does the step and what it runs on: the people and systems the job passes through. */}
-                  <dl className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#ece8f6] pt-3 text-sm">
+                  <dl className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#DAD5CD] pt-3 text-sm">
                     <div className="flex gap-2">
                       <dt className="font-semibold text-[var(--color-ink)]">Who:</dt>
                       <dd className="text-[var(--color-ink-soft)]">{s.who}</dd>
@@ -283,7 +283,7 @@ export function JobFlow({ steps, className }: { steps: readonly WorkflowStep[]; 
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
                       <dt className="font-semibold text-[var(--color-ink)]">Runs on:</dt>
                       {s.tools.map((t) => (
-                        <dd key={t} className="rounded-full bg-[#f1eafe] px-2.5 py-0.5 text-[0.8125rem] font-semibold text-[#443b62]">
+                        <dd key={t} className="rounded-full bg-[#F3EFE7] px-2.5 py-0.5 text-[0.8125rem] font-semibold text-[#47433E]">
                           {t}
                         </dd>
                       ))}
@@ -298,7 +298,7 @@ export function JobFlow({ steps, className }: { steps: readonly WorkflowStep[]; 
         })}
 
         {/* When the boxes stack, the loop back is a line under the last one. */}
-        <p className="mt-4 flex items-center gap-2 text-[0.8125rem] font-semibold text-[#5a1fbf] lg:sr-only">
+        <p className="mt-4 flex items-center gap-2 text-[0.8125rem] font-semibold text-[#2E65C0] lg:sr-only">
           <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4">
             <path d="M13 3v4a3 3 0 0 1-3 3H3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             <path d="M6 7 3 10l3 3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

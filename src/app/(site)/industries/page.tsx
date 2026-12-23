@@ -49,7 +49,7 @@ export default function IndustriesPage() {
                           <TradeIcon slug={industry.slug} className="h-7 w-7" />
                         </span>
                         <h3 className="mt-5 font-[family-name:var(--font-display)] text-[1.75rem] leading-[1.12] text-white">{industry.name}</h3>
-                        <p className="mt-3 text-[1.1875rem] font-bold leading-snug text-[var(--color-lilac)]">{industry.hook}</p>
+                        <p className="mt-3 text-[1.1875rem] font-bold leading-snug text-white">{industry.hook}</p>
                         <p className="mt-3 text-[0.95rem] leading-relaxed text-white/85">{industry.line}</p>
                         <div className="mt-auto pt-6">
                           <ArrowLink href={`/industries/${industry.slug}`} tone="light" ariaLabel={`Read the ${industry.name} page`}>

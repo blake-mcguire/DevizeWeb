@@ -58,7 +58,7 @@ export function NavMenu({ label, href, items, allLabel }: { label: string; href:
         </svg>
       </Link>
       <div className="invisible absolute left-1/2 top-full z-50 w-[20rem] -translate-x-1/2 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 group-data-[shut]:!invisible group-data-[shut]:!opacity-0">
-        <ul className="border-t-4 border-[var(--color-brand)] bg-paper py-3 shadow-[0_24px_48px_-16px_rgba(18,7,57,0.35)]">
+        <ul className="border-t-4 border-[var(--color-brand)] bg-paper py-3 shadow-[0_24px_48px_-16px_rgba(15,13,51,0.35)]">
           {items.map((item) => (
             <li key={item.href}>
               <Link

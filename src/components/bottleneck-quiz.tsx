@@ -75,7 +75,7 @@ function track(event: string, data: Record<string, unknown> = {}) {
 
 const LINK = "font-bold text-[var(--color-brand)] underline decoration-[var(--color-brand)]/30 underline-offset-4 hover:decoration-[var(--color-brand)]";
 const PRIMARY =
-  "inline-flex h-14 items-center justify-center rounded-full bg-[var(--color-panel)] px-8 text-[1.0625rem] font-bold tracking-[-0.01em] text-white transition-[transform,background-color] duration-200 hover:-translate-y-[1px] hover:bg-[#4A17A3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] focus-visible:ring-offset-2 disabled:opacity-60";
+  "inline-flex h-14 items-center justify-center rounded-full bg-[var(--color-panel)] px-8 text-[1.0625rem] font-bold tracking-[-0.01em] text-white transition-[transform,background-color] duration-200 hover:-translate-y-[1px] hover:bg-[var(--color-brand-hover,#191A49)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] focus-visible:ring-offset-2 disabled:opacity-60";
 const SECONDARY =
   "inline-flex h-14 items-center justify-center rounded-full border-2 border-[var(--color-border)] bg-paper px-8 text-[1.0625rem] font-bold text-[var(--color-ink)] transition-colors hover:border-[var(--color-brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] focus-visible:ring-offset-2";
 const INPUT =
@@ -328,7 +328,7 @@ export function BottleneckQuiz() {
         </h2>
         <a
           href="#book"
-          className="mt-5 inline-flex h-12 items-center justify-center rounded-full bg-[var(--color-panel)] px-6 font-bold text-white transition-colors hover:bg-[#4A17A3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] focus-visible:ring-offset-2"
+          className="mt-5 inline-flex h-12 items-center justify-center rounded-full bg-[var(--color-panel)] px-6 font-bold text-white transition-colors hover:bg-[var(--color-brand-hover,#191A49)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] focus-visible:ring-offset-2"
         >
           Book your free {OFFER.name}
         </a>

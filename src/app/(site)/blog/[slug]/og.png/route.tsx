@@ -30,18 +30,18 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px",
-          background: "linear-gradient(135deg, #0A0420 0%, #1D1042 40%, #3A1E7A 75%, #5A1FBF 100%)",
+          background: "linear-gradient(135deg, #080721 0%, #0F0D33 40%, #1C1C43 100%)",
           color: "white",
           fontFamily: "system-ui, sans-serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", fontSize: 40, fontWeight: 600, letterSpacing: "-0.02em" }}>devize</div>
-          <div style={{ display: "flex", fontSize: 26, fontWeight: 700, color: "#CDB9FA", letterSpacing: "0.02em" }}>{SERIES.name}</div>
+          <div style={{ display: "flex", fontSize: 26, fontWeight: 700, color: "#AAC8FE", letterSpacing: "0.02em" }}>{SERIES.name}</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: "22px" }}>
           <div style={{ display: "flex", fontSize: title.length > 60 ? 64 : 76, fontWeight: 800, lineHeight: 1.05, letterSpacing: "-0.035em", maxWidth: 1050 }}>{title}</div>
-          {byline && <div style={{ display: "flex", fontSize: 28, color: "rgba(255,255,255,0.72)" }}>{byline}</div>}
+          {byline && <div style={{ display: "flex", fontSize: 28, color: "#BABDCB" }}>{byline}</div>}
         </div>
       </div>
     ),

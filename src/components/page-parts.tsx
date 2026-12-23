@@ -55,7 +55,7 @@ export function ArrowLink({
       <span
         className={cn(
           "grid h-11 w-11 shrink-0 place-items-center rounded-full transition-transform duration-200 group-hover:translate-x-1",
-          light ? "bg-paper text-[#330099]" : "bg-[var(--color-panel)] text-white"
+          light ? "bg-paper text-[var(--color-brand-hover,#191A49)]" : "bg-[var(--color-panel)] text-white"
         )}
       >
         <ArrowIcon />
@@ -93,7 +93,7 @@ export function Eyebrow({ children, className, dark = false }: { children: React
     <p
       className={cn(
         "text-[1.0625rem] font-bold leading-snug tracking-[-0.015em] md:text-xl",
-        dark ? "text-white" : "text-[var(--color-brand)]",
+        dark ? "text-white" : "text-[var(--color-eyebrow,var(--color-brand))]",
         className
       )}
     >
@@ -129,7 +129,7 @@ export function H3({ children, className }: { children: ReactNode; className?: s
 // ---------------------------------------------------------------------------
 
 /**
- * A page section. `band` is a deep navy block with slanted edges, `tint` a faint lilac
+ * A page section. `band` is a deep navy block with slanted edges, `tint` a faint warm sand
  * one, and plain is white. A band flips the colour tokens, so what's inside needs no
  * colours of its own.
  */
@@ -174,9 +174,11 @@ export function Card({ children, className }: { children: ReactNode; className?:
 export function HeroImage({ src, top = false }: { src: string; top?: boolean }) {
   return (
     <>
-      {/* scale-[1.12]: hero-bg.jpg has small grey tick marks near its edges. This crops them out. */}
-      <Image src={src} alt="" fill sizes="100vw" loading="eager" fetchPriority="high" className={cn("-z-20 scale-[1.12] object-cover", top && "object-[50%_18%]")} />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#120739]/90 via-[#120739]/60 to-[#120739]/15" />
+      {/* scale-[1.12]: hero-bg.jpg has small grey tick marks near its edges. This crops them out.
+          The filter turns the photo's violet glow toward the navy and calms it (Blake, 23 Dec 2026: "Some of
+          the purples being used still feel too vibrant"). Same photo, as the 5 Nov rule asks. */}
+      <Image src={src} alt="" fill sizes="100vw" loading="eager" fetchPriority="high" className={cn("-z-20 scale-[1.12] object-cover [filter:hue-rotate(-20deg)_saturate(.55)]", top && "object-[50%_18%]")} />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0F0D33]/90 via-[#0F0D33]/60 to-[#0F0D33]/15" />
     </>
   );
 }
@@ -209,14 +211,14 @@ export function PageHero({
       <HeroImage src="/hero-bg.jpg" top={imageTop} />
       {/* Blake, 16 Dec 2026: every hero's words and buttons are centered ("Yes, center them"). */}
       <Container className="pb-16 pt-14 text-center md:pb-24 md:pt-24">
-        {eyebrow && <div className="mb-5 text-[1.0625rem] font-bold text-white/90 md:text-xl">{eyebrow}</div>}
+        {eyebrow && <div className="mb-5 text-[1.0625rem] font-bold text-[var(--color-on-dark-soft,#DFE1E9)] md:text-xl">{eyebrow}</div>}
         <h1 className="reveal mx-auto max-w-5xl font-[family-name:var(--font-display)] text-[2.625rem] leading-[1.05] text-white md:text-[4.25rem] md:leading-[1.03]">
           {title}
         </h1>
         {subhead && (
           <p className="mx-auto mt-6 max-w-3xl text-[1.25rem] font-bold leading-snug tracking-[-0.02em] text-white [text-wrap:pretty] md:mt-8 md:text-[1.5rem]">{subhead}</p>
         )}
-        {lead && <p className="mx-auto mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-white/80 [text-wrap:pretty] md:text-lg">{lead}</p>}
+        {lead && <p className="mx-auto mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-[var(--color-on-dark-soft,#DFE1E9)] [text-wrap:pretty] md:text-lg">{lead}</p>}
         {children && <div className="mt-8 md:mt-10">{children}</div>}
       </Container>
     </section>

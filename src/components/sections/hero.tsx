@@ -18,9 +18,10 @@ export default function Hero() {
       title={
         <>
           {HOME_HERO.title}{" "}
-          {/* Blake, 16 Dec: white fading into purple, as a gradient (.typing-bright in globals.css). Same weight as
-              the line above. The text colour here is the caret's, matching the gradient's purple end. */}
-          <TypingText phrases={HOME_HERO.typed} className="typing-bright text-[#b48cff]" />
+          {/* Blake, 16 Dec: white fading into colour, as a gradient (.typing-bright in globals.css); since 23 Dec it
+              ends in a calm lavender, as blue stays off the main words. Same weight as the line above. The caret's
+              colour matches the gradient's end. */}
+          <TypingText phrases={HOME_HERO.typed} className="typing-bright text-[#c6c6f1]" />
         </>
       }
       imageTop

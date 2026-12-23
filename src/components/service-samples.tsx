@@ -28,9 +28,9 @@ function Frame({ title, children, className }: { title: string; children: ReactN
 }
 
 const MARK_TONES = {
-  good: "border-[#2E9E5B]/30 bg-[#2E9E5B]/10 text-[#1F7A45]",
+  good: "border-[#449880]/30 bg-[#449880]/10 text-[#206C58]",
   bad: "border-[#B3261E]/25 bg-[#B3261E]/[0.07] text-[#B3261E]",
-  wait: "border-[#E0A500]/40 bg-[#E0A500]/15 text-[#8A5A00]",
+  wait: "border-[#E0A500]/40 bg-[#E0A500]/15 text-[#8D5D1C]",
 } as const;
 
 function Mark({ tone, children }: { tone: keyof typeof MARK_TONES; children: ReactNode }) {
@@ -123,22 +123,22 @@ function AdPhones() {
     <Frame title="Two of a month's variations">
       <ul className="flex flex-wrap justify-center gap-5 md:gap-10">
         {ADS_SHOWN.map((ad) => (
-          <li key={ad.head} className="w-full max-w-[19rem] rounded-[1.75rem] bg-[#1A1236] p-2.5">
+          <li key={ad.head} className="w-full max-w-[19rem] rounded-[1.75rem] bg-[#1C1C43] p-2.5">
             <div className="overflow-hidden rounded-[1.25rem] bg-paper">
               <div className="flex items-center gap-2.5 px-3.5 pt-3.5">
                 <span aria-hidden="true" className="h-9 w-9 shrink-0 rounded-full bg-[var(--color-surface-raised)]" />
-                <p className="min-w-0 text-[0.8125rem] font-bold leading-tight text-[#150b3a]">
+                <p className="min-w-0 text-[0.8125rem] font-bold leading-tight text-[#1E1B17]">
                   Your business name
-                  <span className="block font-normal text-[#5c5480]">Sponsored</span>
+                  <span className="block font-normal text-[#5B5752]">Sponsored</span>
                 </p>
               </div>
-              <p className="px-3.5 py-2.5 text-[0.875rem] leading-snug text-[#150b3a]">{ad.copy}</p>
-              <div className="mx-3.5 grid aspect-[4/3] place-items-center rounded-md border-2 border-dashed border-[#5a1fbf]/35 bg-[#f5f2fd] px-4 text-center text-[0.8125rem] font-bold leading-snug text-[#5a1fbf]">
+              <p className="px-3.5 py-2.5 text-[0.875rem] leading-snug text-[#1E1B17]">{ad.copy}</p>
+              <div className="mx-3.5 grid aspect-[4/3] place-items-center rounded-md border-2 border-dashed border-[#2E65C0]/35 bg-[#F3EFE7] px-4 text-center text-[0.8125rem] font-bold leading-snug text-[#2E65C0]">
                 {ad.slot}
               </div>
               <div className="flex items-center justify-between gap-3 px-3.5 py-3">
-                <p className="min-w-0 text-[0.875rem] font-bold leading-tight text-[#150b3a]">{ad.head}</p>
-                <span className="shrink-0 rounded-md bg-[#f5f2fd] px-2.5 py-1.5 text-[0.8125rem] font-bold text-[#150b3a]">{ad.button}</span>
+                <p className="min-w-0 text-[0.875rem] font-bold leading-tight text-[#1E1B17]">{ad.head}</p>
+                <span className="shrink-0 rounded-md bg-[#F3EFE7] px-2.5 py-1.5 text-[0.8125rem] font-bold text-[#1E1B17]">{ad.button}</span>
               </div>
             </div>
           </li>
@@ -195,14 +195,14 @@ function CallScript() {
       <ol className="space-y-2.5">
         {SCRIPT.map((turn) => (
           <li key={turn.line} className={cn("flex", turn.who === "caller" && "justify-end")}>
-            <p className={cn("max-w-[85%] rounded-2xl px-4 py-2.5 text-[0.9375rem] leading-snug", turn.who === "ai" ? "rounded-bl-sm bg-[var(--color-surface-raised)] text-[var(--color-ink)]" : "rounded-br-sm bg-[#5a1fbf] text-white")}>
+            <p className={cn("max-w-[85%] rounded-2xl px-4 py-2.5 text-[0.9375rem] leading-snug", turn.who === "ai" ? "rounded-bl-sm bg-[var(--color-surface-raised)] text-[var(--color-ink)]" : "rounded-br-sm bg-[#262A67] text-white")}>
               <span className="sr-only">{turn.who === "ai" ? "Receptionist: " : "Caller: "}</span>
               {turn.line}
             </p>
           </li>
         ))}
       </ol>
-      <div className="mt-5 border-l-4 border-[#5a1fbf] bg-[var(--color-surface-raised)] px-4 py-3">
+      <div className="mt-5 border-l-4 border-[#262A67] bg-[var(--color-surface-raised)] px-4 py-3">
         <p className="text-[0.8125rem] font-bold text-[var(--color-brand)]">Message sent to you</p>
         <dl className="mt-1.5 space-y-0.5 text-[0.9375rem] leading-snug">
           <div className="flex gap-2"><dt className="font-bold">Who:</dt><dd>Alex, a homeowner</dd></div>
@@ -233,7 +233,7 @@ function ListCheck() {
             key={step.head}
             className={cn(
               "min-w-0 rounded-md px-5 py-4",
-              i === CHECK_STEPS.length - 1 ? "bg-[#5a1fbf] text-white" : "bg-[var(--color-surface-raised)] text-[var(--color-ink)]"
+              i === CHECK_STEPS.length - 1 ? "bg-[#262A67] text-white" : "bg-[var(--color-surface-raised)] text-[var(--color-ink)]"
             )}
           >
             <p className="text-[0.875rem] font-bold">

@@ -13,9 +13,9 @@ export const metadata: Metadata = {
 };
 
 const RESULT: Record<CheckResult, { mark: string; label: string; cls: string }> = {
-  pass: { mark: "✓", label: "Pass", cls: "text-[#1F7A45] bg-[#2E9E5B]/10 border-[#2E9E5B]/30" },
+  pass: { mark: "✓", label: "Pass", cls: "text-[#206C58] bg-[#449880]/10 border-[#449880]/30" },
   gap: { mark: "✗", label: "Gap", cls: "text-[#B3261E] bg-[#B3261E]/[0.07] border-[#B3261E]/25" },
-  part: { mark: "!", label: "In part", cls: "text-[#8A5A00] bg-[#E0A500]/15 border-[#E0A500]/40" },
+  part: { mark: "!", label: "In part", cls: "text-[#8D5D1C] bg-[#E0A500]/15 border-[#E0A500]/40" },
 };
 
 function CardHead({ title }: { title: string }) {

@@ -40,7 +40,7 @@ export function Portrait({ person, className, sizes = "(min-width: 640px) 18rem,
     <span
       aria-hidden="true"
       className={cn(
-        "grid h-40 w-40 place-items-center rounded-2xl bg-gradient-to-br from-[#6A2BE0] to-[#2A0E7A] font-[family-name:var(--font-display)] text-[3.5rem] leading-none text-white",
+        "grid h-40 w-40 place-items-center rounded-2xl bg-gradient-to-br from-[#4F5CA6] to-[#262A67] font-[family-name:var(--font-display)] text-[3.5rem] leading-none text-white",
         className
       )}
     >

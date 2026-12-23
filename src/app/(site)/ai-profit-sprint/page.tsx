@@ -116,7 +116,7 @@ function SprintVideo() {
  */
 function OfferSheet() {
   return (
-    <div className="print-keep mx-auto w-full max-w-[54rem] overflow-hidden rounded-2xl xl:max-w-none border border-[var(--color-border)] bg-paper shadow-[0_32px_64px_-44px_rgba(21,11,58,0.5)]">
+    <div className="print-keep mx-auto w-full max-w-[54rem] overflow-hidden rounded-2xl xl:max-w-none border border-[var(--color-border)] bg-paper shadow-[0_32px_64px_-44px_rgba(15,13,51,0.5)]">
       <div className="px-6 pt-8 pb-5 text-center md:px-14 md:pt-7 md:pb-5 xl:px-9">
         <Eyebrow>{WHAT_YOU_GET.eyebrow}</Eyebrow>
         <h2 className="mt-3 font-[family-name:var(--font-display)] text-[1.875rem] leading-[1.08] text-[var(--color-ink)] [text-wrap:balance] md:text-[2.5rem] xl:text-[2.125rem]">
@@ -190,7 +190,7 @@ export default function SprintPage() {
       <section className="relative isolate overflow-hidden bg-[var(--color-navy)]">
         <HeroImage src="/hero-bg.jpg" />
         {/* HeroImage darkens the left, for left-set words. These are centred, so the whole image goes darker. */}
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#120739]/55" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#0F0D33]/55" />
         <Container
           className={cn(
             "flex min-h-[calc(100svh_-_var(--hdr))] flex-col items-center justify-center pb-8 pt-6 text-center [--hdr:6.5625rem] md:pb-10 md:pt-10 lg:[--hdr:7.3125rem] [@media(min-width:48rem)_and_(orientation:landscape)_and_(min-height:33.5rem)]:py-[calc(1.25rem_+_var(--t))] [@media(min-width:48rem)_and_(orientation:landscape)_and_(min-height:33.5rem)]:[--t:clamp(0rem,(100svh_-_50rem)/8.75,1rem)]",
@@ -273,7 +273,7 @@ export default function SprintPage() {
                 data-system-card
                 // Blake, 16 Dec: as its node lights, the card "should pop out and have some depth added". The animation
                 // sets data-active; the lift waits 600ms so it lands with the node, and drops back at once.
-                className="relative rounded-lg border border-[var(--color-border)] bg-paper px-5 py-3 transition-[translate,scale,box-shadow,border-color] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none md:px-6 data-[active=true]:z-10 data-[active=true]:-translate-y-1.5 data-[active=true]:scale-[1.02] data-[active=true]:border-[rgba(90,31,191,0.45)] data-[active=true]:shadow-[0_28px_56px_-24px_rgba(90,31,191,0.5),0_10px_20px_-10px_rgba(21,11,58,0.18)] data-[active=true]:delay-[600ms]"
+                className="relative rounded-lg border border-[var(--color-border)] bg-paper px-5 py-3 transition-[translate,scale,box-shadow,border-color] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none md:px-6 data-[active=true]:z-10 data-[active=true]:-translate-y-1.5 data-[active=true]:scale-[1.02] data-[active=true]:border-[rgba(38,42,103,0.45)] data-[active=true]:shadow-[0_28px_56px_-24px_rgba(15,13,51,0.35),0_10px_20px_-10px_rgba(15,13,51,0.18)] data-[active=true]:delay-[600ms]"
               >
                 <div className="flex items-baseline gap-3">
                   <span aria-hidden="true" className="font-[family-name:var(--font-display)] text-[1.5rem] leading-none text-[var(--color-brand)]">
@@ -392,7 +392,7 @@ export default function SprintPage() {
             <ul className="mt-3 space-y-2.5 text-lg text-[var(--color-ink-soft)]">
               {WHO_FOR.yes.map((line) => (
                 <li key={line} className="flex gap-3">
-                  <span aria-hidden="true" className="font-bold text-[var(--color-brand)]">✓</span>
+                  <span aria-hidden="true" className="font-bold text-[var(--color-accent,var(--color-brand))]">✓</span>
                   {line}
                 </li>
               ))}

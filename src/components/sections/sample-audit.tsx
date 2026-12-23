@@ -32,7 +32,7 @@ export function SampleMapLegend({ className }: { className?: string }) {
         </li>
       ))}
       <li className="inline-flex items-center gap-1.5">
-        <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full bg-[#7A3FE5]" />
+        <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full bg-[#262A67]" />
         The business
       </li>
     </ul>
@@ -56,13 +56,13 @@ export function SampleMap({ className }: { className?: string }) {
       viewBox={`0 0 ${W} ${H}`}
       role="img"
       aria-label={label}
-      className={cn("block w-full h-auto rounded-xl bg-[#F5F2FD]", className)}
+      className={cn("block w-full h-auto rounded-xl bg-[#F3EFE7]", className)}
     >
       {/* Rings at 1, 3 and 5 miles. Named in the corner: on the ring they sit under the dots. */}
       {[1, 3, 5].map((mi) => (
-        <circle key={mi} cx={cx} cy={cy} r={mi * perMile} fill="none" stroke="#1C2A39" strokeOpacity="0.14" strokeDasharray="3 5" />
+        <circle key={mi} cx={cx} cy={cy} r={mi * perMile} fill="none" stroke="#0F0D33" strokeOpacity="0.14" strokeDasharray="3 5" />
       ))}
-      <text x={W - 12} y={H - 12} textAnchor="end" fontSize="11" fill="#56606E">
+      <text x={W - 12} y={H - 12} textAnchor="end" fontSize="11" fill="#5B5752">
         Rings at 1, 3 and 5 miles
       </text>
 
@@ -84,8 +84,8 @@ export function SampleMap({ className }: { className?: string }) {
       })}
 
       {/* The business */}
-      <circle cx={cx} cy={cy} r="20" fill="#7A3FE5" fillOpacity="0.18" />
-      <circle cx={cx} cy={cy} r="11" fill="#7A3FE5" stroke="#fff" strokeWidth="2.5" />
+      <circle cx={cx} cy={cy} r="20" fill="#262A67" fillOpacity="0.18" />
+      <circle cx={cx} cy={cy} r="11" fill="#262A67" stroke="#fff" strokeWidth="2.5" />
 
       {/* SAMPLE in the picture itself, so a screenshot keeps it */}
       <text

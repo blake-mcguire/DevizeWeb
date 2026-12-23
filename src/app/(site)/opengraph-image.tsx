@@ -20,7 +20,7 @@ export default async function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px",
-          background: "linear-gradient(135deg, #0A0420 0%, #1D1042 40%, #3A1E7A 75%, #5A1FBF 100%)",
+          background: "linear-gradient(135deg, #080721 0%, #0F0D33 40%, #1C1C43 100%)",
           color: "white",
           fontFamily: "system-ui, sans-serif",
         }}
@@ -30,7 +30,7 @@ export default async function Image() {
           <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.03, letterSpacing: "-0.035em", maxWidth: 1000 }}>
             Scale your service business without adding headcount.
           </div>
-          <div style={{ fontSize: 28, color: "rgba(255,255,255,0.72)", fontWeight: 400 }}>
+          <div style={{ fontSize: 28, color: "#BABDCB", fontWeight: 400 }}>
             {TAGLINE}
           </div>
         </div>

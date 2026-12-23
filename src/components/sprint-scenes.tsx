@@ -5,7 +5,7 @@ import css from "./sprint-roadmap.module.css";
 
 /**
  * The animation for each step of the Sprint roadmap (sprint-roadmap.tsx), drawn as the spec's
- * section 3 describes, in the brand: lilac and grey for the rest, the purple gradient for what
+ * section 3 describes, in the brand: soft periwinkle and grey for the rest, the purple gradient for what
  * matters. No numbers anywhere in them: the bars and tiles are shapes (the spec's section 1).
  *
  * With `motion` off, each draws its finished frame and nothing moves. With it on, the entry plays
@@ -41,8 +41,8 @@ type Play = (
 };
 type Of<K extends Scene["kind"]> = Extract<Scene, { kind: K }>;
 
-const GRADIENT = "bg-gradient-to-r from-[#330099] to-[#7a3fe5]";
-const CARD = "rounded-lg border border-[#ddd7ea] bg-paper shadow-[0_6px_16px_-10px_rgba(21,11,58,0.35)]";
+const GRADIENT = "bg-gradient-to-r from-[#262A67] to-[#4F5CA6]";
+const CARD = "rounded-lg border border-[#DAD5CD] bg-paper shadow-[0_6px_16px_-10px_rgba(15,13,51,0.35)]";
 
 // ---------------------------------------------------------------------------------------------
 // Step 1. Your business in the middle; around it, one kind of piece in each corner (systems, people,
@@ -74,7 +74,7 @@ function BusinessMap({ show, play }: { show: Of<"map">; play: Play }) {
               y1="50"
               x2={p.x}
               y2={p.y}
-              stroke="#b9a6ef"
+              stroke="#95B4ED"
               strokeWidth="0.6"
               strokeLinecap="round"
               pathLength={1}
@@ -98,7 +98,7 @@ function BusinessMap({ show, play }: { show: Of<"map">; play: Play }) {
             )}
             style={{ left: `${AROUND[i].x}%`, ...card.style }}
           >
-            <p className="flex items-center gap-1.5 text-[0.8125rem] font-bold leading-tight text-[#5a1fbf]">
+            <p className="flex items-center gap-1.5 text-[0.8125rem] font-bold leading-tight text-[#2E65C0]">
               <Kind kind={g.kind} />
               {g.title}
             </p>
@@ -109,7 +109,7 @@ function BusinessMap({ show, play }: { show: Of<"map">; play: Play }) {
                   <li
                     key={piece}
                     className={cn(
-                      "min-w-0 rounded-md border border-[#e2d9f6] bg-[#faf8fe] px-1.5 py-0.5 text-[0.8125rem] font-semibold leading-tight text-[#150b3a] @max-[15rem]:hyphens-auto @max-[15rem]:[overflow-wrap:anywhere] @max-[22rem]:px-1 @max-[22rem]:text-[0.75rem]",
+                      "min-w-0 rounded-md border border-[#DAD5CD] bg-[#F3EFE7] px-1.5 py-0.5 text-[0.8125rem] font-semibold leading-tight text-[#1E1B17] @max-[15rem]:hyphens-auto @max-[15rem]:[overflow-wrap:anywhere] @max-[22rem]:px-1 @max-[22rem]:text-[0.75rem]",
                       j > 1 && "@max-[22rem]:hidden",
                       chip.className
                     )}
@@ -126,7 +126,7 @@ function BusinessMap({ show, play }: { show: Of<"map">; play: Play }) {
       <div
         className={cn(
           GRADIENT,
-          "absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg px-4 py-2.5 text-[0.9375rem] font-bold text-white shadow-[0_10px_24px_-10px_rgba(90,31,191,0.7)]",
+          "absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg px-4 py-2.5 text-[0.9375rem] font-bold text-white shadow-[0_10px_24px_-10px_rgba(15,13,51,0.4)]",
           center.className
         )}
         style={center.style}
@@ -186,7 +186,7 @@ function Kind({ kind }: { kind: Of<"map">["groups"][number]["kind"] }) {
 
 const CALL = {
   yes: cn(GRADIENT, "text-white"),
-  no: "border border-dashed border-[#b9a6ef] bg-paper text-[#5c5480]",
+  no: "border border-dashed border-[#95B4ED] bg-paper text-[#5B5752]",
 } as const;
 
 function Shortlist({ show, play }: { show: Of<"shortlist">; play: Play }) {
@@ -198,7 +198,7 @@ function Shortlist({ show, play }: { show: Of<"shortlist">; play: Play }) {
     "grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_3.75rem] items-center gap-2.5 @max-[22rem]:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)_3.25rem] @max-[22rem]:gap-2 @max-[15rem]:gap-1.5";
   return (
     <div className="flex h-full flex-col">
-      <div className={cn(ROW, "text-[0.8125rem] font-bold text-[#5c5480]")}>
+      <div className={cn(ROW, "text-[0.8125rem] font-bold text-[#5B5752]")}>
         <p>{show.head}</p>
         <p className={cn("flex flex-wrap gap-x-2.5 gap-y-0.5", legend.className)} style={legend.style}>
           <span className="inline-flex items-center gap-1">
@@ -206,7 +206,7 @@ function Shortlist({ show, play }: { show: Of<"shortlist">; play: Play }) {
             {show.value}
           </span>
           <span className="inline-flex items-center gap-1">
-            <span aria-hidden="true" className="h-2 w-3 rounded-full bg-[#b9a6ef]" />
+            <span aria-hidden="true" className="h-2 w-3 rounded-full bg-[#857F77]" />
             {show.feasibility}
           </span>
         </p>
@@ -220,19 +220,19 @@ function Shortlist({ show, play }: { show: Of<"shortlist">; play: Play }) {
           return (
             <li key={idea.idea} className={cn(ROW, row.className)} style={row.style}>
               <span className="min-w-0 @max-[15rem]:hyphens-auto @max-[15rem]:[overflow-wrap:anywhere]">
-                <span className="block text-[0.8125rem] font-semibold leading-tight text-[#150b3a]">{idea.idea}</span>
-                <span className="mt-0.5 block text-[0.8125rem] leading-tight text-[#5c5480]">{idea.from}</span>
+                <span className="block text-[0.8125rem] font-semibold leading-tight text-[#1E1B17]">{idea.idea}</span>
+                <span className="mt-0.5 block text-[0.8125rem] leading-tight text-[#5B5752]">{idea.from}</span>
               </span>
               <span className="flex flex-col gap-1.5">
-                <span className="relative h-2 rounded-full bg-[#efeaf9]">
+                <span className="relative h-2 rounded-full bg-[#F1ECE6]">
                   <span
                     className={cn(GRADIENT, "absolute inset-y-0 left-0 rounded-full", value.className)}
                     style={{ width: `${idea.value * 100}%`, ...value.style }}
                   />
                 </span>
-                <span className="relative h-2 rounded-full bg-[#efeaf9]">
+                <span className="relative h-2 rounded-full bg-[#F1ECE6]">
                   <span
-                    className={cn("absolute inset-y-0 left-0 rounded-full bg-[#b9a6ef]", feasibility.className)}
+                    className={cn("absolute inset-y-0 left-0 rounded-full bg-[#857F77]", feasibility.className)}
                     style={{ width: `${idea.feasibility * 100}%`, ...feasibility.style }}
                   />
                 </span>
@@ -250,7 +250,7 @@ function Shortlist({ show, play }: { show: Of<"shortlist">; play: Play }) {
       <p
         className={cn(
           // Where there's room: on a narrow stage the yes and no calls say it.
-          "mt-3 inline-flex items-center gap-2 self-end rounded-full bg-paper px-3 py-1 text-[0.8125rem] font-bold text-[#5a1fbf] @max-[22rem]:hidden",
+          "mt-3 inline-flex items-center gap-2 self-end rounded-full bg-paper px-3 py-1 text-[0.8125rem] font-bold text-[#2E65C0] @max-[22rem]:hidden",
           tag.className
         )}
         style={tag.style}
@@ -286,7 +286,7 @@ function ScanToRoadmap({ show, play }: { show: Of<"scan">; play: Play }) {
               key={name}
               className={cn(
                 "flex items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-[0.8125rem] font-semibold @max-[22rem]:px-2.5 @max-[15rem]:justify-center @max-[15rem]:px-2 @max-[15rem]:text-center @max-[15rem]:hyphens-auto @max-[15rem]:[overflow-wrap:anywhere]",
-                involved ? cn(CARD, "text-[#150b3a]") : "border border-dashed border-[#cdb9fa] bg-white/50 text-[#5c5480]",
+                involved ? cn(CARD, "text-[#1E1B17]") : "border border-dashed border-[#AAC8FE] bg-white/50 text-[#5B5752]",
                 card.className
               )}
               style={card.style}
@@ -297,7 +297,7 @@ function ScanToRoadmap({ show, play }: { show: Of<"scan">; play: Play }) {
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 16 16"
-                  className="h-3.5 w-3.5 shrink-0 text-[#5a1fbf] @max-[22rem]:hidden"
+                  className="h-3.5 w-3.5 shrink-0 text-[#2E65C0] @max-[22rem]:hidden"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.6"
@@ -316,7 +316,7 @@ function ScanToRoadmap({ show, play }: { show: Of<"scan">; play: Play }) {
           aria-hidden="true"
           className={cn(
             GRADIENT,
-            "absolute -inset-x-1 z-10 h-[3px] -translate-y-1/2 rounded-full shadow-[0_0_12px_2px_rgba(122,63,229,0.45)]",
+            "absolute -inset-x-1 z-10 h-[3px] -translate-y-1/2 rounded-full",
             scan.className
           )}
           style={{ top: "50%", ...scan.style }}
@@ -329,14 +329,14 @@ function ScanToRoadmap({ show, play }: { show: Of<"scan">; play: Play }) {
             y1="6"
             x2="28"
             y2="6"
-            stroke="#7a3fe5"
+            stroke="#4F5CA6"
             strokeWidth="1.6"
             strokeDasharray="4 4"
             strokeLinecap="round"
             className={flow.className}
             style={flow.style}
           />
-          <path d="M28 2.5 33 6l-5 3.5z" fill="#7a3fe5" />
+          <path d="M28 2.5 33 6l-5 3.5z" fill="#4F5CA6" />
         </svg>
         <svg viewBox="0 0 12 28" className="hidden h-7 w-3 overflow-visible @max-[15rem]:block">
           <line
@@ -344,18 +344,18 @@ function ScanToRoadmap({ show, play }: { show: Of<"scan">; play: Play }) {
             y1="1"
             x2="6"
             y2="21"
-            stroke="#7a3fe5"
+            stroke="#4F5CA6"
             strokeWidth="1.6"
             strokeDasharray="4 4"
             strokeLinecap="round"
             className={flow.className}
             style={flow.style}
           />
-          <path d="M2.5 21 6 26l3.5-5z" fill="#7a3fe5" />
+          <path d="M2.5 21 6 26l3.5-5z" fill="#4F5CA6" />
         </svg>
       </div>
       <div className="min-w-0">
-        <p className={cn("text-[0.8125rem] font-bold leading-[1.375rem] text-[#5a1fbf]", head.className)} style={head.style}>
+        <p className={cn("text-[0.8125rem] font-bold leading-[1.375rem] text-[#2E65C0]", head.className)} style={head.style}>
           {show.roadmapHead}
         </p>
         <ol className="mt-2 space-y-2">
@@ -367,10 +367,10 @@ function ScanToRoadmap({ show, play }: { show: Of<"scan">; play: Play }) {
                 className={cn(
                   "rounded-md px-3 py-2 text-[0.8125rem] font-semibold leading-snug @max-[15rem]:py-1.5",
                   item.first
-                    ? "border-2 border-[#5a1fbf] bg-[#f3eefe] text-[#5a1fbf]"
+                    ? "border-2 border-[#262A67] bg-[#F3EFE7] text-[#262A67]"
                     : item.dropped
-                      ? "border border-dashed border-[#cdb9fa] bg-white/50 text-[#5c5480]"
-                      : "border border-[#ddd7ea] bg-paper text-[#150b3a]",
+                      ? "border border-dashed border-[#AAC8FE] bg-white/50 text-[#5B5752]"
+                      : "border border-[#DAD5CD] bg-paper text-[#1E1B17]",
                   row.className
                 )}
                 style={row.style}
@@ -408,14 +408,14 @@ function AutomationRunning({ show, play }: { show: Of<"running">; play: Play }) 
               className={cn(
                 "min-w-0 rounded-lg px-2.5 py-2.5 @max-[20rem]:col-start-2 @max-[15rem]:py-2 @max-[15rem]:hyphens-auto @max-[15rem]:[overflow-wrap:anywhere]",
                 NARROW_ROW[i],
-                c.key ? "border-2 border-[#5a1fbf] bg-[#f3eefe]" : "border border-[#ddd7ea] bg-paper",
-                "shadow-[0_6px_16px_-10px_rgba(21,11,58,0.35)]",
+                c.key ? "border-2 border-[#262A67] bg-[#F3EFE7]" : "border border-[#DAD5CD] bg-paper",
+                "shadow-[0_6px_16px_-10px_rgba(15,13,51,0.35)]",
                 card.className
               )}
               style={card.style}
             >
-              <p className={cn("text-[0.8125rem] font-bold leading-snug", c.key ? "text-[#5a1fbf]" : "text-[#5c5480]")}>{c.role}</p>
-              <p className="mt-1 text-[0.875rem] font-semibold leading-snug text-[#150b3a]">{c.text}</p>
+              <p className={cn("text-[0.8125rem] font-bold leading-snug", c.key ? "text-[#262A67]" : "text-[#5B5752]")}>{c.role}</p>
+              <p className="mt-1 text-[0.875rem] font-semibold leading-snug text-[#1E1B17]">{c.text}</p>
             </div>
           );
         })}
@@ -428,7 +428,7 @@ function AutomationRunning({ show, play }: { show: Of<"running">; play: Play }) 
           <div className="absolute inset-0 @max-[20rem]:inset-y-[calc(16.667%-0.2083rem)]">
             <span
               className={cn(
-                "absolute inset-x-0 top-1/2 h-[2px] -translate-y-1/2 rounded-full bg-[#cdb9fa]",
+                "absolute inset-x-0 top-1/2 h-[2px] -translate-y-1/2 rounded-full bg-[#AAC8FE]",
                 "@max-[20rem]:inset-x-auto @max-[20rem]:inset-y-0 @max-[20rem]:left-1/2 @max-[20rem]:h-auto @max-[20rem]:w-[2px] @max-[20rem]:-translate-x-1/2 @max-[20rem]:translate-y-0",
                 path.className
               )}
@@ -441,7 +441,7 @@ function AutomationRunning({ show, play }: { show: Of<"running">; play: Play }) 
                   key={at}
                   className={cn(
                     "absolute left-[var(--at)] top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 @max-[20rem]:left-1/2 @max-[20rem]:top-[var(--at)]",
-                    i === 1 ? "border-[#5a1fbf] bg-[#f3eefe]" : "border-[#cdb9fa] bg-paper",
+                    i === 1 ? "border-[#262A67] bg-[#F3EFE7]" : "border-[#AAC8FE] bg-paper",
                     node.className
                   )}
                   style={{ "--at": `${at}%`, ...node.style } as CSSProperties}
@@ -452,7 +452,7 @@ function AutomationRunning({ show, play }: { show: Of<"running">; play: Play }) 
             <span
               className={cn(
                 GRADIENT,
-                "absolute left-3/4 top-1/2 z-10 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[0_0_0_4px_rgba(90,31,191,0.18)] @max-[20rem]:left-1/2 @max-[20rem]:top-3/4",
+                "absolute left-3/4 top-1/2 z-10 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[0_0_0_4px_rgba(38,42,103,0.18)] @max-[20rem]:left-1/2 @max-[20rem]:top-3/4",
                 dot.className
               )}
               style={dot.style}
@@ -466,7 +466,7 @@ function AutomationRunning({ show, play }: { show: Of<"running">; play: Play }) 
           return (
             <li
               key={label}
-              className={cn("inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-[#150b3a]", check.className)}
+              className={cn("inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-[#1E1B17]", check.className)}
               style={check.style}
             >
               <Tick />
@@ -481,7 +481,7 @@ function AutomationRunning({ show, play }: { show: Of<"running">; play: Play }) 
 
 function Tick() {
   return (
-    <span aria-hidden="true" className={cn(GRADIENT, "flex h-[1.125rem] w-[1.125rem] items-center justify-center rounded-full")}>
+    <span aria-hidden="true" className="flex h-[1.125rem] w-[1.125rem] items-center justify-center rounded-full bg-[#2E65C0]">
       <svg
         viewBox="0 0 12 12"
         className="h-2.5 w-2.5"
@@ -513,19 +513,19 @@ function SavingsKept({ show, play }: { show: Of<"savings">; play: Play }) {
       {/* On a narrow stage the bars sit above the months. */}
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] gap-4 @max-[20rem]:flex-none @max-[20rem]:grid-cols-1 @max-[20rem]:gap-3">
         <div className="flex min-h-0 flex-col @max-[20rem]:h-[8.5rem]">
-          <div className="flex min-h-0 flex-1 items-end justify-center gap-3 border-b-2 border-[#ddd7ea] px-1">
+          <div className="flex min-h-0 flex-1 items-end justify-center gap-3 border-b-2 border-[#DAD5CD] px-1">
             <div className="relative h-[92%] w-[40%]">
-              <span className={cn("absolute inset-0 rounded-t-md bg-[#cdb9fa]", baseline.className)} style={baseline.style} />
+              <span className={cn("absolute inset-0 rounded-t-md bg-[#857F77]", baseline.className)} style={baseline.style} />
             </div>
             <div className="relative h-[92%] w-[40%]">
               <span
-                className={cn("absolute inset-x-0 bottom-0 h-[55%] rounded-t-md bg-[#b39ef0]", actual.className)}
+                className={cn("absolute inset-x-0 bottom-0 h-[55%] rounded-t-md bg-[#4F5CA6]", actual.className)}
                 style={actual.style}
               />
               {/* The gap up to the baseline is what you saved. */}
               <span
                 className={cn(
-                  "absolute inset-x-0 top-0 flex h-[45%] items-center justify-center rounded-t-md border-2 border-dashed border-[#5a1fbf] bg-[#f3eefe] text-[0.8125rem] font-bold text-[#5a1fbf]",
+                  "absolute inset-x-0 top-0 flex h-[45%] items-center justify-center rounded-t-md border-2 border-dashed border-[#206C58] bg-[#F3EFE7] text-[0.8125rem] font-bold text-[#206C58]",
                   saved.className
                 )}
                 style={saved.style}
@@ -535,7 +535,7 @@ function SavingsKept({ show, play }: { show: Of<"savings">; play: Play }) {
             </div>
           </div>
           <div
-            className={cn("mt-1.5 flex justify-center gap-3 text-[0.8125rem] font-bold text-[#150b3a]", labels.className)}
+            className={cn("mt-1.5 flex justify-center gap-3 text-[0.8125rem] font-bold text-[#1E1B17]", labels.className)}
             style={labels.style}
           >
             <span className="w-[40%] text-center">{show.baseline}</span>
@@ -551,7 +551,7 @@ function SavingsKept({ show, play }: { show: Of<"savings">; play: Play }) {
                   key={i}
                   className={cn(
                     "flex h-8 items-center justify-center rounded-md text-[0.8125rem] font-bold @max-[20rem]:h-7",
-                    i === 0 ? cn(GRADIENT, "text-white") : "border border-[#cdb9fa] bg-[#f3eefe] text-[#5a1fbf]",
+                    i === 0 ? cn(GRADIENT, "text-white") : "border border-[#AAC8FE] bg-[#F3EFE7] text-[#2E65C0]",
                     tile.className
                   )}
                   style={tile.style}
@@ -561,12 +561,12 @@ function SavingsKept({ show, play }: { show: Of<"savings">; play: Play }) {
               );
             })}
           </ol>
-          <p className={cn("mt-2 text-[0.8125rem] font-semibold leading-snug text-[#150b3a]", after.className)} style={after.style}>
+          <p className={cn("mt-2 text-[0.8125rem] font-semibold leading-snug text-[#1E1B17]", after.className)} style={after.style}>
             {show.after}
           </p>
         </div>
       </div>
-      <p className="mt-2 text-[0.8125rem] italic text-[#5c5480]">{show.note}</p>
+      <p className="mt-2 text-[0.8125rem] italic text-[#5B5752]">{show.note}</p>
     </div>
   );
 }

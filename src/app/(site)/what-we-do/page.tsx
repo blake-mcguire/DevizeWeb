@@ -144,7 +144,7 @@ export default function WhatWeDoPage() {
           <ol className="min-w-0 divide-y divide-white/15 border-y border-white/15">
             {SPRINT_TEASER.timeline.map((t) => (
               <li key={t.when} className="grid grid-cols-[5rem_minmax(0,1fr)] gap-4 py-5">
-                <span className="font-[family-name:var(--font-display)] text-[1.5rem] leading-tight text-[var(--color-lilac)]">{t.when}</span>
+                <span className="font-[family-name:var(--font-display)] text-[1.5rem] leading-tight text-white">{t.when}</span>
                 <span className="leading-relaxed text-white/85">{t.what}</span>
               </li>
             ))}

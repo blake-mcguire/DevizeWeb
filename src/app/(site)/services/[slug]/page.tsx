@@ -85,7 +85,7 @@ export default async function ServicePageRoute({ params }: Props) {
     <>
       <section>
         <div className="relative isolate h-[13rem] overflow-hidden bg-[var(--color-navy)] md:h-[25rem]">
-          <Image src="/hero-bg.jpg" alt="" fill sizes="100vw" loading="eager" fetchPriority="high" className="-z-10 scale-[1.12] object-cover" />
+          <Image src="/hero-bg.jpg" alt="" fill sizes="100vw" loading="eager" fetchPriority="high" className="-z-10 scale-[1.12] object-cover [filter:hue-rotate(-20deg)_saturate(.55)]" />
         </div>
         <Container className="relative z-10 -mt-20 md:-mt-52">
           <div className="on-navy grid grid-cols-1 gap-7 bg-[var(--color-panel)] px-6 py-9 md:px-14 md:py-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
@@ -99,7 +99,7 @@ export default async function ServicePageRoute({ params }: Props) {
               <h1 className="reveal mt-3 font-[family-name:var(--font-display)] text-[clamp(2.25rem,11vw,2.625rem)] leading-[1.05] text-white md:text-[3.5rem]">{page.name}</h1>
             </div>
             <div className="min-w-0">
-              <p className="mb-3 text-[0.9375rem] font-bold leading-snug text-[var(--color-lilac)]">{page.constraint}</p>
+              <p className="mb-3 text-[0.9375rem] font-bold leading-snug text-white">{page.constraint}</p>
               <p className="text-[1.375rem] font-extrabold leading-snug tracking-[-0.025em] text-white [text-wrap:balance] md:text-[1.75rem]">{page.pitchHead}</p>
               <p className="mt-4 leading-relaxed text-white/90">{page.pitch}</p>
               <ArrowLink href={OFFER.href} tone="light" className="mt-7">

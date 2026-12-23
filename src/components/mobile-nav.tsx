@@ -65,7 +65,7 @@ export function MobileNav({
           <path d="M3.5 3.5l9 9m0-9l-9 9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" className="hidden group-open:block" />
         </svg>
       </summary>
-      <nav aria-label="Menu" className="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-[var(--color-border)] bg-paper shadow-[0_24px_40px_-20px_rgba(18,7,57,0.4)]">
+      <nav aria-label="Menu" className="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-[var(--color-border)] bg-paper shadow-[0_24px_40px_-20px_rgba(15,13,51,0.4)]">
         <ul className="px-5 py-2">
           {menus.map((m) => (
             <li key={m.href} className="border-b border-[var(--color-border)]">

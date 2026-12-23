@@ -1,11 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="201 534 432 432">
-  <defs>
-    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="280" y1="900" x2="560" y2="600">
-      <stop offset="0" stop-color="#330099"/>
-      <stop offset="1" stop-color="#7A3FE5"/>
-    </linearGradient>
-  </defs>
-  <g fill="url(#g)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="171 504 492 492">
+  <rect x="171" y="504" width="492" height="492" rx="96" fill="#262A67"/>
+  <g fill="#FFFFFF">
     <polygon points="434.3,705.3 411.6,690.1 411.6,614.1 380.9,592.3 393.9,573.8 434.3,602.3"/>
     <polygon points="434.3,834 411.6,818.8 411.6,727.6 342.4,677.8 355.6,659.4 434.3,716"/>
     <polygon points="434.3,843.6 434.3,917.9 411.6,946.3 411.6,854.9 301.7,772.2 315.3,754.1"/>

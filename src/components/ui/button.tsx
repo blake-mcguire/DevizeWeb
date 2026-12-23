@@ -16,11 +16,13 @@ const base =
   "inline-flex items-center justify-center gap-2 rounded-full font-bold tracking-[-0.01em] transition-[transform,box-shadow,background-color,color,border-color] duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-brand)] disabled:opacity-60 disabled:cursor-not-allowed";
 
 const variants: Record<Variant, string> = {
-  primary: "text-white bg-[var(--color-panel)] hover:bg-[#4A17A3] hover:-translate-y-[1px]",
-  white: "text-[#330099] bg-paper hover:bg-[#EDE6FF] hover:-translate-y-[1px]",
+  primary: "text-white bg-[var(--color-panel)] hover:bg-[var(--color-brand-hover,#191A49)] hover:-translate-y-[1px]",
+  // Buttons are white or the deep indigo, never blue (Blake, 23 Dec 2026: "The Buttons should be white or the deeper purple").
+  // White as a literal hex, not Tailwind's white background class: on navy that class marks a paper card and flips the text colours back.
+  white: "text-[#262A67] bg-[#FFFFFF] hover:bg-[#EDEEF7] hover:-translate-y-[1px]",
   outline:
     "text-[var(--color-brand)] border-2 border-[var(--color-brand)] bg-transparent hover:bg-[var(--color-brand)] hover:text-white",
-  outlineLight: "text-white border-2 border-white/80 bg-transparent hover:bg-paper hover:text-[#330099]",
+  outlineLight: "text-white border-2 border-white/80 bg-transparent hover:bg-paper hover:text-[var(--color-navy,#0F0D33)]",
   secondary:
     "text-[var(--color-ink)] bg-paper border-2 border-[var(--color-border)] hover:border-[var(--color-ink)]/40 hover:-translate-y-[1px]",
   ghost: "text-[var(--color-ink)] hover:bg-[var(--color-ink)]/5",

@@ -134,7 +134,7 @@ export function IndustryCarousel({ cards }: { cards: IndustryCard[] }) {
       >
         {cards.map((card) => (
           <li key={card.href} className="w-full shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-3.75rem)/4)]">
-            <div className="group relative flex h-full min-h-[21rem] flex-col border border-[var(--color-border)] bg-paper p-6 transition-[border-color,box-shadow] hover:border-[var(--color-brand)] hover:shadow-[0_24px_40px_-28px_rgba(18,7,57,0.5)] focus-within:border-[var(--color-brand)] focus-within:ring-1 focus-within:ring-[var(--color-brand)]">
+            <div className="group relative flex h-full min-h-[21rem] flex-col border border-[var(--color-border)] bg-paper p-6 transition-[border-color,box-shadow] hover:border-[var(--color-brand)] hover:shadow-[0_24px_40px_-28px_rgba(15,13,51,0.5)] focus-within:border-[var(--color-brand)] focus-within:ring-1 focus-within:ring-[var(--color-brand)]">
               <h3 className="min-h-[3.54em] text-[1.3125rem] font-extrabold leading-[1.18] tracking-[-0.025em] text-[var(--color-ink)]">{card.hook}</h3>
               <p className="fade-out mt-3 overflow-hidden text-base leading-relaxed text-[var(--color-ink-soft)] sm:h-[8.5rem]">{card.line}</p>
               <p className="mt-auto flex items-center gap-3 pt-3">

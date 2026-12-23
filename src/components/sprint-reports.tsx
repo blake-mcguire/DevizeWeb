@@ -23,18 +23,18 @@ function Cover({ name, front, className }: { name: string; front: boolean; class
   return (
     <div
       className={cn(
-        "on-light col-start-1 row-start-1 flex aspect-[4/5] w-[13rem] flex-col rounded-lg border border-[rgba(21,11,58,0.08)] bg-paper p-4 text-[#150b3a] shadow-[0_24px_44px_-20px_rgba(0,0,0,0.65)] print:shadow-none",
+        "on-light col-start-1 row-start-1 flex aspect-[4/5] w-[13rem] flex-col rounded-lg border border-[rgba(15,13,51,0.08)] bg-paper p-4 text-[#1E1B17] shadow-[0_24px_44px_-20px_rgba(0,0,0,0.65)] print:shadow-none",
         className
       )}
     >
       {/* The name sits at the top, so it still shows on the covers further back in the stack. */}
       <p className="text-[1rem] font-extrabold leading-tight tracking-[-0.02em]">{name}</p>
-      <p className="mt-0.5 text-[0.8125rem] leading-snug text-[#5c5480]">Prepared for: Your business</p>
-      <span className="mt-3 block h-1 w-8 rounded-full bg-gradient-to-r from-[#330099] to-[#7a3fe5]" />
+      <p className="mt-0.5 text-[0.8125rem] leading-snug text-[#5B5752]">Prepared for: Your business</p>
+      <span className="mt-3 block h-1 w-8 rounded-full bg-gradient-to-r from-[#262A67] to-[#4F5CA6]" />
       {/* Faint lines for the text of the page: a cover, not a blank card. */}
       <span className="mt-4 block space-y-2">
         {["w-full", "w-11/12", "w-4/5", "w-full", "w-2/3"].map((w, i) => (
-          <span key={i} className={cn("block h-1.5 rounded-full bg-[#efeaf9]", w)} />
+          <span key={i} className={cn("block h-1.5 rounded-full bg-[#F1ECE6]", w)} />
         ))}
       </span>
       {/* Only the front cover shows its mark: on the ones behind, it would peek out as a stray sliver. */}
@@ -76,12 +76,12 @@ export function KeptCovers({ caption, className }: { caption: string; className?
 /*
  * 17 Dec 2026 (Blake: "fake little repoort icons that are representative of what is to be produced ... Similar
  * icons to how it was done on the keep the savings garauntee section"). Each is a small page in the covers' style
- * (white paper, the brand bar, no business, name or number) with a drawing of what is inside it.
+ * (warm paper, the brand bar, no business, name or number) with a drawing of what is inside it.
  */
 
-const INK = "#5a1fbf";
-const LILAC = "#cdb9fa";
-const FAINT = "#e6def8";
+const INK = "#262A67";
+const LILAC = "#8DB0F7";
+const FAINT = "#D8E4F8";
 
 /** What each little page shows, on a 28 x 30 grid. */
 const GLYPHS: Record<string, ReactNode> = {
@@ -108,7 +108,7 @@ const GLYPHS: Record<string, ReactNode> = {
     <>
       {[
         [5, 22, INK],
-        [14, 16, "#8e5fea"],
+        [14, 16, "#4F5CA6"],
         [23, 10, LILAC],
       ].map(([y, w, c], i) => (
         <g key={i}>
@@ -178,9 +178,9 @@ function MiniReport({ icon }: { icon: string }) {
   return (
     <span
       aria-hidden="true"
-      className="on-light flex h-[2.875rem] w-[2.5rem] shrink-0 flex-col rounded-[6px] border border-[rgba(21,11,58,0.1)] bg-paper px-[6px] pt-[6px] shadow-[0_10px_18px_-12px_rgba(21,11,58,0.55)] print:shadow-none"
+      className="on-light flex h-[2.875rem] w-[2.5rem] shrink-0 flex-col rounded-[6px] border border-[rgba(15,13,51,0.1)] bg-paper px-[6px] pt-[6px] shadow-[0_10px_18px_-12px_rgba(15,13,51,0.55)] print:shadow-none"
     >
-      <span className="block h-[3px] w-4 rounded-full bg-gradient-to-r from-[#330099] to-[#7a3fe5]" />
+      <span className="block h-[3px] w-4 rounded-full bg-gradient-to-r from-[#262A67] to-[#4F5CA6]" />
       <svg viewBox="0 0 28 30" className="mt-1 h-auto w-full overflow-visible">
         {GLYPHS[icon]}
       </svg>

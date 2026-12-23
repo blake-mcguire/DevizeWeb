@@ -46,12 +46,12 @@ const IN_VIEW = 0.3;
 
 // From a tablet up, the board's header and rows share one set of columns: the step, then the timeline.
 const COLUMNS = "md:grid md:grid-cols-[minmax(0,9.5rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,12.5rem)_minmax(0,1fr)]";
-const CARD = "rounded-xl border border-[rgba(21,11,58,0.12)] shadow-[0_24px_48px_-32px_rgba(21,11,58,0.45)]";
+const CARD = "rounded-xl border border-[rgba(15,13,51,0.12)] shadow-[0_24px_48px_-32px_rgba(15,13,51,0.45)]";
 // The two halves of the card from a tablet up: the calendar with the chosen step's copy under it, then
 // the chosen step's animation, the full height of both.
 const HALVES = "md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:grid-rows-[auto_1fr]";
 // The chosen step's tint: its row and its animation.
-const TINT = "#f3eefe";
+const TINT = "#F3EFE7";
 
 export function SprintRoadmap({ className }: { className?: string }) {
   const [active, setActive] = useState(0);
@@ -168,13 +168,13 @@ export function SprintRoadmap({ className }: { className?: string }) {
 
   return (
     <div className={className}>
-      <p className="mb-3 text-[0.9375rem] font-semibold text-[#443b62]">{SPRINT_TIMELINE.hint}</p>
+      <p className="mb-3 text-[0.9375rem] font-semibold text-[#47433E]">{SPRINT_TIMELINE.hint}</p>
       <div className={cn(CARD, "overflow-hidden bg-paper")}>
-        <div className="flex items-center border-b border-[#ece8f6] px-4 py-2 md:px-5">
+        <div className="flex items-center border-b border-[#DAD5CD] px-4 py-2 md:px-5">
           <p className="flex items-center gap-2.5">
-            <span aria-hidden="true" className="h-5 w-5 rounded-md bg-gradient-to-br from-[#330099] to-[#7a3fe5]" />
-            <span className="font-bold text-[#150b3a]">{BOARD.title}</span>
-            <span className="rounded-md bg-[#f3eefe] px-2 py-0.5 text-[0.8125rem] font-bold text-[#5a1fbf]">{BOARD.view}</span>
+            <span aria-hidden="true" className="h-5 w-5 rounded-md bg-gradient-to-br from-[#262A67] to-[#4F5CA6]" />
+            <span className="font-bold text-[#1E1B17]">{BOARD.title}</span>
+            <span className="rounded-md bg-[#F3EFE7] px-2 py-0.5 text-[0.8125rem] font-bold text-[#2E65C0]">{BOARD.view}</span>
           </p>
         </div>
 
@@ -183,7 +183,7 @@ export function SprintRoadmap({ className }: { className?: string }) {
           <div className="flex min-w-0 flex-col md:col-start-1 md:row-start-1">
             <div
               aria-hidden="true"
-              className={cn(COLUMNS, "hidden border-b border-[#ece8f6] bg-[#faf8fe] text-[0.8125rem] font-bold text-[#5c5480]")}
+              className={cn(COLUMNS, "hidden border-b border-[#DAD5CD] bg-[#F3EFE7]/60 text-[0.8125rem] font-bold text-[#5B5752]")}
             >
               <span className="py-2 pl-5">{BOARD.columns.step}</span>
               <span className="relative mr-5 min-h-9">
@@ -207,7 +207,7 @@ export function SprintRoadmap({ className }: { className?: string }) {
                 <span />
                 <span className="relative mr-5">
                   <span
-                    className="absolute inset-y-0 border-x border-[rgba(90,31,191,0.22)] bg-[rgba(122,63,229,0.08)] transition-[left,width] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none"
+                    className="absolute inset-y-0 border-x border-[rgba(38,42,103,0.22)] bg-[rgba(79,92,166,0.08)] transition-[left,width] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none"
                     style={shade(planOnBoard(step.plan))}
                   />
                 </span>
@@ -217,9 +217,9 @@ export function SprintRoadmap({ className }: { className?: string }) {
                   const place = planOnBoard(s.plan);
                   const state = i < active ? "before" : i === active ? "now" : "after";
                   const fill = cn(
-                    state === "now" && "bg-gradient-to-r from-[#330099] to-[#7a3fe5] shadow-[0_0_0_3px_rgba(90,31,191,0.16)]",
-                    state === "before" && "bg-[#cdb9fa]",
-                    state === "after" && "border-[1.6px] border-dashed border-[#b9a6ef] bg-paper"
+                    state === "now" && "bg-gradient-to-r from-[#262A67] to-[#4F5CA6] shadow-[0_0_0_3px_rgba(38,42,103,0.16)]",
+                    state === "before" && "bg-[#AAC8FE]",
+                    state === "after" && "border-[1.6px] border-dashed border-[#95B4ED] bg-paper"
                   );
                   return (
                     <button
@@ -242,11 +242,11 @@ export function SprintRoadmap({ className }: { className?: string }) {
                         COLUMNS,
                         // A phone: one cell of the strip, its number over its piece of the line.
                         "flex w-full min-w-0 cursor-pointer flex-col items-center gap-2 px-1 pb-2.5 pt-2.5 text-left transition-colors md:items-stretch md:gap-0 md:p-0",
-                        "border-[#ece8f6] md:border-b md:last:border-b-0",
-                        "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#5a1fbf]",
+                        "border-[#DAD5CD] md:border-b md:last:border-b-0",
+                        "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#262A67]",
                         i === active
-                          ? "bg-[#f3eefe] shadow-[inset_0_3px_0_#5a1fbf] md:shadow-[inset_3px_0_0_#5a1fbf]"
-                          : "hover:bg-[#faf8fe]"
+                          ? "bg-[#F3EFE7] shadow-[inset_0_3px_0_#262A67] md:shadow-[inset_3px_0_0_#262A67]"
+                          : "hover:bg-[#F3EFE7]/60"
                       )}
                     >
                       <span className="flex min-w-0 items-center md:gap-3 md:py-0.5 md:pl-5 md:pr-3">
@@ -254,23 +254,23 @@ export function SprintRoadmap({ className }: { className?: string }) {
                           aria-hidden="true"
                           className={cn(
                             "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[0.875rem] font-bold md:h-6 md:w-6 md:text-[0.8125rem]",
-                            state === "now" && "bg-gradient-to-br from-[#330099] to-[#7a3fe5] text-white",
-                            state === "before" && "bg-[#cdb9fa] text-[#330099]",
-                            state === "after" && "border-[1.6px] border-[#cdb9fa] bg-paper text-[#5a1fbf]"
+                            state === "now" && "bg-gradient-to-br from-[#262A67] to-[#4F5CA6] text-white",
+                            state === "before" && "bg-[#AAC8FE] text-[#0F0D33]",
+                            state === "after" && "border-[1.6px] border-[#AAC8FE] bg-paper text-[#2E65C0]"
                           )}
                         >
                           {i + 1}
                         </span>
                         <span className="hidden min-w-0 md:block">
-                          <span className="block text-[0.9375rem] font-bold leading-tight text-[#150b3a]">{s.short}</span>
-                          <span className="mt-0.5 block text-[0.8125rem] leading-tight text-[#5c5480]">{s.days}</span>
+                          <span className="block text-[0.9375rem] font-bold leading-tight text-[#1E1B17]">{s.short}</span>
+                          <span className="mt-0.5 block text-[0.8125rem] leading-tight text-[#5B5752]">{s.days}</span>
                         </span>
                       </span>
                       {/* 17 Dec 2026 (blind review): on a phone each number carries its step's name, not just 1 to 5.
                           The tab's own label already says it, so this copy is for the eye only. */}
                       <span
                         aria-hidden="true"
-                        className="-mt-1 w-full text-center text-[0.6875rem] font-bold leading-tight text-[#150b3a] max-[359px]:text-[0.625rem] md:hidden"
+                        className="-mt-1 w-full text-center text-[0.6875rem] font-bold leading-tight text-[#1E1B17] max-[359px]:text-[0.625rem] md:hidden"
                       >
                         {s.short}
                       </span>
@@ -312,14 +312,14 @@ export function SprintRoadmap({ className }: { className?: string }) {
             <Stacked
               active={active}
               pick={(s) => `${s.label}: ${s.short} · ${s.days}`}
-              className="border-t border-[#ece8f6] bg-[#f3eefe] px-4 py-2.5 text-[0.875rem] font-bold leading-snug text-[#150b3a] md:hidden"
+              className="border-t border-[#DAD5CD] bg-[#F3EFE7] px-4 py-2.5 text-[0.875rem] font-bold leading-snug text-[#1E1B17] md:hidden"
             />
           </div>
 
           {/* The chosen step's animation, opening off its row, beside the calendar and the copy */}
           <figure
             ref={pane}
-            className="relative flex min-w-0 flex-col bg-[#f3eefe] px-4 pb-4 md:col-start-2 md:row-span-2 md:row-start-1 md:border-l md:border-[#ece8f6] md:p-5"
+            className="relative flex min-w-0 flex-col bg-[#F3EFE7] px-4 pb-4 md:col-start-2 md:row-span-2 md:row-start-1 md:border-l md:border-[#DAD5CD] md:p-5"
           >
             {/* The line between the calendar and the animation opens where the chosen row meets it. */}
             {joint && (
@@ -332,18 +332,18 @@ export function SprintRoadmap({ className }: { className?: string }) {
             <div className="flex min-h-10 items-center justify-between gap-3">
               {/* Every title is laid out, and only the chosen step's shows, so a longer one can't move what's under
                   it when the step changes. */}
-              <Stacked active={active} className="text-[0.875rem] font-bold leading-snug text-[#5a1fbf]" pick={(s) => s.scene.title} />
+              <Stacked active={active} className="text-[0.875rem] font-bold leading-snug text-[#2E65C0]" pick={(s) => s.scene.title} />
               {/* The way to stop the moving loops; there whenever motion is. */}
               <button
                 type="button"
                 onClick={onPause}
                 aria-label={paused ? "Play the animation" : "Pause the animation"}
                 className={cn(
-                  "inline-flex shrink-0 items-center gap-2 rounded-full border border-[rgba(21,11,58,0.14)] bg-paper px-3 py-1 text-[0.8125rem] font-semibold leading-5 text-[#150b3a] transition-colors hover:border-[#5a1fbf] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5a1fbf]",
+                  "inline-flex shrink-0 items-center gap-2 rounded-full border border-[rgba(15,13,51,0.14)] bg-paper px-3 py-1 text-[0.8125rem] font-semibold leading-5 text-[#1E1B17] transition-colors hover:border-[#262A67] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#262A67]",
                   reduced && "invisible"
                 )}
               >
-                <svg aria-hidden="true" viewBox="0 0 12 12" className="h-3 w-3 text-[#5a1fbf]" fill="currentColor">
+                <svg aria-hidden="true" viewBox="0 0 12 12" className="h-3 w-3 text-[#262A67]" fill="currentColor">
                   {paused ? (
                     <path d="M3 1.6v8.8L10.4 6z" />
                   ) : (
@@ -377,14 +377,14 @@ export function SprintRoadmap({ className }: { className?: string }) {
             id={panelId}
             aria-labelledby={tabId(active)}
             tabIndex={0}
-            className="relative grid min-w-0 border-t border-[#ece8f6] focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#5a1fbf] md:col-start-1 md:row-start-2"
+            className="relative grid min-w-0 border-t border-[#DAD5CD] focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#262A67] md:col-start-1 md:row-start-2"
           >
             {/* The chosen step's days, carried down from the calendar as a purple line along the top. */}
             <div aria-hidden="true" className={cn(COLUMNS, "pointer-events-none absolute inset-x-0 -top-px z-10 hidden h-[3px]")}>
               <span />
               <span className="relative mr-5">
                 <span
-                  className="absolute inset-y-0 rounded-full bg-gradient-to-r from-[#330099] to-[#7a3fe5] transition-[left,width] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none"
+                  className="absolute inset-y-0 rounded-full bg-gradient-to-r from-[#262A67] to-[#4F5CA6] transition-[left,width] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none"
                   style={shade(planOnBoard(step.plan))}
                 />
               </span>
@@ -435,7 +435,7 @@ function Grid({ className }: { className?: string }) {
         <span
           key={day}
           aria-hidden="true"
-          className={cn("absolute inset-y-0 w-px bg-[#ece8f6]", className)}
+          className={cn("absolute inset-y-0 w-px bg-[#DAD5CD]", className)}
           style={{ left: `${((i + 1) / (AXIS_DAYS.length - 1)) * 100}%` }}
         />
       ))}
@@ -450,10 +450,10 @@ function Grid({ className }: { className?: string }) {
 function StepCopy({ step }: { step: (typeof STEPS)[number] }) {
   return (
     <div className="px-5 py-3">
-      <h3 className="font-[family-name:var(--font-display)] text-[1.25rem] leading-[1.2] text-[#150b3a] [text-wrap:pretty] lg:text-[1.375rem]">
+      <h3 className="font-[family-name:var(--font-display)] text-[1.25rem] leading-[1.2] text-[#1E1B17] [text-wrap:pretty] lg:text-[1.375rem]">
         {step.headline}
       </h3>
-      <p className="mt-1.5 text-[0.9375rem] leading-snug text-[#443b62]">{step.lead}</p>
+      <p className="mt-1.5 text-[0.9375rem] leading-snug text-[#47433E]">{step.lead}</p>
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         <Part label="What we need from you" items={step.needs} foot="Your time" value={step.time} />
         <Part label="What you get" items={step.gets} foot="Your cost" value={step.cost.value} note={step.cost.note} tint />
@@ -482,22 +482,22 @@ function Part({
     <div
       className={cn(
         "flex min-w-0 flex-col rounded-lg border px-3 py-2",
-        tint ? "border-[#ddd2f5] bg-[#f3eefe]" : "border-[#ece8f6] bg-[#faf8fe]"
+        tint ? "border-[#DAD5CD] bg-[#F3EFE7]" : "border-[#DAD5CD] bg-[#F3EFE7]/60"
       )}
     >
-      <p className="text-[0.8125rem] font-bold uppercase tracking-[0.06em] text-[#5a1fbf]">{label}</p>
+      <p className="text-[0.8125rem] font-bold uppercase tracking-[0.06em] text-[#2E65C0]">{label}</p>
       <ul className="mt-1 flex-1 space-y-0.5">
         {items.map((item) => (
-          <li key={item} className="flex gap-2 text-[0.875rem] leading-snug text-[#150b3a]">
-            <span aria-hidden="true" className="mt-[0.4375rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#5a1fbf]" />
+          <li key={item} className="flex gap-2 text-[0.875rem] leading-snug text-[#1E1B17]">
+            <span aria-hidden="true" className="mt-[0.4375rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#2E65C0]" />
             <span className="min-w-0">{item}</span>
           </li>
         ))}
       </ul>
-      <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2 border-t border-[rgba(90,31,191,0.12)] pt-1.5">
-        <span className="text-[0.8125rem] font-bold uppercase tracking-[0.06em] text-[#5c5480]">{foot}</span>
-        <span className="text-[1rem] font-extrabold leading-snug text-[#150b3a]">{value}</span>
-        {note && <span className="text-[0.8125rem] leading-snug text-[#443b62]">{note}</span>}
+      <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2 border-t border-[rgba(38,42,103,0.12)] pt-1.5">
+        <span className="text-[0.8125rem] font-bold uppercase tracking-[0.06em] text-[#5B5752]">{foot}</span>
+        <span className="text-[1rem] font-extrabold leading-snug text-[#1E1B17]">{value}</span>
+        {note && <span className="text-[0.8125rem] leading-snug text-[#47433E]">{note}</span>}
       </p>
     </div>
   );

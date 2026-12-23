@@ -12,8 +12,8 @@ import { SEQUENCE, splitLabel, stepSentence, type Step } from "@/lib/runs-on-its
  * one runs on its own, in the brand gradient, with the tool it now runs in.
  *
  * It sits straight on the section's own background (no box, no frame), so it reads as part of the
- * page. Colours and type are the brand kit's: brand purple #5a1fbf, the #330099 to #7a3fe5
- * gradient, lilac #cdb9fa, ink #150b3a, Inter.
+ * page. Colours and type are the brand kit's: brand purple #262a67, the #191A49 to #4f5ca6
+ * gradient, periwinkle #8db0f7, ink #1e1b17, Inter.
  *
  * How it moves (the plan's build rules, and Blake on 16 Dec 2026: "should auto play and highlight
  * the card that its on as the node is brightened. and the it should pop out and have some depth
@@ -41,13 +41,13 @@ type Copy = {
 };
 
 // The brand kit's colours, plus two greys for the parts still done by hand.
-const INK = "#150b3a";
-const BRAND = "#5a1fbf";
-const LILAC = "#cdb9fa";
-const GREY_LINE = "#bdb6d1";
-const GREY_ICON = "#8f88aa";
-// The grey step numbers are text, so they need 4.5:1 on the section's #f5f2fd (this is about 5:1).
-const GREY_TEXT = "#6b648c";
+const INK = "#1e1b17";
+const BRAND = "#262a67";
+const LILAC = "#8db0f7";
+const GREY_LINE = "#bfbab4";
+const GREY_ICON = "#857f77";
+// The grey step numbers are text, so they need 4.5:1 on the section's #f3efe7 (this is about 6:1).
+const GREY_TEXT = "#5b5752";
 
 // The drawing, in a 400 x 262 box: four columns, ring nodes at y 104, the trunk's foot at y 258.
 // The diagonals rise at about 35 degrees, as in the logo's mark.
@@ -275,9 +275,9 @@ export function RunsOnItsOwn({ labels, copy, className }: { labels: readonly str
           <button
             type="button"
             onClick={onButton}
-            className="inline-flex items-center gap-2 rounded-full border leading-5 border-[rgba(21,11,58,0.14)] bg-paper px-3.5 py-1.5 text-[0.875rem] font-semibold text-[#150b3a] transition-colors hover:border-[#5a1fbf] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5a1fbf]"
+            className="inline-flex items-center gap-2 rounded-full border leading-5 border-[rgba(15,13,51,0.14)] bg-paper px-3.5 py-1.5 text-[0.875rem] font-semibold text-[#1e1b17] transition-colors hover:border-[#262a67] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#262a67]"
           >
-            <svg aria-hidden="true" viewBox="0 0 12 12" className="h-3 w-3 text-[#5a1fbf]" fill="currentColor">
+            <svg aria-hidden="true" viewBox="0 0 12 12" className="h-3 w-3 text-[#262a67]" fill="currentColor">
               {run === "running" ? (
                 <>
                   <rect x="2" y="1.5" width="2.6" height="9" rx=".6" />
@@ -297,7 +297,7 @@ export function RunsOnItsOwn({ labels, copy, className }: { labels: readonly str
           <div className="absolute inset-x-0 bottom-3 flex justify-center">
             <span
               style={rise(shown === 0, 200)}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-dashed border-[#b5afc8] px-2.5 py-1 text-[0.8125rem] font-semibold leading-tight text-[#5c5480]"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-dashed border-[#b7b2ac] px-2.5 py-1 text-[0.8125rem] font-semibold leading-tight text-[#5b5752]"
             >
               {copy.start}
             </span>
@@ -307,7 +307,7 @@ export function RunsOnItsOwn({ labels, copy, className }: { labels: readonly str
               {i === 3 ? (
                 <span
                   style={rise(shown === 4, EVENT_DELAYS[0])}
-                  className="flex w-[15.5rem] max-w-full items-start gap-2 rounded-2xl border border-[rgba(21,11,58,0.12)] bg-paper px-3 py-2.5 text-left text-[0.8125rem] font-semibold leading-snug text-[#150b3a]"
+                  className="flex w-[15.5rem] max-w-full items-start gap-2 rounded-2xl border border-[rgba(15,13,51,0.12)] bg-paper px-3 py-2.5 text-left text-[0.8125rem] font-semibold leading-snug text-[#1e1b17]"
                 >
                   <svg aria-hidden="true" viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 shrink-0" fill="none" stroke={BRAND} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     {ICONS.phone}
@@ -324,10 +324,10 @@ export function RunsOnItsOwn({ labels, copy, className }: { labels: readonly str
                       style={rise(shown === i + 1, EVENT_DELAYS[j])}
                       className={cn(
                         "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[0.8125rem] font-semibold leading-tight",
-                        paid ? "border-[rgba(29,122,69,0.3)] bg-[#e8f6ee] text-[#1d6b3f]" : "border-[rgba(21,11,58,0.12)] bg-paper text-[#150b3a]"
+                        paid ? "border-[rgba(32,108,88,0.3)] bg-[#e8f6ee] text-[#206c58]" : "border-[rgba(15,13,51,0.12)] bg-paper text-[#1e1b17]"
                       )}
                     >
-                      {incoming ? <span className="h-2 w-2 shrink-0 rounded-full bg-[#5a1fbf]" /> : <span className={paid ? "text-[#1d7a45]" : "text-[#5a1fbf]"}><Check /></span>}
+                      {incoming ? <span className="h-2 w-2 shrink-0 rounded-full bg-[#262a67]" /> : <span className={paid ? "text-[#206c58]" : "text-[#2e65c0]"}><Check /></span>}
                       {event}
                     </span>
                   );
@@ -339,7 +339,7 @@ export function RunsOnItsOwn({ labels, copy, className }: { labels: readonly str
             <span
               key={i}
               style={{ left: `${12.5 + 25 * i}%`, ...fade(shown === i + 1, NODE_DELAY) }}
-              className="absolute bottom-0 h-3 w-[1.6px] -translate-x-1/2 bg-[#5a1fbf]"
+              className="absolute bottom-0 h-3 w-[1.6px] -translate-x-1/2 bg-[#262a67]"
             />
           ))}
         </div>
@@ -347,8 +347,8 @@ export function RunsOnItsOwn({ labels, copy, className }: { labels: readonly str
         <svg viewBox="0 0 400 262" className="block h-auto w-full overflow-visible" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id={gradId} gradientUnits="userSpaceOnUse" x1="0" y1="258" x2="0" y2={NODE_Y}>
-              <stop offset="0" stopColor="#330099" />
-              <stop offset="1" stopColor="#7a3fe5" />
+              <stop offset="0" stopColor="#191A49" />
+              <stop offset="1" stopColor="#4f5ca6" />
             </linearGradient>
           </defs>
 
@@ -415,7 +415,7 @@ export function RunsOnItsOwn({ labels, copy, className }: { labels: readonly str
             <li key={label}>{stepSentence(label, copy.events[i] ?? [])}</li>
           ))}
         </ol>
-        <figcaption style={fade(shown === 4, 1100)} className="mt-3 text-[1.0625rem] font-extrabold leading-snug tracking-[-0.01em] text-[#150b3a]">
+        <figcaption style={fade(shown === 4, 1100)} className="mt-3 text-[1.0625rem] font-extrabold leading-snug tracking-[-0.01em] text-[#1e1b17]">
           {copy.caption}
         </figcaption>
       </figure>

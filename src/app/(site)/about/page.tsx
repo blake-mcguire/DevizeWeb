@@ -80,7 +80,7 @@ export default function AboutPage() {
             {PEOPLE.map((person) => (
               <li key={person.name} className="min-w-0">
                 <Portrait person={person} />
-                <h2 className="mt-6 font-[family-name:var(--font-display)] text-[1.875rem] leading-tight text-[var(--color-lilac)] md:text-[2.25rem]">{person.name}</h2>
+                <h2 className="mt-6 font-[family-name:var(--font-display)] text-[1.875rem] leading-tight text-white md:text-[2.25rem]">{person.name}</h2>
                 <p className="mt-1 text-[0.9375rem] font-bold leading-snug text-white">{person.role}</p>
                 <div className="mt-4 space-y-3 leading-relaxed text-white/90">
                   {person.bio.map((line) => (

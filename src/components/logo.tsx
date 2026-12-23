@@ -1,11 +1,10 @@
-import { useId } from "react";
 import { cn } from "@/lib/cn";
 
 type LogoProps = {
   className?: string;
   markOnly?: boolean;
   monochrome?: boolean;
-  /** White wordmark and a lighter mark, for navy backgrounds. */
+  /** White wordmark and a light periwinkle mark, for navy backgrounds. */
   onDark?: boolean;
   title?: string;
 };
@@ -15,6 +14,15 @@ const FULL_VIEWBOX = "260 540 1480 420";
 // Cropped to just the circuit-tree mark
 const MARK_VIEWBOX = "260 540 310 420";
 
+// Solid colours, no gradient (Blake, 23 Dec 2026: "Make the devize logo and favicon the deeper shade of
+// purple ... it should be a solid color", then "The Devize Wording should still be black with the I
+// apostrophe being the deeper purple"). On paper the word is near-black and the tree and the dot over the
+// "i" are the brand deep indigo; on navy that indigo would vanish, so there the word is white and the
+// tree and dot are the periwinkle used on dark.
+const WORD = "#0F0D33";
+const BRAND = "#262A67";
+const ON_DARK_MARK = "#AAC8FE";
+
 export default function Logo({
   className,
   markOnly = false,
@@ -23,12 +31,8 @@ export default function Logo({
   title = "Devize",
 }: LogoProps) {
   const viewBox = markOnly ? MARK_VIEWBOX : FULL_VIEWBOX;
-  const inkFill = monochrome ? "currentColor" : onDark ? "#FFFFFF" : "#1C2A39";
-  // One gradient id per logo on the page. With a shared id every copy paints from the first one, the
-  // header's, and where that copy is hidden (the header is left out of print) the others lose their colour.
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const gradId = `${onDark ? "devize-grad-dark" : "devize-grad"}-${uid}`;
-  const gradFill = monochrome ? "currentColor" : `url(#${gradId})`;
+  const inkFill = monochrome ? "currentColor" : onDark ? "#FFFFFF" : WORD;
+  const markFill = monochrome ? "currentColor" : onDark ? ON_DARK_MARK : BRAND;
 
   return (
     <svg
@@ -38,20 +42,6 @@ export default function Logo({
       aria-label={title}
       className={cn("block", className)}
     >
-      <defs>
-        <linearGradient
-          id={gradId}
-          gradientUnits="userSpaceOnUse"
-          x1="280"
-          y1="900"
-          x2="560"
-          y2="600"
-        >
-          <stop offset="0" stopColor={onDark ? "#B79CFF" : "#330099"} />
-          <stop offset="1" stopColor={onDark ? "#E4DAFF" : "#7A3FE5"} />
-        </linearGradient>
-      </defs>
-
       {/* Wordmark, omitted when markOnly */}
       {!markOnly && (
         <g fill={inkFill}>
@@ -64,16 +54,19 @@ export default function Logo({
         </g>
       )}
 
-      {/* Purple dot over "i", the signature */}
+      {/* The dot over the "i", the signature: a ring like the tree's nodes (Blake, 23 Dec 2026: "make the accent
+          above the I on devize a donut node like it is on the tree"). Same centre and size as the old solid dot,
+          with the hole in the same proportion as the tree's rings. */}
       {!markOnly && (
         <path
-          fill={gradFill}
-          d="M1294.8,634.3c-12.4,0-22.8,10.3-22.8,22.8c0,13.2,10.3,23.2,22.8,23.2c12.4,0,22.8-9.9,22.8-23.2C1317.6,644.7,1307.2,634.3,1294.8,634.3z"
+          fill={markFill}
+          fillRule="evenodd"
+          d="M1294.8,634.5a22.8,22.8 0 1 0 0,45.6a22.8,22.8 0 1 0 0,-45.6z M1294.8,646.2a11.1,11.1 0 1 1 0,22.2a11.1,11.1 0 1 1 0,-22.2z"
         />
       )}
 
       {/* Circuit-tree mark */}
-      <g fill={gradFill}>
+      <g fill={markFill}>
         <polygon points="434.3,705.3 411.6,690.1 411.6,614.1 380.9,592.3 393.9,573.8 434.3,602.3" />
         <polygon points="434.3,834 411.6,818.8 411.6,727.6 342.4,677.8 355.6,659.4 434.3,716" />
         <polygon points="434.3,843.6 434.3,917.9 411.6,946.3 411.6,854.9 301.7,772.2 315.3,754.1" />
