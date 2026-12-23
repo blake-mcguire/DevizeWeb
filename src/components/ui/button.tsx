@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 type Variant = "primary" | "white" | "outline" | "outlineLight" | "secondary" | "ghost" | "glass";
-type Size = "sm" | "md" | "lg";
+type Size = "sm" | "md" | "lg" | "xl";
 
 type CommonProps = {
   variant?: Variant;
@@ -17,12 +17,12 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary: "text-white bg-[var(--color-panel)] hover:bg-[#4A17A3] hover:-translate-y-[1px]",
-  white: "text-[#330099] bg-white hover:bg-[#EDE6FF] hover:-translate-y-[1px]",
+  white: "text-[#330099] bg-paper hover:bg-[#EDE6FF] hover:-translate-y-[1px]",
   outline:
     "text-[var(--color-brand)] border-2 border-[var(--color-brand)] bg-transparent hover:bg-[var(--color-brand)] hover:text-white",
-  outlineLight: "text-white border-2 border-white/80 bg-transparent hover:bg-white hover:text-[#330099]",
+  outlineLight: "text-white border-2 border-white/80 bg-transparent hover:bg-paper hover:text-[#330099]",
   secondary:
-    "text-[var(--color-ink)] bg-white border-2 border-[var(--color-border)] hover:border-[var(--color-ink)]/40 hover:-translate-y-[1px]",
+    "text-[var(--color-ink)] bg-paper border-2 border-[var(--color-border)] hover:border-[var(--color-ink)]/40 hover:-translate-y-[1px]",
   ghost: "text-[var(--color-ink)] hover:bg-[var(--color-ink)]/5",
   glass: "text-white bg-white/10 border-2 border-white/25 hover:bg-white/15 hover:border-white/40 hover:-translate-y-[1px]",
 };
@@ -31,6 +31,9 @@ const sizes: Record<Size, string> = {
   sm: "h-10 px-5 text-sm",
   md: "h-12 px-6 text-base",
   lg: "h-14 px-8 text-[1.0625rem]",
+  /** A step up from lg, for the home hero's one button (Blake, 17 Dec 2026: "larger ... not too much larger just a bit"). */
+  // Less padding on the smallest phones, so "I'm Ready to Automate" stays on one line at 320px.
+  xl: "h-[3.75rem] px-10 text-[1.1875rem] max-[359px]:px-8",
 };
 
 type LinkButtonProps = CommonProps &

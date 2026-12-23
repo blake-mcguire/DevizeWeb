@@ -26,7 +26,7 @@ const pillCurrent = "border-[var(--color-brand)] bg-[var(--color-brand)] text-wh
 
 function Strip({ label, title, children }: { label: string; title: string; children: ReactNode }) {
   return (
-    <nav aria-label={label} className="no-print border-b border-[var(--color-border)] bg-white">
+    <nav aria-label={label} className="no-print border-b border-[var(--color-border)] bg-paper">
       <Container className="flex flex-wrap items-center gap-x-5 gap-y-2 py-3">
         <span className="text-[0.8125rem] font-bold uppercase tracking-[0.08em] text-[var(--color-ink-muted)]">{title}</span>
         <ul className="flex flex-wrap gap-2">{children}</ul>

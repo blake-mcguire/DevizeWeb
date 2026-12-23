@@ -24,14 +24,15 @@ export function photoSrc(file: string): string | null {
   }
 }
 
-export function Portrait({ person, className }: { person: Person; className?: string }) {
+/** `sizes` tells the browser how wide the photo shows, so a phone fetches a smaller file where two sit side by side. */
+export function Portrait({ person, className, sizes = "(min-width: 640px) 18rem, 90vw" }: { person: Person; className?: string; sizes?: string }) {
   const src = photoSrc(person.photoFile);
   if (src) {
     // alt="": the name is printed right under every portrait, so a screen reader would
     // otherwise say it twice.
     return (
       <span className={cn("relative block aspect-[4/5] w-full max-w-[18rem] overflow-hidden rounded-2xl bg-[var(--color-panel)]", className)}>
-        <Image src={src} alt="" fill sizes="(min-width: 640px) 18rem, 90vw" className="object-cover" />
+        <Image src={src} alt="" fill sizes={sizes} className="object-cover" />
       </span>
     );
   }

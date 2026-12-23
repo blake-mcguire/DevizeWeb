@@ -60,7 +60,7 @@ export function ResourceBrowser({ posts, industries }: { posts: BrowsePost[]; in
   const pill =
     "inline-flex min-h-10 items-center rounded-full border px-4 text-[0.9375rem] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand)]";
   const on = "border-[var(--color-brand)] bg-[var(--color-brand)] text-white";
-  const off = "border-[var(--color-border)] bg-white text-[var(--color-ink)] hover:border-[var(--color-brand)] hover:text-[var(--color-brand)]";
+  const off = "border-[var(--color-border)] bg-paper text-[var(--color-ink)] hover:border-[var(--color-brand)] hover:text-[var(--color-brand)]";
 
   return (
     <div>
@@ -82,7 +82,7 @@ export function ResourceBrowser({ posts, industries }: { posts: BrowsePost[]; in
           <select
             value={oldestFirst ? "oldest" : "newest"}
             onChange={(e) => setOldestFirst(e.target.value === "oldest")}
-            className="min-h-10 rounded-md border border-[var(--color-border)] bg-white px-3 font-semibold text-[var(--color-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand)]"
+            className="min-h-10 rounded-md border border-[var(--color-border)] bg-paper px-3 font-semibold text-[var(--color-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand)]"
           >
             <option value="newest">Newest first</option>
             <option value="oldest">Oldest first</option>

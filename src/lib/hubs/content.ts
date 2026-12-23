@@ -43,7 +43,7 @@ function readIdeas(industry: string): Idea[] {
 
 export type LiveHub = Hub & { ideas: Idea[]; posts: Post[]; lastModified: string; written: boolean };
 
-/** The hubs the site prints (live ones; all 13 under `next dev`, written or not), in menu order. */
+/** The hubs the site prints (live ones; every hub under `next dev`, written or not), in menu order. */
 export function getHubs(): LiveHub[] {
   const drafts = showDrafts();
   const posts = getPosts();

@@ -8,6 +8,10 @@
   --color-surface-soft: #ECE8DD;
   --color-surface-raised: #F7F7F1;
   --color-border: rgba(28, 42, 57, 0.10);
+  /* What bg-paper fills with. Plain white here, so the admin pages and the prospect
+     pages under /a/ and /u/ look as they always have. The public site sets its own,
+     below. */
+  --color-paper: #FFFFFF;
 
   --color-brand-start: #330099;
   --color-brand-end: #7A3FE5;
@@ -36,6 +40,7 @@
   --color-surface-soft: var(--color-surface-soft);
   --color-surface-raised: var(--color-surface-raised);
   --color-border: var(--color-border);
+  --color-paper: var(--color-paper);
   --color-brand: var(--color-brand);
   --color-brand-start: var(--color-brand-start);
   --color-brand-end: var(--color-brand-end);
@@ -104,6 +109,48 @@ body::before {
   pointer-events: none;
 }
 
+/* The typing headline (src/components/typing-text.tsx, 16 Dec 2026): the words come from
+   data-text, and the cursor after them blinks only when motion is welcome; otherwise it stays lit. */
+.typing-text::before {
+  content: attr(data-text);
+}
+.typing-text::after {
+  content: "";
+  display: inline-block;
+  width: 0.06em;
+  height: 0.85em;
+  margin-left: 0.06em;
+  vertical-align: -0.06em;
+  background: currentColor;
+}
+/* The home hero's typed words (Blake, 16 Dec: plain lilac, then paler lavender and then white were all
+   wrong; "make it a brighter gradient as it was before but brighter"; then "white with a purplish gradient
+   rather than purple with a whiteish gradient"). Mostly white, fading into the brand's lilac and violet
+   toward the end, with a faint violet glow (Blake: the first glow was "a tad bit
+   much", so it is about half as strong). The caret keeps the span's own
+   solid colour, since the words' colour is see-through to show the gradient. */
+.typing-bright .typing-text::before {
+  background-image: linear-gradient(90deg, #ffffff 0%, #f3ecff 35%, #cfb2ff 75%, #b48cff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.typing-bright .typing-live {
+  filter: drop-shadow(0 0 12px rgba(150, 95, 255, 0.3));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .typing-live::after {
+    animation: caret-blink 1.05s steps(1) infinite;
+  }
+  @keyframes caret-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .reveal {
     animation: reveal-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -122,7 +169,9 @@ body::before {
 
 /* ==========================================================================
    The public site's look (Blake, 2026-11-05: white sections, deep navy-purple
-   blocks, solid brand-purple panels, one heavy tight sans).
+   blocks, solid brand-purple panels, one heavy tight sans). On 2026-12-17 the
+   white became a soft warm paper: "a more beigish / opaley white for the
+   background, The softer white makes it easier to keep reading the words".
 
    Everything below is scoped to .site-chrome, the wrapper that only the (site)
    route group and the root 404 render. The prospect audit pages under /a/ don't
@@ -134,7 +183,10 @@ html:has(.site-chrome) {
   scroll-padding-top: 6.5rem;
 }
 body:has(.site-chrome) {
-  background: #fff;
+  /* The site's white. Sections, cards, the header and its menus all use bg-paper,
+     so a card still matches the page the way it did on white. */
+  --color-paper: #F9F7F2;
+  background: var(--color-paper);
   color: #150b3a;
 }
 body:has(.site-chrome)::before {
@@ -145,8 +197,8 @@ body:has(.site-chrome)::before {
   --color-ink: #150b3a;
   --color-ink-soft: #443b62;
   --color-ink-muted: #5c5480;
-  --color-surface: #fff;
-  --color-surface-soft: #fff;
+  --color-surface: var(--color-paper);
+  --color-surface-soft: var(--color-paper);
   --color-surface-raised: #f5f2fd;
   --color-border: rgba(21, 11, 58, 0.14);
   --color-brand: #5a1fbf;
@@ -183,7 +235,7 @@ body:has(.site-chrome)::before {
 }
 
 /* Anything on navy or on the solid purple panel. The tokens flip, so a heading or a
-   source link inside needs no colours of its own. A white card inside flips back. */
+   source link inside needs no colours of its own. A paper (or white) card inside flips back. */
 .site-chrome .on-navy {
   --color-ink: #fff;
   --color-ink-soft: rgba(255, 255, 255, 0.86);
@@ -194,6 +246,7 @@ body:has(.site-chrome)::before {
   --gradient-brand: linear-gradient(135deg, #fff 0%, #cdb9fa 100%);
   color: #fff;
 }
+.site-chrome .on-navy .bg-paper,
 .site-chrome .on-navy .bg-white,
 .site-chrome .on-navy .on-light {
   --color-ink: #150b3a;
@@ -206,7 +259,7 @@ body:has(.site-chrome)::before {
   color: #150b3a;
 }
 
-/* Slanted edges. The white page shows through the cut. */
+/* Slanted edges. The page shows through the cut. */
 .site-chrome .slant {
   clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%);
   padding-block: var(--slant);

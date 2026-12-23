@@ -160,7 +160,7 @@ export function AuditForm({
 
       <div
         className={cn(
-          "audit-body rounded-2xl border border-[var(--color-border)] bg-white text-left shadow-[0_24px_60px_-30px_rgba(10,4,32,0.45)]",
+          "audit-body rounded-2xl border border-[var(--color-border)] bg-paper text-left shadow-[0_24px_60px_-30px_rgba(10,4,32,0.45)]",
           hero ? "p-5 md:p-6" : "p-6 md:p-8",
           collapsible && !open && "hidden lg:block"
         )}

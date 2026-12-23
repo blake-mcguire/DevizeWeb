@@ -19,7 +19,8 @@ export const SITE = {
 export const SERIES = {
   name: "The SMB AI Brief",
   /** The /blog index's H1 and the feed's title. */
-  tagline: "Practical AI moves for small and mid-sized businesses, every week.",
+  // 17 Dec 2026 (Blake, "Yes, change both"): service businesses, like the site's line.
+  tagline: "Practical AI moves for service businesses, every week.",
   // TODO(Blake): the meta description for /blog (Google shows about 155 characters).
   description:
     "A weekly brief for owners and operators of businesses with 5 to 200 employees: what shipped in AI this week, how to use it to add revenue or cut overhead, and one process rebuilt with AI.",
@@ -58,12 +59,13 @@ export const AUTHOR = {
 
 export const CTA = {
   // TODO(Blake): your booking link (Calendly, Cal.com, HubSpot meetings...). Until then
-  // the button goes to the contact form on the home page.
+  // the button goes to the contact form on the home page. It moves the blog posts' button only: the Sprint
+  // page's booking box (AuditRequest at #book in src/app/(site)/ai-profit-sprint/page.tsx) needs its own change.
   bookingUrl: "/#contact",
   heading: "Want this done for your business?",
   // 15 Dec 2026: what we do, without the P&L (Blake: too much P&L focus), and the quiz as the
   // second way in for a reader who isn't ready for a call. DRAFT: for Blake.
-  body: "We find where AI will pay in your business, build it into the systems your team already uses, and keep it running. Book a call for a straight answer, or start with your free Personalized AI Roadmap.",
+  body: "We find where AI will pay in your business, build it into the systems your team already uses, and keep it running. Book a call for a straight answer, or start with your free AI Readiness Assessment.",
   button: "Book a call",
 } as const;
 

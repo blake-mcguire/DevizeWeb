@@ -2,11 +2,11 @@ import Link from "next/link";
 import Logo from "@/components/logo";
 import { MobileNav } from "@/components/mobile-nav";
 import { NavMenu } from "@/components/site-nav";
-import { Button } from "@/components/ui/button";
+import { HeaderCta } from "@/components/header-cta";
 import { getPosts } from "@/lib/blog/posts";
 import { getHubs } from "@/lib/hubs/content";
 import { INDUSTRIES } from "@/lib/industries";
-import { EMAIL, QUIZ, WHAT_WE_DO_LINKS } from "@/lib/offer-copy";
+import { EMAIL, QUIZ, SPRINT_CTA, WHAT_WE_DO_LINKS } from "@/lib/offer-copy";
 import { RESOURCES } from "@/lib/site";
 
 const BASE_MENUS = [
@@ -38,7 +38,11 @@ function navLinks() {
 }
 
 // The form lives in one place: the last section of the home page.
-const CTA = { href: QUIZ.href, label: QUIZ.short };
+const CTA = { href: QUIZ.href, label: QUIZ.short, phone: QUIZ.phone };
+// On the Sprint page the header books the call there (HeaderCta in src/components/header-cta.tsx).
+// 17 Dec 2026 (final review): the bare #part. The full address reloaded the page (and dropped ?gclid and ?utm values) whenever
+// the visitor's address had a query string. It only shows on the Sprint page, where #book is.
+const SPRINT_ASK = { href: SPRINT_CTA.href.slice(SPRINT_CTA.href.indexOf("#")), label: SPRINT_CTA.short, phone: SPRINT_CTA.phone };
 
 export default function SiteHeader() {
   const LINKS = navLinks();
@@ -58,7 +62,7 @@ export default function SiteHeader() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-[var(--color-border)] bg-white print:hidden">
+      <header className="sticky top-0 z-40 border-b border-[var(--color-border)] bg-paper print:hidden">
         <div className="mx-auto flex h-[4.25rem] w-full max-w-[76rem] items-center justify-between gap-6 px-5 md:px-6 lg:h-20">
           <Link href="/" aria-label="Devize home" className="flex items-center">
             <Logo className="h-9 w-auto lg:h-11" />
@@ -83,22 +87,8 @@ export default function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-3">
-            {/* native: a plain <a>. On the home page a next/link to /#contact scrolls only the
-                first time, because a second click finds the address already there and does
-                nothing. The browser's own anchor scrolls every time. */}
-            <Button
-              href={CTA.href}
-              native
-              size="sm"
-              className="max-[367px]:!hidden lg:h-12 lg:px-6 lg:text-base"
-            >
-              {/* 1 Dec 2026: the full name is too long for a phone's header, so phones get the short one.
-                  14 Dec 2026: the same between the desktop menu's arrival (lg) and xl, where the
-                  AI Automation menu and Blog link leave no room for it. */}
-              <span className="sm:max-lg:hidden xl:hidden">{QUIZ.phone}</span>
-              <span className="max-sm:hidden lg:max-xl:hidden">{CTA.label}</span>
-            </Button>
-            <MobileNav menus={MENUS} links={LINKS} cta={CTA} />
+            <HeaderCta site={CTA} sprint={SPRINT_ASK} />
+            <MobileNav menus={MENUS} links={LINKS} cta={CTA} sprintCta={SPRINT_ASK} />
           </div>
         </div>
       </header>

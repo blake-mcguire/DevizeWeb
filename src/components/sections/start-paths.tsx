@@ -7,8 +7,8 @@ import { RESOURCES } from "@/lib/site";
 
 /**
  * "Three ways to start" (Blake, 15 Dec 2026): one way in for each kind of visitor. Ready to talk
- * goes to the fit call (the form at #contact), and the AI Profit Sprint behind it. Want a starting
- * point goes to the roadmap quiz. Still exploring goes to the industry pages (#industries, lower
+ * goes to the AI Profit Sprint page (OFFER.href, since 16 Dec 2026), where the fit call is booked. Want a starting
+ * point goes to the quiz (AI Readiness Assessment). Still exploring goes to the industry pages (#industries, lower
  * on this page) and, once it has a post or a guide, Resources. The first card is navy because it's the one
  * the page is for. The words are PATHS in src/lib/offer-copy.ts.
  */
@@ -30,24 +30,21 @@ export function StartPaths() {
           <h3 className={`${title} text-white`}>{PATHS.ready.title}</h3>
           <p className="mt-3 leading-relaxed text-white/85">{PATHS.ready.body}</p>
           <div className="mt-auto flex flex-col gap-4 pt-8">
-            <Button href="#contact" native variant="white" className="self-start">
+            <Button href={OFFER.href} variant="white" className="self-start">
               {OFFER.cta}
             </Button>
-            <ArrowLink href="/ai-profit-sprint" tone="light">
-              {PATHS.ready.link}
-            </ArrowLink>
           </div>
         </li>
-        <li className={`${card} border border-[var(--color-border)] bg-white`}>
+        <li className={`${card} border border-[var(--color-border)] bg-paper`}>
           <p className={`${when} text-[var(--color-brand)]`}>2 · {PATHS.roadmap.when}</p>
           <h3 className={`${title} text-[var(--color-ink)]`}>{PATHS.roadmap.title}</h3>
           <p className="mt-3 leading-relaxed text-[var(--color-ink-soft)]">{PATHS.roadmap.body}</p>
           <div className="mt-auto pt-8">
             {/* The short name: the full one wraps inside a third-width card. */}
-            <Button href={QUIZ.href}>{QUIZ.phone}</Button>
+            <Button href={QUIZ.href}>{QUIZ.button}</Button>
           </div>
         </li>
-        <li className={`${card} border border-[var(--color-border)] bg-white`}>
+        <li className={`${card} border border-[var(--color-border)] bg-paper`}>
           <p className={`${when} text-[var(--color-brand)]`}>3 · {PATHS.learn.when}</p>
           <h3 className={`${title} text-[var(--color-ink)]`}>{PATHS.learn.title}</h3>
           <p className="mt-3 leading-relaxed text-[var(--color-ink-soft)]">{PATHS.learn.body}</p>

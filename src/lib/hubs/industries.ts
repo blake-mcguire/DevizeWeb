@@ -1,8 +1,11 @@
 /**
  * The industry hubs (/ai-automation/<slug>): one page per industry where Blake collects
  * the automation ideas he has for it, the deep-dive posts tagged with it, and a button to
- * the Personalized AI Roadmap quiz (/bottleneck, QUIZ in src/lib/offer-copy.ts). Blake, 2026-12-14: Accounting, Tax, Audit, Insurance, Healthcare,
+ * the AI Readiness Assessment quiz (/bottleneck, QUIZ in src/lib/offer-copy.ts). Blake, 2026-12-14: Accounting, Tax, Audit, Insurance, Healthcare,
  * Logistics, Home Services, Construction, Ecommerce, Coaching, Info, SaaS and Law.
+ * 17 Dec 2026 (Blake: "remove ecommerce companies, I would like to keep a service based focus"): Ecommerce came off. Its hub was never written or live.
+ * 17 Dec 2026 (Blake: "remove Saas, They tend to be relatively advanced"): SaaS came off too, also never written or live.
+ * Info Products stay (Blake, same day: "Info Products can stay sometimes they have fulfillment on the backend").
  *
  * Add an industry by adding a line here; the admin and the site pick it up (also add it to
  * radar/mission.yaml's industries if the radar should write angles for it). Never change a slug once its hub is live: it is the page's URL.
@@ -22,7 +25,7 @@ export type HubIndustry = {
 
 export const HUB_BASE = "/ai-automation";
 
-/** In the same order as the industry pages (Blake, 15 Dec 2026): professional firms first, then healthcare, logistics and ecommerce, construction and home services, then the rest. */
+/** In the same order as the industry pages (Blake, 15 Dec 2026): professional firms first, then healthcare, logistics, construction and home services, then the rest. */
 export const HUB_INDUSTRIES: HubIndustry[] = [
   { slug: "accounting-firms", name: "Accounting", audience: "accounting firms", business: "accounting firm" },
   { slug: "tax-firms", name: "Tax", audience: "tax firms", business: "tax firm" },
@@ -31,12 +34,10 @@ export const HUB_INDUSTRIES: HubIndustry[] = [
   { slug: "insurance-agencies", name: "Insurance", audience: "insurance agencies", business: "insurance agency" },
   { slug: "healthcare-practices", name: "Healthcare", audience: "healthcare practices", business: "healthcare practice" },
   { slug: "logistics-companies", name: "Logistics", audience: "logistics companies", business: "logistics company" },
-  { slug: "ecommerce-brands", name: "Ecommerce", audience: "ecommerce brands", business: "ecommerce brand" },
   { slug: "construction-companies", name: "Construction", audience: "construction companies", business: "construction company" },
   { slug: "home-services", name: "Home Services", audience: "home service businesses", business: "home service business" },
   { slug: "coaching-businesses", name: "Coaching", audience: "coaching businesses", business: "coaching business" },
   { slug: "info-product-businesses", name: "Info Products", audience: "info product businesses", business: "info product business" },
-  { slug: "saas-companies", name: "SaaS", audience: "SaaS companies", business: "SaaS company" },
 ];
 
 export function hubIndustry(slug: string): HubIndustry | undefined {

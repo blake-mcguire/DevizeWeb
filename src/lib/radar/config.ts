@@ -84,8 +84,8 @@ export function parseSources(text: string): { sources: Source[]; problems: strin
 /** The industry hubs (src/lib/hubs/industries.ts), so each angle maps to a hub. */
 export const DEFAULT_INDUSTRIES = [
   "Accounting firms", "Tax firms", "Audit firms", "Insurance agencies", "Healthcare practices (dental, medical, therapy)",
-  "Logistics companies", "Home service businesses (HVAC, plumbing, electrical, roofing)", "Construction companies", "Ecommerce brands",
-  "Coaching businesses", "Info product businesses (courses, memberships)", "SaaS companies", "Law firms",
+  "Logistics companies", "Home service businesses (HVAC, plumbing, electrical, roofing)", "Construction companies",
+  "Coaching businesses", "Info product businesses (courses, memberships)", "Law firms",
 ];
 
 /** Used when mission.yaml has no frontier section. */

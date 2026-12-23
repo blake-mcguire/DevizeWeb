@@ -15,7 +15,7 @@ import { absoluteUrl, RESOURCES, SERIES, SITE } from "@/lib/site";
 
 type Props = { params: Promise<{ industry: string }> };
 
-/** Live hubs in production; all 13 under `next dev`. Any other slug is a 404. */
+/** Live hubs in production; every hub under `next dev`. Any other slug is a 404. */
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -97,7 +97,7 @@ export default async function HubPage({ params }: Props) {
       {/* Blake, 15 Dec 2026: the blog and FAQ at the top, and the trade pages that share this hub. */}
       <IndustryNav hub={industry} current="blog" />
 
-      <section className="bg-white">
+      <section className="bg-paper">
         <Container className="pb-10 pt-12 md:pb-14 md:pt-16">
           <Eyebrow>
             <Link href={RESOURCES.path} className="hover:underline">
@@ -114,7 +114,7 @@ export default async function HubPage({ params }: Props) {
 
       <RoadmapCta hub={industry} business={info.business} variant="band" />
 
-      <section aria-labelledby="ideas" className="bg-white">
+      <section aria-labelledby="ideas" className="bg-paper">
         <Container className="py-14 md:py-20">
           <h2 id="ideas" className="font-[family-name:var(--font-display)] text-[2rem] leading-tight text-[var(--color-ink)] md:text-[2.5rem]">
             Automation ideas for {info.audience}
@@ -149,7 +149,7 @@ export default async function HubPage({ params }: Props) {
       </section>
 
       {hub.posts.length > 0 && (
-        <section aria-labelledby="articles" className="bg-white">
+        <section aria-labelledby="articles" className="bg-paper">
           <Container className="pb-14 md:pb-20">
             <h2 id="articles" className="font-[family-name:var(--font-display)] text-[1.75rem] leading-tight text-[var(--color-ink)] md:text-[2.25rem]">
               Articles for {info.audience}
@@ -169,7 +169,7 @@ export default async function HubPage({ params }: Props) {
       )}
 
       {showsFaq(hub) && (
-        <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-28 bg-white">
+        <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-28 bg-paper">
           <Container className="pb-14 md:pb-20">
             {/* The questions and answers are Blake's (hub.md, written in /admin/hubs). Only the heading is ours. */}
             <h2 id="faq-heading" className="font-[family-name:var(--font-display)] text-[1.75rem] leading-tight text-[var(--color-ink)] md:text-[2.25rem]">
@@ -210,7 +210,7 @@ export default async function HubPage({ params }: Props) {
       <RoadmapCta hub={industry} business={info.business} variant="panel" />
 
       {others.length > 0 && (
-        <section aria-label="Other industries" className="bg-white">
+        <section aria-label="Other industries" className="bg-paper">
           <Container className="py-12">
             <p className="text-sm font-bold uppercase tracking-[0.08em] text-[var(--color-ink-muted)]">AI automation for other industries</p>
             <ul className="mt-4 flex flex-wrap gap-3">

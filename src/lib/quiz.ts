@@ -322,10 +322,14 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     // 14 Dec 2026 (Blake): the industry hubs' industries joined the trades, so the question
     // asks about any business, not only service businesses. 15 Dec 2026 (Blake: the
     // white-collar professions are "higher impact than any of the home service business"):
-    // grouped professional services, healthcare, logistics and ecommerce, construction and the
-    // trades, the rest. Leads store the label, not
+    // grouped professional services, healthcare, logistics, construction and the
+    // trades, the rest. 17 Dec 2026 (Blake: "remove ecommerce companies, I would like to keep a service based focus"): the
+    // ecommerce option came off; a lead that already gave it keeps its words. 17 Dec 2026 (Blake: "remove Saas, They tend to be relatively advanced"):
+    // the SaaS option came off the same way. Leads store the label, not
     // the position, so the order can change. TRADE_BY_HUB below maps each hub to its options.
-    question: "What kind of business do you run?",
+    // 17 Dec 2026 (Blake, "Yes, put it back", after asking to "keep a service based focus"): the question and the
+    // catch-all say "service business" again, as on the live site.
+    question: "What kind of service business do you run?",
     options: [
       { label: "Accounting firm" },
       { label: "Tax firm" },
@@ -337,15 +341,13 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       { label: "Veterinary clinic" },
       { label: "Another healthcare practice" },
       { label: "Logistics company" },
-      { label: "Ecommerce brand" },
       { label: "Construction company" },
       { label: "HVAC" },
       { label: "Plumbing" },
       { label: "Electrical or another trade" },
       { label: "Coaching business" },
       { label: "Info product business" },
-      { label: "SaaS company" },
-      { label: "Another kind of business" },
+      { label: "Another service business" },
     ],
   },
   {
@@ -532,10 +534,8 @@ export const TRADE_BY_HUB: Record<string, string[]> = {
   "logistics-companies": ["Logistics company"],
   "home-services": ["HVAC", "Plumbing", "Electrical or another trade"],
   "construction-companies": ["Construction company"],
-  "ecommerce-brands": ["Ecommerce brand"],
   "coaching-businesses": ["Coaching business"],
   "info-product-businesses": ["Info product business"],
-  "saas-companies": ["SaaS company"],
   "law-firms": ["Law firm"],
 };
 

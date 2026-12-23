@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { SPRINT_PATH } from "@/components/header-cta";
 import Logo from "@/components/logo";
+import { NotOnPath } from "@/components/not-on-path";
 import { getPosts } from "@/lib/blog/posts";
 import { getHubs } from "@/lib/hubs/content";
 import { INDUSTRIES } from "@/lib/industries";
@@ -39,7 +41,7 @@ function footerNav() {
         // 1 Dec 2026 (Blake): the Sample Audit (the Google listing and map audit) is unlisted: live at
         // /sample-audit for anyone sent there, but linked from nowhere on the site and out of the
         // sitemap, like the /services/ pages. It sells a different thing from the rest of the site.
-        { href: "/#contact", label: OFFER.cta },
+        { href: OFFER.href, label: OFFER.cta },
       ],
     },
     {
@@ -62,7 +64,7 @@ function footerNav() {
 export default function SiteFooter() {
   return (
     <footer className="on-navy relative z-10 bg-[var(--color-navy)] print:hidden">
-      <div className="mx-auto grid w-full max-w-[76rem] grid-cols-1 gap-10 px-5 py-16 sm:grid-cols-2 md:px-6 lg:grid-cols-[1.35fr_1.25fr_1fr_0.8fr_1fr]">
+      <div className="mx-auto grid w-full max-w-[76rem] grid-cols-1 gap-10 px-5 py-16 sm:grid-cols-2 md:px-6 lg:grid-cols-[1.35fr_1.25fr_1fr_0.8fr] lg:[&:has(>:nth-child(5))]:grid-cols-[1.35fr_1.25fr_1fr_0.8fr_1fr]">
         <div className="max-w-xs sm:col-span-2 lg:col-span-1">
           <Link href="/" aria-label="Devize home" className="inline-block">
             <Logo onDark className="h-10 w-auto" />
@@ -86,25 +88,47 @@ export default function SiteFooter() {
           </address>
         </div>
 
-        {footerNav().map((col) => (
+        {footerNav().map((col) => {
+          const box = (
           <div key={col.heading}>
             <h2 className="mb-4 text-[1.0625rem] font-extrabold tracking-[-0.02em] text-white">
               {col.heading}
             </h2>
             <ul className="space-y-2">
-              {col.links.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-[0.9375rem] leading-snug text-white/85 transition-colors hover:text-white hover:underline hover:underline-offset-4"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+              {col.links.map((link) => {
+                const item = (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-[0.9375rem] leading-snug text-white/85 transition-colors hover:text-white hover:underline hover:underline-offset-4"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                );
+                // 17 Dec 2026 (final review): on the Sprint page its own link only jumped back to the top, past the booking
+                // box right above the footer.
+                return link.href === OFFER.href ? (
+                  <NotOnPath key={link.href} path={SPRINT_PATH}>
+                    {item}
+                  </NotOnPath>
+                ) : (
+                  item
+                );
+              })}
             </ul>
           </div>
-        ))}
+          );
+          // 17 Dec 2026 (blind review of the Sprint page, at Blake's word): the industry links leave that page, whose
+          // one job is the booking. Every other column stays.
+          return col.heading === "Industries" ? (
+            <NotOnPath key={col.heading} path={SPRINT_PATH}>
+              {box}
+            </NotOnPath>
+          ) : (
+            box
+          );
+        })}
       </div>
 
       <div className="border-t border-white/15">

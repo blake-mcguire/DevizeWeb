@@ -90,7 +90,7 @@ function AuthorBox() {
   );
 }
 
-/** The roadmap quiz, started on the post's first industry when it has one (as the hub boxes do). */
+/** The quiz (AI Readiness Assessment), started on the post's first industry when it has one (as the hub boxes do). */
 function quizHref(industries: string[]): string {
   const industry = industries.find((slug) => hubIndustry(slug));
   return industry ? `${QUIZ.href}?industry=${industry}` : QUIZ.href;
@@ -118,7 +118,7 @@ export function PostArticle({
 
   return (
     <article>
-      <header className="bg-white">
+      <header className="bg-paper">
         <Container className="pb-8 pt-8 md:pb-10 md:pt-12">
           <nav aria-label="Breadcrumb" className="no-print text-[0.9375rem] text-[var(--color-ink-muted)]">
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">

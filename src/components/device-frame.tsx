@@ -13,7 +13,7 @@ export function SampleDevices({ className, caption = true }: { className?: strin
       <div className="relative pr-[9%]">
         <div className="px-[4.5%]">
           <div className="rounded-t-[0.9rem] bg-[#1A1236] p-[1.8%] shadow-[0_30px_60px_-30px_rgba(18,7,57,0.55)]">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-[0.25rem] bg-white">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[0.25rem] bg-paper">
               <Image
                 src="/img/sample-laptop.jpg"
                 alt="A sample on a laptop: a map of searches around an invented business, with the invented competitors that came up instead."
@@ -28,7 +28,7 @@ export function SampleDevices({ className, caption = true }: { className?: strin
           <span className="absolute left-1/2 top-0 h-1.5 w-[16%] -translate-x-1/2 rounded-b-md bg-[#8F88A8]" />
         </div>
         <div className="absolute bottom-0 right-0 w-[23%] rounded-[1.1rem] bg-[#1A1236] p-[0.35rem] shadow-[0_24px_40px_-18px_rgba(18,7,57,0.6)] md:rounded-[1.5rem] md:p-2">
-          <div className="relative aspect-[9/19] overflow-hidden rounded-[0.8rem] bg-white md:rounded-[1.05rem]">
+          <div className="relative aspect-[9/19] overflow-hidden rounded-[0.8rem] bg-paper md:rounded-[1.05rem]">
             <Image
               src="/img/sample-phone.jpg"
               alt="The same sample on a phone."

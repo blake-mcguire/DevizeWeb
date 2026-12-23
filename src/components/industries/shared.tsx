@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CaseStudies } from "@/components/case-studies";
+import { JobFlow } from "@/components/industries/job-flow";
 import { ArrowLink, Eyebrow, GetInTouch, H2, Section } from "@/components/page-parts";
 import { industryBySlug } from "@/lib/industries";
 import { QUIZ } from "@/lib/offer-copy";
@@ -16,7 +17,7 @@ import { QUIZ } from "@/lib/offer-copy";
  */
 
 /**
- * The panel's link on a trade page's hero. 1 Dec 2026: the roadmap, the page's one main ask (it
+ * The panel's link on a trade page's hero. 1 Dec 2026: the quiz (now the AI Readiness Assessment), the page's one main ask (it
  * was the call, which sent the reader off to the home page). The call stays at the bottom.
  */
 export function TradeArrow() {
@@ -57,7 +58,8 @@ export function TradeClose({ slug }: { slug: string }) {
  * Where a typical job gets stuck in this kind of business, and what AI can take on at each
  * step (30 Nov 2026 repositioning). It sits right under each trade page's hero. The steps
  * are our own reasoning about a typical shop, so the page says so, and they describe what
- * AI can do at a step, not work we've delivered.
+ * AI can do at a step, not work we've delivered. Since 17 Dec 2026 the steps are a flow chart
+ * (src/components/industries/job-flow.tsx), each with its automation potential.
  */
 export function WorkflowMap({ slug, noun }: { slug: string; noun: string }) {
   const industry = industryBySlug(slug);
@@ -75,24 +77,8 @@ export function WorkflowMap({ slug, noun }: { slug: string; noun: string }) {
           {`No two businesses are the same, but most share the same kinds of work. Here's how a job usually moves through ${noun}, where it tends to get stuck, and what AI can take on at each step: a cost cut, revenue that stops slipping away, or hours back. Yours gets drawn from your own P&L and systems before we build anything.`}
         </p>
       </div>
-      <ol className="mt-12 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
-        {industry.workflow.map((step, i) => (
-          <li key={step.step} className="grid grid-cols-1 gap-x-10 gap-y-3 py-7 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)]">
-            <h3 className="flex items-baseline gap-3 text-[1.25rem] font-extrabold leading-snug tracking-[-0.025em] text-[var(--color-ink)]">
-              <span className="brand-text-gradient font-[family-name:var(--font-display)] text-[2rem] leading-none">{i + 1}</span>
-              {step.step}
-            </h3>
-            <p className="leading-relaxed text-[var(--color-ink-soft)]">
-              <span className="block text-sm font-bold text-[var(--color-ink)]">Where it gets stuck</span>
-              {step.stuck}
-            </p>
-            <p className="leading-relaxed text-[var(--color-ink-soft)]">
-              <span className="block text-sm font-bold text-[var(--color-brand)]">What AI can take on</span>
-              {step.ai}
-            </p>
-          </li>
-        ))}
-      </ol>
+      {/* 17 Dec 2026 (Blake): the steps as a flow chart, each box opening its description and automation potential. */}
+      <JobFlow steps={industry.workflow} className="mt-10" />
       {industry.workflowNote && <p className="mt-6 max-w-3xl text-sm leading-relaxed text-[var(--color-ink-soft)]">{industry.workflowNote}</p>}
       {/* Copy pass 30 Nov 2026 (DRAFT, for Blake): the reader who has just seen the typical map can find their own step. */}
       <ArrowLink href={QUIZ.href} className="mt-10">

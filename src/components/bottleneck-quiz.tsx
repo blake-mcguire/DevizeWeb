@@ -77,9 +77,9 @@ const LINK = "font-bold text-[var(--color-brand)] underline decoration-[var(--co
 const PRIMARY =
   "inline-flex h-14 items-center justify-center rounded-full bg-[var(--color-panel)] px-8 text-[1.0625rem] font-bold tracking-[-0.01em] text-white transition-[transform,background-color] duration-200 hover:-translate-y-[1px] hover:bg-[#4A17A3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] focus-visible:ring-offset-2 disabled:opacity-60";
 const SECONDARY =
-  "inline-flex h-14 items-center justify-center rounded-full border-2 border-[var(--color-border)] bg-white px-8 text-[1.0625rem] font-bold text-[var(--color-ink)] transition-colors hover:border-[var(--color-brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] focus-visible:ring-offset-2";
+  "inline-flex h-14 items-center justify-center rounded-full border-2 border-[var(--color-border)] bg-paper px-8 text-[1.0625rem] font-bold text-[var(--color-ink)] transition-colors hover:border-[var(--color-brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] focus-visible:ring-offset-2";
 const INPUT =
-  "mt-1.5 block w-full rounded-lg border-2 border-[var(--color-border)] bg-white px-4 py-3 text-[1.0625rem] text-[var(--color-ink)] focus:border-[var(--color-brand)] focus:outline-none";
+  "mt-1.5 block w-full rounded-lg border-2 border-[var(--color-border)] bg-paper px-4 py-3 text-[1.0625rem] text-[var(--color-ink)] focus:border-[var(--color-brand)] focus:outline-none";
 const HEADING = "mt-8 text-[1.625rem] font-extrabold leading-snug tracking-[-0.025em] text-[var(--color-ink)] outline-none md:text-[2rem]";
 
 function Choice({ label, selected, onClick }: { label: string; selected?: boolean; onClick: () => void }) {
@@ -89,7 +89,7 @@ function Choice({ label, selected, onClick }: { label: string; selected?: boolea
       onClick={onClick}
       aria-pressed={selected}
       className={cn(
-        "flex w-full items-center justify-between gap-4 rounded-lg border-2 bg-white px-5 py-4 text-left text-[1.0625rem] font-bold text-[var(--color-ink)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] focus-visible:ring-offset-2",
+        "flex w-full items-center justify-between gap-4 rounded-lg border-2 bg-paper px-5 py-4 text-left text-[1.0625rem] font-bold text-[var(--color-ink)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] focus-visible:ring-offset-2",
         selected ? "border-[var(--color-brand)]" : "border-[var(--color-border)] hover:border-[var(--color-brand)]"
       )}
     >
@@ -103,7 +103,7 @@ function Choice({ label, selected, onClick }: { label: string; selected?: boolea
 
 function Card({ step, title, children, dark }: { step: string; title: string; children: ReactNode; dark?: boolean }) {
   return (
-    <div className={cn("rounded-lg p-6", dark ? "bg-[var(--color-panel)] text-white" : "border border-[var(--color-border)] bg-white")}>
+    <div className={cn("rounded-lg p-6", dark ? "bg-[var(--color-panel)] text-white" : "border border-[var(--color-border)] bg-paper")}>
       <p className={cn("text-sm font-bold uppercase tracking-[0.08em]", dark ? "text-white/75" : "text-[var(--color-ink-muted)]")}>
         {step} · {title}
       </p>
@@ -158,7 +158,7 @@ function BookingStep({ leadId, email, fit }: { leadId: string | null; email: str
   let booking: ReactNode;
   if (slot) {
     booking = (
-      <p className="mt-6 rounded-lg border-l-4 border-[var(--color-brand)] bg-white p-5 leading-relaxed text-[var(--color-ink)]">
+      <p className="mt-6 rounded-lg border-l-4 border-[var(--color-brand)] bg-paper p-5 leading-relaxed text-[var(--color-ink)]">
         <span className="font-bold">Got it: {slot.charAt(0).toLowerCase() + slot.slice(1)}.</span>{" "}
         {`Blake will call the number you gave us then to set a time, and send the calendar invite to ${email}.`}
       </p>
@@ -177,7 +177,7 @@ function BookingStep({ leadId, email, fit }: { leadId: string | null; email: str
                 type="button"
                 disabled={saving || !leadId}
                 onClick={() => choose(choice)}
-                className="w-full rounded-lg border-2 border-[var(--color-border)] bg-white px-5 py-4 text-left font-bold text-[var(--color-ink)] transition-colors hover:border-[var(--color-brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] focus-visible:ring-offset-2 disabled:opacity-60"
+                className="w-full rounded-lg border-2 border-[var(--color-border)] bg-paper px-5 py-4 text-left font-bold text-[var(--color-ink)] transition-colors hover:border-[var(--color-brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] focus-visible:ring-offset-2 disabled:opacity-60"
               >
                 {choice}
               </button>
@@ -194,7 +194,7 @@ function BookingStep({ leadId, email, fit }: { leadId: string | null; email: str
   }
 
   return (
-    <div id="book" className="mt-10 scroll-mt-28 rounded-2xl bg-white p-6 md:p-8">
+    <div id="book" className="mt-10 scroll-mt-28 rounded-2xl bg-paper p-6 md:p-8">
       <h3 className="text-[1.5rem] font-extrabold tracking-[-0.025em] text-[var(--color-ink)]">Book your free {OFFER.name}</h3>
       <p className="mt-3 max-w-2xl leading-relaxed text-[var(--color-ink-soft)]">{intro}</p>
       {booking}
@@ -346,7 +346,7 @@ export function BottleneckQuiz() {
 
         {/* Bold pass 30 Nov 2026 (DRAFT, for Blake): the result's headings are rewritten from here
             down; the three card titles ("What we'd map" and so on) are locked and unchanged. */}
-        <div className="mt-8 rounded-lg border-l-4 border-[var(--color-brand)] bg-white p-5 md:p-6">
+        <div className="mt-8 rounded-lg border-l-4 border-[var(--color-brand)] bg-paper p-5 md:p-6">
           <p className="font-bold text-[var(--color-ink)]">What it&apos;s costing you</p>
           <p className="mt-1.5 leading-relaxed text-[var(--color-ink-soft)]">{c.cost}</p>
           <p className="mt-4 font-bold text-[var(--color-ink)]">What fixing it gets you</p>
@@ -358,7 +358,7 @@ export function BottleneckQuiz() {
           {/* Three fixes since the 30 Nov copy pass: "Do it yourself" takes the full row, the other two share the next. */}
           <ul className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
             {USUAL_FIXES.items.map((item) => (
-              <li key={item.title} className="rounded-lg border border-[var(--color-border)] bg-white p-5 md:first:col-span-2">
+              <li key={item.title} className="rounded-lg border border-[var(--color-border)] bg-paper p-5 md:first:col-span-2">
                 <p className="font-bold text-[var(--color-ink)]">{item.title}</p>
                 <p className="mt-1.5 text-[0.95rem] leading-relaxed text-[var(--color-ink-soft)]">{item.body}</p>
               </li>
@@ -384,12 +384,14 @@ export function BottleneckQuiz() {
 
         <div className="mt-10 border-y border-[var(--color-border)] py-7">
           <p className="font-bold text-[var(--color-ink)]">The order we&apos;d go in</p>
+          {/* 17 Dec 2026, at Blake's word ("Yes, reword it"): no "read-only access". Documents first, then your
+              admin lets us into just the systems the fix needs, as in the Sprint's "Safe, limited access." DRAFT: for Blake. */}
           <ol className="mt-3 space-y-2 text-[var(--color-ink-soft)]">
             <li>
-              <span className="font-bold text-[var(--color-ink)]">1.</span> {"A look at your P&L and systems, with read-only access, to confirm where the costs and the leaks really are."}
+              <span className="font-bold text-[var(--color-ink)]">1.</span> {"A look at the documents one person on your team sends, like your profit and loss report and vendor bills, to confirm where the costs and the leaks really are."}
             </li>
             <li>
-              <span className="font-bold text-[var(--color-ink)]">2.</span> {`Fix ${c.name.toLowerCase()}, with a before number and a target.`}
+              <span className="font-bold text-[var(--color-ink)]">2.</span> {`Fix ${c.name.toLowerCase()}, with a before number and a target. Your admin lets us into just the systems the fix needs, and can remove us at any time.`}
             </li>
             {nextUp && (
               <li>
@@ -426,7 +428,7 @@ export function BottleneckQuiz() {
           </button>
         )}
       </div>
-      <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-white" role="progressbar" aria-valuemin={0} aria-valuemax={screens.length} aria-valuenow={at} aria-label="Progress">
+      <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-paper" role="progressbar" aria-valuemin={0} aria-valuemax={screens.length} aria-valuenow={at} aria-label="Progress">
         <div className="h-full rounded-full bg-[var(--color-brand)] transition-[width] duration-300" style={{ width: `${(Math.min(at, screens.length) / Math.max(screens.length, 16)) * 100}%` }} />
       </div>
     </>

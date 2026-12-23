@@ -40,11 +40,12 @@ function store() {
   return new RecordingStore(mkdtempSync(path.join(os.tmpdir(), "hubs-")));
 }
 
-test("the 13 industries Blake listed, each with a unique slug and a name for the roadmap button", () => {
-  assert.equal(HUB_INDUSTRIES.length, 13);
-  assert.equal(new Set(HUB_INDUSTRIES.map((i) => i.slug)).size, 13);
+test("the 11 industries Blake listed, each with a unique slug and a name for the roadmap button", () => {
+  // 17 Dec 2026 (Blake): ecommerce came off, for a service focus, then SaaS ("They tend to be relatively advanced").
+  assert.equal(HUB_INDUSTRIES.length, 11);
+  assert.equal(new Set(HUB_INDUSTRIES.map((i) => i.slug)).size, 11);
   for (const i of HUB_INDUSTRIES) assert.match(i.business, /^[A-Za-z ]+$/, i.slug);
-  for (const name of ["Accounting", "Tax", "Audit", "Insurance", "Healthcare", "Logistics", "Home Services", "Construction", "Ecommerce", "Coaching", "Info Products", "SaaS", "Law"]) {
+  for (const name of ["Accounting", "Tax", "Audit", "Insurance", "Healthcare", "Logistics", "Home Services", "Construction", "Coaching", "Info Products", "Law"]) {
     assert.ok(HUB_INDUSTRIES.some((i) => i.name === name), name);
   }
 });
@@ -208,7 +209,7 @@ test("the public pages show live hubs and public ideas only (outside next dev)",
     process.env.NODE_ENV = "development";
     try {
       const dev = getHubs();
-      assert.equal(dev.length, 13);
+      assert.equal(dev.length, HUB_INDUSTRIES.length);
       assert.deepEqual(dev.filter((h) => h.written).map((h) => h.industry).sort(), ["law-firms", "tax-firms"]);
       assert.equal(dev.find((h) => h.industry === "audit-firms").meta.draft, true, "an unwritten hub is a draft");
       assert.equal(dev.find((h) => h.industry === "law-firms").ideas.length, 2);
@@ -222,9 +223,9 @@ test("the public pages show live hubs and public ideas only (outside next dev)",
   }
 });
 
-test("the professional firms list first, then healthcare, logistics and ecommerce, construction and home services (Blake, 15 Dec 2026)", () => {
+test("the professional firms list first, then healthcare, logistics, construction and home services (Blake, 15 Dec 2026)", () => {
   assert.deepEqual(INDUSTRIES.slice(0, 5).map((i) => i.slug), ["accounting-firms", "tax-firms", "audit-firms", "law-firms", "insurance-agencies"]);
   const groups = INDUSTRIES.map((i) => i.group);
-  assert.deepEqual([...new Set(groups)], ["professional", "healthcare", "commerce", "home"], "each group is listed in one run, in order");
+  assert.deepEqual([...new Set(groups)], ["professional", "healthcare", "logistics", "home"], "each group is listed in one run, in order");
   assert.deepEqual(HUB_INDUSTRIES.slice(0, 5).map((i) => i.slug), ["accounting-firms", "tax-firms", "audit-firms", "law-firms", "insurance-agencies"]);
 });

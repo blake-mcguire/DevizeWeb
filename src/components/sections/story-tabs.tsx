@@ -56,7 +56,7 @@ export function StoryTabs({ items, helpLabel }: { items: readonly Story[]; helpL
                 "inline-flex min-h-11 items-center rounded-full border px-4 text-[0.9375rem] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand)]",
                 selected
                   ? "border-[var(--color-brand)] bg-[var(--color-brand)] text-white"
-                  : "border-[var(--color-border)] bg-white text-[var(--color-ink)] hover:border-[var(--color-brand)] hover:text-[var(--color-brand)]",
+                  : "border-[var(--color-border)] bg-paper text-[var(--color-ink)] hover:border-[var(--color-brand)] hover:text-[var(--color-brand)]",
               )}
             >
               {item.label}
@@ -75,7 +75,7 @@ export function StoryTabs({ items, helpLabel }: { items: readonly Story[]; helpL
               id={`story-${item.id}`}
               aria-labelledby={`story-tab-${item.id}`}
               className={cn(
-                "grid grid-cols-1 overflow-hidden rounded-lg border border-[var(--color-border)] bg-white lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:[grid-area:1/1]",
+                "grid grid-cols-1 overflow-hidden rounded-lg border border-[var(--color-border)] bg-paper lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:[grid-area:1/1]",
                 !selected && "hidden lg:invisible lg:grid",
               )}
             >

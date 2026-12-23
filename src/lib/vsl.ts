@@ -47,9 +47,10 @@ export function vslFor(trade: "dental" | "hvac"): Vsl {
 /**
  * The video on the AI Profit Sprint page, between the goal and the button. The same rules as
  * above: while `src` is null, local and preview builds show a labelled empty frame and production
- * leaves the space out.
+ * leaves the space out. Held to 16:9: the Sprint hero sizes the video's box to the height left in the
+ * window at 16:9, so an upright video there would spill over the headline and the button.
  */
-export const SPRINT_VSL: Vsl = {
+export const SPRINT_VSL: Vsl & { aspect: "16/9" } = {
   src: null,
   kind: "file",
   poster: null,

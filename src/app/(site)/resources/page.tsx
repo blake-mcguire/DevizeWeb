@@ -17,7 +17,7 @@ import { RESOURCES, SERIES, SITE, absoluteUrl } from "@/lib/site";
 /**
  * Resources (Blake, 15 Dec 2026): in place of the "AI Automation" menu and the /blog list. The
  * newest post's headline first, then every post with a filter by industry and a sort, then the
- * industry guides (the hubs), then the roadmap quiz. Everything is read when the site is built;
+ * industry guides (the hubs), then the quiz (AI Readiness Assessment). Everything is read when the site is built;
  * drafts and draft hubs show under `next dev` only.
  */
 
@@ -74,7 +74,7 @@ export default function ResourcesPage() {
 
   return (
     <>
-      <section className="bg-white">
+      <section className="bg-paper">
         <Container className="pb-10 pt-12 md:pb-14 md:pt-16">
           <Eyebrow>{RESOURCES.name}</Eyebrow>
           <h1 className="mt-3 max-w-4xl font-[family-name:var(--font-display)] text-[2.75rem] leading-[1.05] text-[var(--color-ink)] md:text-[4.25rem] md:leading-[1.03]">
@@ -108,7 +108,7 @@ export default function ResourcesPage() {
         </section>
       )}
 
-      <section id="posts" aria-label="Every post" className="bg-white">
+      <section id="posts" aria-label="Every post" className="bg-paper">
         <Container className="py-14 md:py-20">
           <h2 className="font-[family-name:var(--font-display)] text-[1.75rem] leading-tight text-[var(--color-ink)] md:text-[2.25rem]">Browse by industry</h2>
           <div className="mt-8">
@@ -154,11 +154,11 @@ export default function ResourcesPage() {
         </section>
       )}
 
-      <section aria-label={QUIZ.short} className="bg-white">
+      <section aria-label={QUIZ.short} className="bg-paper">
         <Container className="py-16 md:py-24">
           <div className="on-navy flex flex-col gap-6 bg-[var(--color-panel)] px-6 py-8 md:flex-row md:items-center md:justify-between md:gap-12 md:px-10 md:py-10">
             <p className="max-w-3xl font-[family-name:var(--font-display)] text-[1.75rem] leading-tight text-white md:text-[2.25rem]">
-              Want to see where AI fits in your business? Get your Personalized AI Roadmap, free.
+              Want to see where AI fits in your business? Get your AI Readiness Assessment, free.
             </p>
             <Button href={QUIZ.href} variant="white" className="shrink-0 self-start md:self-auto">
               {QUIZ.short}

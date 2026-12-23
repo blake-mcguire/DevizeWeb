@@ -16,7 +16,7 @@ import type { ServiceSampleKind } from "@/lib/services";
 
 function Frame({ title, children, className }: { title: string; children: ReactNode; className?: string }) {
   return (
-    <figure className={cn("min-w-0 rounded-lg border border-[var(--color-border)] bg-white p-5 text-[var(--color-ink)] md:p-7", className)}>
+    <figure className={cn("min-w-0 rounded-lg border border-[var(--color-border)] bg-paper p-5 text-[var(--color-ink)] md:p-7", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-[1.0625rem] font-extrabold leading-snug tracking-[-0.02em] text-[var(--color-ink)]">{title}</p>
         <SampleTag />
@@ -124,7 +124,7 @@ function AdPhones() {
       <ul className="flex flex-wrap justify-center gap-5 md:gap-10">
         {ADS_SHOWN.map((ad) => (
           <li key={ad.head} className="w-full max-w-[19rem] rounded-[1.75rem] bg-[#1A1236] p-2.5">
-            <div className="overflow-hidden rounded-[1.25rem] bg-white">
+            <div className="overflow-hidden rounded-[1.25rem] bg-paper">
               <div className="flex items-center gap-2.5 px-3.5 pt-3.5">
                 <span aria-hidden="true" className="h-9 w-9 shrink-0 rounded-full bg-[var(--color-surface-raised)]" />
                 <p className="min-w-0 text-[0.8125rem] font-bold leading-tight text-[#150b3a]">

@@ -58,7 +58,7 @@ const HOW = [
 export default function AboutPage() {
   return (
     <>
-      <section className="bg-white">
+      <section className="bg-paper">
         <Container className="pb-10 pt-12 md:pb-14 md:pt-16">
           <Eyebrow>About</Eyebrow>
           {/* Copy pass 30 Nov 2026 (DRAFT, for Blake): not "team", which the PEOPLE note in
@@ -95,7 +95,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-white">
+      <section className="bg-paper">
         <Container className="py-16 md:py-24">
           <div className="max-w-3xl">
             <Eyebrow>How we work with you</Eyebrow>

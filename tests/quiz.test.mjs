@@ -312,7 +312,7 @@ test("the call-time text says who to call and when, and where the invite goes", 
 
 test("every industry hub maps to options on the first question, and the catch-all stays last", () => {
   const labels = question("trade").options.map((o) => o.label);
-  assert.equal(labels.at(-1), "Another kind of business");
+  assert.equal(labels.at(-1), "Another service business");
   assert.equal(new Set(labels).size, labels.length);
   assert.deepEqual(Object.keys(TRADE_BY_HUB).sort(), HUB_INDUSTRIES.map((i) => i.slug).sort());
   for (const [hub, want] of Object.entries(TRADE_BY_HUB)) {

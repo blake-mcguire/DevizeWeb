@@ -102,7 +102,7 @@ export default async function ServicePageRoute({ params }: Props) {
               <p className="mb-3 text-[0.9375rem] font-bold leading-snug text-[var(--color-lilac)]">{page.constraint}</p>
               <p className="text-[1.375rem] font-extrabold leading-snug tracking-[-0.025em] text-white [text-wrap:balance] md:text-[1.75rem]">{page.pitchHead}</p>
               <p className="mt-4 leading-relaxed text-white/90">{page.pitch}</p>
-              <ArrowLink href="/#contact" tone="light" className="mt-7">
+              <ArrowLink href={OFFER.href} tone="light" className="mt-7">
                 {OFFER.cta}
               </ArrowLink>
             </div>

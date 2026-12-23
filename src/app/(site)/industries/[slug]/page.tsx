@@ -5,7 +5,6 @@ import AccountingPage from "@/components/industries/accounting";
 import AuditPage from "@/components/industries/audit";
 import ConstructionPage from "@/components/industries/construction";
 import DentalPage from "@/components/industries/dental";
-import EcommercePage from "@/components/industries/ecommerce";
 import HvacPage from "@/components/industries/hvac";
 import InsurancePage from "@/components/industries/insurance";
 import LawPage from "@/components/industries/law";
@@ -48,7 +47,6 @@ const PAGES: Record<string, ComponentType> = {
   "audit-firms": AuditPage,
   "insurance-agencies": InsurancePage,
   "logistics-companies": LogisticsPage,
-  "ecommerce-brands": EcommercePage,
   "construction-companies": ConstructionPage,
   hvac: HvacPage,
   "dental-clinics": DentalPage,

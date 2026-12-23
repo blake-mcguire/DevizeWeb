@@ -70,7 +70,7 @@ function HubLinks({ industries }: { industries: string[] }) {
   const hubs = getHubs().filter((h) => industries.includes(h.industry));
   if (!hubs.length) return null;
   return (
-    <aside aria-label="More for your industry" className="no-print bg-white">
+    <aside aria-label="More for your industry" className="no-print bg-paper">
       <Container className="pb-14">
         <div className="max-w-3xl border-t border-[var(--color-border)] pt-8">
           <p className="text-sm font-bold uppercase tracking-[0.08em] text-[var(--color-ink-muted)]">More for your industry</p>

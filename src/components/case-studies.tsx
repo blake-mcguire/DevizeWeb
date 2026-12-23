@@ -20,7 +20,7 @@ export function CaseStudies({ industry, tint, className }: { industry?: string; 
       </div>
       <ul className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
         {items.map((cs) => (
-          <li key={cs.id} id={`case-${cs.id}`} className="flex min-w-0 scroll-mt-24 flex-col rounded-2xl border border-[var(--color-border)] bg-white p-6 md:p-8">
+          <li key={cs.id} id={`case-${cs.id}`} className="flex min-w-0 scroll-mt-24 flex-col rounded-2xl border border-[var(--color-border)] bg-paper p-6 md:p-8">
             {!industry && <p className="text-sm font-bold uppercase tracking-[0.08em] text-[var(--color-ink-muted)]">{industryBySlug(cs.industry)?.name ?? cs.industry}</p>}
             <H3 className="mt-2">{cs.client}</H3>
             <p className="mt-3 leading-relaxed text-[var(--color-ink-soft)]">

@@ -8,7 +8,7 @@ import { EMAIL } from "@/lib/offer-copy";
 export const metadata: Metadata = {
   title: "Industries",
   description:
-    "Accounting, tax and audit firms, law firms, insurance agencies, healthcare practices, logistics companies, ecommerce brands, construction companies and home service businesses. A page for each, with how work moves through the business, where it gets stuck and what AI can cut or bring in there.",
+    "Accounting, tax and audit firms, law firms, insurance agencies, healthcare practices, logistics companies, construction companies and home service businesses. A page for each, with how work moves through the business, where it gets stuck and what AI can cut or bring in there.",
   alternates: { canonical: "/industries" },
 };
 
@@ -68,9 +68,10 @@ export default function IndustriesPage() {
 
       {/* Full width with a capped line, so the paragraph starts on the same left edge as the strip under it. */}
       <Section className="py-12 md:py-16">
-        {/* Bold pass 30 Nov 2026 (DRAFT, for Blake): a question the reader answers, then the email. */}
+        {/* Bold pass 30 Nov 2026 (DRAFT, for Blake): a question the reader answers, then the email.
+            17 Dec 2026 (Blake, "Yes, put it back", after asking to "keep a service based focus"): the live site's words again. */}
         <p className="max-w-3xl leading-relaxed text-[var(--color-ink-soft)]">
-          Run a different kind of business? Email{" "}
+          Run a different service business that serves the public? Email{" "}
           <a href={`mailto:${EMAIL}`} className="font-bold text-[var(--color-brand)] underline decoration-[var(--color-brand)]/30 underline-offset-4 hover:decoration-[var(--color-brand)]">
             {EMAIL}
           </a>

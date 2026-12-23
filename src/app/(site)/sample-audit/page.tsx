@@ -29,7 +29,7 @@ function CardHead({ title }: { title: string }) {
 
 function CheckGroup({ group }: { group: (typeof SAMPLE_CHECKS)[number] }) {
   return (
-    <div className="rounded-lg border border-[var(--color-border)] bg-white p-5 md:p-6">
+    <div className="rounded-lg border border-[var(--color-border)] bg-paper p-5 md:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs uppercase tracking-[0.14em] text-[var(--color-ink-muted)] font-medium">
           {group.group} ({group.rows.length})
@@ -71,7 +71,7 @@ export default function SampleAuditPage() {
         title="What an audit looks like."
         subhead="It shows the map, who came up instead, the 21 checks and the fixes in order."
       >
-        <SampleTag className="border-white bg-white px-3 py-1 text-sm" />
+        <SampleTag className="border-paper bg-paper px-3 py-1 text-sm" />
       </PageHero>
 
       <Section className="pb-0 md:pb-0">
@@ -87,7 +87,7 @@ export default function SampleAuditPage() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2 items-start">
-          <figure className="min-w-0 rounded-lg border border-[var(--color-border)] bg-white p-5 md:p-6">
+          <figure className="min-w-0 rounded-lg border border-[var(--color-border)] bg-paper p-5 md:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-sm font-medium text-[var(--color-ink)]">
                 The &ldquo;{SAMPLE.drawnPhrase}&rdquo; searches, one at each of {spotCount} spots
@@ -109,7 +109,7 @@ export default function SampleAuditPage() {
           </figure>
 
           <div className="min-w-0 space-y-6">
-            <div className="rounded-lg border border-[var(--color-border)] bg-white p-5 md:p-6">
+            <div className="rounded-lg border border-[var(--color-border)] bg-paper p-5 md:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-sm font-medium text-[var(--color-ink)]">
                   {searches} searches: {phrases.map((p) => `“${p}”`).join(" and ")}, from {spotCount} spots
@@ -134,7 +134,7 @@ export default function SampleAuditPage() {
               </p>
             </div>
 
-            <div className="rounded-lg border border-[var(--color-border)] bg-white p-5 md:p-6">
+            <div className="rounded-lg border border-[var(--color-border)] bg-paper p-5 md:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-sm font-medium text-[var(--color-ink)]">Who came up instead</p>
                 <SampleTag />
@@ -185,7 +185,7 @@ export default function SampleAuditPage() {
           <H2 className="mt-4">What we&apos;d do first, and what we&apos;d skip.</H2>
         </div>
         <div className="mt-10 grid gap-5 md:grid-cols-2 items-start">
-          <div className="rounded-lg border border-[var(--color-border)] bg-white p-6 md:p-8">
+          <div className="rounded-lg border border-[var(--color-border)] bg-paper p-6 md:p-8">
             <CardHead title="The fixes, in order" />
             <ol className="mt-5 space-y-3 text-[0.95rem] text-[var(--color-ink-soft)] leading-relaxed">
               {SAMPLE_FIXES.map((f, i) => (
@@ -196,7 +196,7 @@ export default function SampleAuditPage() {
               ))}
             </ol>
           </div>
-          <div className="rounded-lg border border-[var(--color-border)] bg-white p-6 md:p-8">
+          <div className="rounded-lg border border-[var(--color-border)] bg-paper p-6 md:p-8">
             <CardHead title="What we'd leave alone" />
             <p className="mt-3 text-sm text-[var(--color-ink-soft)] leading-relaxed">
               You get this part after the audit and one call, in a one-page plan.

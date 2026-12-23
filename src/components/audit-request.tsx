@@ -34,7 +34,7 @@ export function AuditRequest(props: ComponentProps<typeof AuditForm>) {
   const { slotId, footer, className } = props;
   return (
     <div id={slotId} className={cn("scroll-mt-24", className)}>
-      <div className="bg-white p-7 text-left md:p-10">
+      <div className="bg-paper p-7 text-left md:p-10">
         <h3 className="font-[family-name:var(--font-display)] text-2xl text-[var(--color-ink)] font-medium tracking-tight">
           Book your fit call
         </h3>

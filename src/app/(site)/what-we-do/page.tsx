@@ -18,6 +18,7 @@ import {
   QUIZ,
   SITE_DESCRIPTION,
   ADVISORY_FAQ,
+  ADVISORY_FAQ_HEAD,
   OFFER,
   SPRINT_TEASER,
   THESIS_SOURCES,
@@ -36,8 +37,8 @@ const SOURCES: Source[] = [THESIS_SOURCES.ecommerce, THESIS_SOURCES.ecommerce199
 const cite = citer(SOURCES);
 
 /**
- * 15 Dec 2026: questions about AI implementation in general (ADVISORY_FAQ in
- * src/lib/offer-copy.ts); the Sprint's own FAQ is on /ai-profit-sprint. It feeds both the list
+ * 17 Dec 2026 (Blake): the owner's objections, each with the answer that overcomes it (ADVISORY_FAQ
+ * in src/lib/offer-copy.ts); the Sprint's own FAQ is on /ai-profit-sprint. It feeds both the list
  * and the FAQPage JSON-LD.
  */
 const QUESTIONS: { q: string; a: string }[] = ADVISORY_FAQ;
@@ -135,12 +136,9 @@ export default function WhatWeDoPage() {
             <H2 className="mt-3">{SPRINT_TEASER.head}</H2>
             <p className="mt-5 text-lg leading-relaxed text-white/90">{SPRINT_TEASER.body}</p>
             <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">
-              <Button href="/#contact" variant="white" size="lg" className="self-start">
+              <Button href={OFFER.href} variant="white" size="lg" className="self-start">
                 {OFFER.cta}
               </Button>
-              <ArrowLink href="/ai-profit-sprint" tone="light">
-                See everything in the Sprint
-              </ArrowLink>
             </div>
           </div>
           <ol className="min-w-0 divide-y divide-white/15 border-y border-white/15">
@@ -161,8 +159,8 @@ export default function WhatWeDoPage() {
       <Section id="questions" narrow className={caseStudiesFor().length > 0 ? undefined : "pt-0 md:pt-0"}>
         <OldAnchor id="open-to" />
         <OldAnchor id="if-you-leave" />
-        {/* Bold pass 30 Nov 2026 (DRAFT, for Blake). */}
-        <H2>Fair questions, straight answers.</H2>
+        {/* 17 Dec 2026: speaks from the buyer's side, like the objections under it (DRAFT, for Blake). */}
+        <H2>{ADVISORY_FAQ_HEAD}</H2>
         <FaqList items={QUESTIONS} className="mt-9" />
         <p className="mt-8 leading-relaxed text-[var(--color-ink-soft)]">
           How work usually moves through yours:{" "}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { AuditRequest } from "@/components/audit-request";
 import { CaseStudies } from "@/components/case-studies";
+import { GuaranteeCard } from "@/components/guarantee-card";
 import { HowItWorks } from "@/components/how-it-works";
 import { IndustryCarousel } from "@/components/industry-carousel";
 import { JsonLd } from "@/components/json-ld";
@@ -13,9 +14,7 @@ import { StartPaths } from "@/components/sections/start-paths";
 import { Stories } from "@/components/sections/stories";
 import { INDUSTRIES } from "@/lib/industries";
 import {
-  ADOPTION_BASIS,
   ADOPTION_COUNTS,
-  ECOMMERCE_TAILWIND,
   EMAIL,
   ENGAGEMENT,
   FINAL_CTA,
@@ -25,7 +24,6 @@ import {
   HOW_WE_DO_IT,
   HOW_WE_DO_IT_HEADING,
   NOISE,
-  NOTHING_TO_FIX,
   PEOPLE,
   PEOPLE_SHORT,
   OFFER,
@@ -42,7 +40,7 @@ export const metadata: Metadata = {
 };
 
 // In the order the page first cites them. 1 Dec 2026 (Blake): the investors came off.
-const SOURCES = [THESIS_SOURCES.aiUse, THESIS_SOURCES.mckinsey, THESIS_SOURCES.ecommerce, THESIS_SOURCES.ecommerce1999];
+const SOURCES = [THESIS_SOURCES.aiUse, THESIS_SOURCES.mckinsey];
 const cite = citer(SOURCES);
 
 const SITE_URL = "https://www.devize.ai";
@@ -122,10 +120,11 @@ const PEOPLE_CARDS = PEOPLE_SHORT.map((p) => {
  * while attempting to implement AI into their business and then present us as the solution to
  * those shortcomings. We are AI experts." Then "Yes, restructure", into three ways to start, and
  * keep the explanations: "We need to make up for that lost good will with actual explanations."
- * Order: hero (his tagline, the fit call and the quiz), the stories (which one sounds like you),
+ * Order: hero (his tagline, the button to the Sprint page and the quiz), the stories (which one sounds like you),
  * the numbers, what we do, how we work, the three ways to start, the industries (learn first),
- * who you'd work with, why now, getting-started questions, the Sprint, its guarantee, then the
- * fit call. Every outside number prints with its basis and source. Nothing here claims a client
+ * who you'd work with, getting-started questions, the Sprint, its guarantee, then the
+ * fit call. Every outside number prints with its source (the numbers band's small print came off on
+ * 16 Dec 2026, Blake; each number there is footnoted instead). Nothing here claims a client
  * or a result; the proof rule is in src/lib/menu.ts.
  */
 export default function Home() {
@@ -143,15 +142,19 @@ export default function Home() {
             {NOISE.head}
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/90">{NOISE.body}</p>
+          {/* 16 Dec 2026 (Blake): the small print under these numbers is gone. Each number keeps its
+              source as a footnote to the list at the bottom of the page. */}
           <NumberBand
             className="mt-12 md:mt-16"
-            items={ADOPTION_COUNTS}
-            basis={
-              <>
-                {ADOPTION_BASIS}
-                {cite(THESIS_SOURCES.aiUse, THESIS_SOURCES.mckinsey)}
-              </>
-            }
+            items={ADOPTION_COUNTS.map((item, i) => ({
+              ...item,
+              label: (
+                <>
+                  {item.label}
+                  {cite(i === 0 ? THESIS_SOURCES.aiUse : THESIS_SOURCES.mckinsey)}
+                </>
+              ),
+            }))}
           />
         </Container>
       </section>
@@ -257,45 +260,32 @@ export default function Home() {
         </ArrowLink>
       </Section>
 
-      <Section id="why-now" tint>
-        {/* 1 Dec 2026 (Blake): the investors' column (Kutcher, the Y Combinator link) came off. */}
-        <div className="max-w-3xl">
-          <Eyebrow>Why now</Eyebrow>
-          <H2 className="mt-3">{ECOMMERCE_TAILWIND.title}</H2>
-          {/* The figure keeps its footnote right beside it; the reasoning follows. DRAFT: for Blake to confirm. */}
-          <p className="mt-5 text-lg leading-relaxed text-[var(--color-ink-soft)]">
-            {ECOMMERCE_TAILWIND.body}
-            {cite(THESIS_SOURCES.ecommerce, THESIS_SOURCES.ecommerce1999)}
-          </p>
-          <p className="mt-4 text-lg leading-relaxed text-[var(--color-ink-soft)]">{ECOMMERCE_TAILWIND.next}</p>
-        </div>
-        <div className="mt-12">
-          <Sources items={SOURCES} read="30 November 2026" />
-        </div>
-      </Section>
-
+      {/* 16 Dec 2026 (Blake): the "Why now" section (retail's move online) came off the home page.
+          Its sources list moved to the end of the questions below, for the numbers band's footnotes. */}
       {/* 15 Dec 2026: questions about getting started (START_FAQ), with FAQPage data. */}
-      <Section id="questions" narrow>
+      <Section id="questions" tint narrow>
         <Eyebrow>Getting started</Eyebrow>
         <H2 className="mt-3">Questions owners ask before they start.</H2>
         <FaqList items={START_FAQ} className="mt-9" />
         <ArrowLink href="/what-we-do#questions" className="mt-8">
           More questions about how we work
         </ArrowLink>
+        <div className="mt-14">
+          <Sources items={SOURCES} read="30 November 2026" />
+        </div>
       </Section>
 
       {/* 15 Dec 2026 (Blake): the funnel lands on the Sprint, "the outcome of the funnel". */}
-      <Section id="start" tint>
+      <Section id="start">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
           <div className="min-w-0">
             <Eyebrow>{SPRINT_TEASER.eyebrow}</Eyebrow>
             <H2 className="mt-3">{SPRINT_TEASER.head}</H2>
             <p className="mt-5 text-lg leading-relaxed text-[var(--color-ink-soft)]">{SPRINT_TEASER.body}</p>
             <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">
-              <Button href="#contact" native size="lg" className="self-start">
+              <Button href={OFFER.href} size="lg" className="self-start">
                 {OFFER.cta}
               </Button>
-              <ArrowLink href="/ai-profit-sprint">See everything in the Sprint</ArrowLink>
             </div>
           </div>
           <ol className="min-w-0 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
@@ -311,16 +301,15 @@ export default function Home() {
 
       {/* Old links to #menu and #tiers on the home page keep landing here. slant-top: the lower edge is
           square, because the dark contact section comes right after it and a slant would
-          leave a wedge of white between the two. The wrapper puts the lilac of the section
-          above behind the slanted top, where the white page used to show as a wedge. */}
-      <div className="bg-[var(--color-surface-raised)]">
+          leave a wedge of white between the two. The wrapper puts the colour of the section
+          above behind the slanted top: white since 16 Dec 2026, when "Why now" came off and the
+          questions took the lilac, so the sections still alternate. */}
+      <div className="bg-paper">
         <section id="menu" className="on-navy slant-top scroll-mt-24 bg-[var(--color-navy)]">
           <span id="tiers" aria-hidden="true" className="block scroll-mt-24" />
-          <Container className="py-12 text-center md:py-16">
-            <p className="text-sm font-bold uppercase tracking-[0.08em] text-[var(--color-lilac)]">{NOTHING_TO_FIX.eyebrow}</p>
-            <H2 className="mx-auto mt-3 max-w-3xl">{NOTHING_TO_FIX.head}</H2>
-            <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-white/90 md:text-xl">{NOTHING_TO_FIX.body}</p>
-            <p className="mx-auto mt-5 max-w-2xl font-bold leading-relaxed text-white md:text-xl">{NOTHING_TO_FIX.close}</p>
+          {/* 16 Dec 2026 (design plan, asset 4): the same offer card as the Sprint page. */}
+          <Container className="py-12 md:py-16">
+            <GuaranteeCard />
           </Container>
         </section>
       </div>

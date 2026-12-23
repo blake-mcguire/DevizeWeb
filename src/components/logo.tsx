@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { cn } from "@/lib/cn";
 
 type LogoProps = {
@@ -23,7 +24,10 @@ export default function Logo({
 }: LogoProps) {
   const viewBox = markOnly ? MARK_VIEWBOX : FULL_VIEWBOX;
   const inkFill = monochrome ? "currentColor" : onDark ? "#FFFFFF" : "#1C2A39";
-  const gradId = onDark ? "devize-grad-dark" : "devize-grad";
+  // One gradient id per logo on the page. With a shared id every copy paints from the first one, the
+  // header's, and where that copy is hidden (the header is left out of print) the others lose their colour.
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const gradId = `${onDark ? "devize-grad-dark" : "devize-grad"}-${uid}`;
   const gradFill = monochrome ? "currentColor" : `url(#${gradId})`;
 
   return (

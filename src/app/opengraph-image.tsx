@@ -75,7 +75,7 @@ export default async function Image() {
               fontWeight: 400,
             }}
           >
-            AI implementation advisory for small and mid-sized businesses.
+            AI implementation advisory for service businesses.
           </div>
         </div>
       </div>

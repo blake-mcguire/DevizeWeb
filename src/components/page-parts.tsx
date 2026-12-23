@@ -55,12 +55,13 @@ export function ArrowLink({
       <span
         className={cn(
           "grid h-11 w-11 shrink-0 place-items-center rounded-full transition-transform duration-200 group-hover:translate-x-1",
-          light ? "bg-white text-[#330099]" : "bg-[var(--color-panel)] text-white"
+          light ? "bg-paper text-[#330099]" : "bg-[var(--color-panel)] text-white"
         )}
       >
         <ArrowIcon />
       </span>
-      <span className={cn("font-bold leading-snug tracking-[-0.015em]", light ? "text-white" : "text-[var(--color-brand)]")}>{children}</span>
+      {/* text-left: in a centered block (the heroes, 16 Dec 2026), wrapped lines stay beside the arrow. */}
+      <span className={cn("text-left font-bold leading-snug tracking-[-0.015em]", light ? "text-white" : "text-[var(--color-brand)]")}>{children}</span>
     </>
   );
   const classes = cn(
@@ -162,7 +163,7 @@ export function Section({
 }
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("rounded-lg border border-[var(--color-border)] bg-white p-6 md:p-8", className)}>{children}</div>;
+  return <div className={cn("rounded-lg border border-[var(--color-border)] bg-paper p-6 md:p-8", className)}>{children}</div>;
 }
 
 // ---------------------------------------------------------------------------
@@ -206,15 +207,16 @@ export function PageHero({
     <section className="relative isolate overflow-hidden bg-[var(--color-navy)]">
       {/* Blake, 5 Nov 2026: every hero keeps the original image, public/hero-bg.jpg. Do not swap it per page. */}
       <HeroImage src="/hero-bg.jpg" top={imageTop} />
-      <Container className="pb-16 pt-14 md:pb-24 md:pt-24">
+      {/* Blake, 16 Dec 2026: every hero's words and buttons are centered ("Yes, center them"). */}
+      <Container className="pb-16 pt-14 text-center md:pb-24 md:pt-24">
         {eyebrow && <div className="mb-5 text-[1.0625rem] font-bold text-white/90 md:text-xl">{eyebrow}</div>}
-        <h1 className="reveal max-w-5xl font-[family-name:var(--font-display)] text-[2.625rem] leading-[1.05] text-white md:text-[4.25rem] md:leading-[1.03]">
+        <h1 className="reveal mx-auto max-w-5xl font-[family-name:var(--font-display)] text-[2.625rem] leading-[1.05] text-white md:text-[4.25rem] md:leading-[1.03]">
           {title}
         </h1>
         {subhead && (
-          <p className="mt-6 max-w-3xl text-[1.25rem] font-bold leading-snug tracking-[-0.02em] text-white [text-wrap:pretty] md:mt-8 md:text-[1.5rem]">{subhead}</p>
+          <p className="mx-auto mt-6 max-w-3xl text-[1.25rem] font-bold leading-snug tracking-[-0.02em] text-white [text-wrap:pretty] md:mt-8 md:text-[1.5rem]">{subhead}</p>
         )}
-        {lead && <p className="mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-white/80 [text-wrap:pretty] md:text-lg">{lead}</p>}
+        {lead && <p className="mx-auto mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-white/80 [text-wrap:pretty] md:text-lg">{lead}</p>}
         {children && <div className="mt-8 md:mt-10">{children}</div>}
       </Container>
     </section>
@@ -222,14 +224,26 @@ export function PageHero({
 }
 
 /**
- * The two asks in a hero (15 Dec 2026): the fit call as the button, the way into the AI Profit
- * Sprint (Blake's copy, section 1), and the free quiz as the lighter link beside it. `native` on
- * the home page, where the form is on the same page.
+ * The two asks in a hero (15 Dec 2026): the button, the way into the AI Profit Sprint (Blake's
+ * copy, section 1), and the free quiz as the lighter link beside it. Since 16 Dec 2026 the button
+ * goes to the Sprint page (OFFER.href), where the fit call is booked. Centered, like the heroes
+ * they sit in (16 Dec 2026).
  */
-export function HeroActions({ native = false }: { native?: boolean }) {
+export function HeroActions({ quiz = true }: { quiz?: boolean }) {
+  // 17 Dec 2026 (Blake): on the home page the quiz's button moved "in the section below the hero", and "Im ready to
+  // automate" became "larger and centered. not too much larger just a bit": the one button, alone and centred, a size up.
+  if (!quiz) {
+    return (
+      <div className="flex justify-center">
+        <Button href={OFFER.href} variant="white" size="xl">
+          {OFFER.cta}
+        </Button>
+      </div>
+    );
+  }
   return (
-    <div className="flex flex-col gap-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">
-      <Button href={native ? "#contact" : "/#contact"} native={native} variant="white" size="lg" className="self-start">
+    <div className="flex flex-col items-center gap-5 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-8">
+      <Button href={OFFER.href} variant="white" size="lg">
         {OFFER.cta}
       </Button>
       <ArrowLink href={QUIZ.href} tone="light">
@@ -310,7 +324,8 @@ export function NumberBand({
   className,
 }: {
   items: { count: string; label: ReactNode }[];
-  basis: ReactNode;
+  /** The small print under the numbers. Leave it out only where each label carries its own citation. */
+  basis?: ReactNode;
   className?: string;
 }) {
   const layout = BAND_LAYOUT[items.length] ?? BAND_LAYOUT[3];
@@ -324,7 +339,7 @@ export function NumberBand({
           </div>
         ))}
       </dl>
-      <p className="mt-8 max-w-4xl text-xs leading-relaxed text-[var(--color-ink-soft)]">{basis}</p>
+      {basis && <p className="mt-8 max-w-4xl text-xs leading-relaxed text-[var(--color-ink-soft)]">{basis}</p>}
     </div>
   );
 }
@@ -388,11 +403,11 @@ export const GET_IN_TOUCH = CONTACT_LINE;
  */
 export function GetInTouch({ className, note }: { className?: string; note?: ReactNode }) {
   return (
-    <section aria-label="Get in touch" className={cn("bg-white", className)}>
+    <section aria-label="Get in touch" className={cn("bg-paper", className)}>
       <Container className="pb-16 md:pb-24">
         <div className="on-navy flex flex-col gap-6 bg-[var(--color-panel)] px-6 py-7 md:flex-row md:items-center md:justify-between md:gap-12 md:px-10 md:py-9">
           <p className="max-w-3xl text-[1.0625rem] font-medium leading-relaxed text-white [text-wrap:pretty] md:text-[1.1875rem]">{GET_IN_TOUCH}</p>
-          <Button href="/#contact" variant="white" className="shrink-0 self-start md:self-auto">
+          <Button href={OFFER.href} variant="white" className="shrink-0 self-start md:self-auto">
             {OFFER.cta}
           </Button>
         </div>

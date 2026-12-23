@@ -18,7 +18,7 @@ export default async function AdminHubsPage() {
         <h1 className="mt-1 text-[2rem] font-extrabold leading-tight tracking-[-0.03em] text-[var(--color-ink)]">Industry hubs</h1>
         <p className="mt-1 max-w-3xl text-sm text-[var(--color-ink-muted)]">
           Open an industry to write an idea down the moment you have it. Ideas stay private on this Mac until you untick Private. A hub goes on the site once
-          it has an intro, a meta description and three ideas ready. Every hub links to its articles and to the Personalized AI Roadmap quiz (/bottleneck).
+          it has an intro, a meta description and three ideas ready. Every hub links to its articles and to the AI Readiness Assessment quiz (/bottleneck).
         </p>
       </div>
 

@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { QUIZ } from "@/lib/offer-copy";
 
 /**
- * The hubs' call to action: the Personalized AI Roadmap quiz at /bottleneck (Blake,
+ * The hubs' call to action: the quiz at /bottleneck, the AI Readiness Assessment since 17 Dec 2026 (Blake,
  * 2026-12-14: "Interested in automating your XYZ business? Get a custom AI roadmap
  * today", leading to the quiz). The button and link use the quiz's one name (QUIZ in
  * src/lib/offer-copy.ts), so the click lands on what it promised.
@@ -25,7 +25,7 @@ export function RoadmapCta({ hub, business, variant }: { hub: string; business: 
         <Container className="flex flex-col gap-5 py-10 md:flex-row md:items-center md:justify-between md:gap-12 md:py-12">
           <div className="max-w-2xl">
             <p className="text-[1.375rem] font-extrabold leading-snug tracking-[-0.02em] md:text-[1.625rem]">{heading}</p>
-            <p className="mt-2 leading-relaxed text-white/85">Get your Personalized AI Roadmap, free. {WHAT_YOU_GET}</p>
+            <p className="mt-2 leading-relaxed text-white/85">Get your AI Readiness Assessment, free. {WHAT_YOU_GET}</p>
           </div>
           <ArrowLink href={href} tone="light" className="shrink-0">
             {QUIZ.short}
@@ -35,12 +35,12 @@ export function RoadmapCta({ hub, business, variant }: { hub: string; business: 
     );
   }
   return (
-    <section aria-label={QUIZ.short} className="bg-white">
+    <section aria-label={QUIZ.short} className="bg-paper">
       <Container className="pb-16 md:pb-24">
         <div className="on-navy flex flex-col gap-6 bg-[var(--color-panel)] px-6 py-8 md:flex-row md:items-center md:justify-between md:gap-12 md:px-10 md:py-10">
           <div className="max-w-3xl">
             <p className="font-[family-name:var(--font-display)] text-[1.75rem] leading-tight text-white md:text-[2.25rem]">{heading}</p>
-            <p className="mt-3 text-[1.0625rem] leading-relaxed text-white/90">Get your Personalized AI Roadmap, free. {WHAT_YOU_GET}</p>
+            <p className="mt-3 text-[1.0625rem] leading-relaxed text-white/90">Get your AI Readiness Assessment, free. {WHAT_YOU_GET}</p>
           </div>
           <Button href={href} variant="white" className="shrink-0 self-start md:self-auto">
             {QUIZ.short}

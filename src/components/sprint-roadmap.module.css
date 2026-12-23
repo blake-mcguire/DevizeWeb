@@ -1,0 +1,183 @@
+/*
+ * The moves in the Sprint roadmap's step animations (sprint-roadmap.tsx). Each step's entry plays
+ * once, about two to three seconds, then holds its last frame ("both" keeps it). Only the loops the
+ * spec names keep going: the scan line, the moving dashes, the traveling dot and the "Saved" pulse.
+ *
+ * Without these classes an element is drawn as its finished frame, which is what shows before the
+ * script runs, with motion turned off, or after Pause.
+ */
+
+/* Off screen: everything waits where it is, and carries on when it is back. */
+.hold *,
+.hold *::before,
+.hold *::after {
+  animation-play-state: paused !important;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes scan {
+  0%,
+  100% {
+    top: 0%;
+  }
+  50% {
+    top: 100%;
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+@keyframes travel {
+  from {
+    left: 0%;
+  }
+  to {
+    left: 100%;
+  }
+}
+
+@keyframes travel-down {
+  from {
+    top: 0%;
+  }
+  to {
+    top: 100%;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.pop {
+  animation: pop 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.rise {
+  animation: rise 450ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.fade {
+  animation: fade 400ms ease both;
+}
+
+.draw {
+  animation: draw 450ms ease-out both;
+}
+
+.growX {
+  transform-origin: left center;
+  animation: grow-x 650ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.growY {
+  transform-origin: center bottom;
+  animation: grow-y 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Loops: each fades in once, then runs. Their two delays come from the page. */
+.scan {
+  animation:
+    fade 300ms ease both,
+    scan 3.2s ease-in-out infinite;
+}
+
+.flow {
+  animation:
+    fade 300ms ease both,
+    flow 0.9s linear infinite;
+}
+
+.travel {
+  animation:
+    fade 300ms ease both,
+    travel 2.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* On a narrow stage the path in Step 4 runs down, so the dot does too (sprint-scenes.tsx, NARROW_ROW). */
+@container (width < 20rem) {
+  .travel {
+    animation-name: fade, travel-down;
+  }
+}
+
+.pulse {
+  animation:
+    fade 400ms ease both,
+    pulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *,
+  .stage *::before,
+  .stage *::after {
+    animation: none !important;
+  }
+}

@@ -3,13 +3,15 @@ import { BottleneckQuiz } from "@/components/bottleneck-quiz";
 import { Container, Eyebrow } from "@/components/page-parts";
 import { longestPath } from "@/lib/quiz";
 
-// 1 Dec 2026 (Blake): the quiz is the "Personalized AI Roadmap" everywhere, a quick diagnostic
+// 1 Dec 2026 (Blake): the quiz has one name everywhere (QUIZ in src/lib/offer-copy.ts), now the "AI Readiness Assessment"
+// (17 Dec 2026; it was the "Personalized AI Roadmap"), a quick diagnostic
 // built from the owner's answers; the next step is the 15-minute fit call (OFFER). No
 // "bottleneck" or "constraint" in what the visitor reads. The address stays /bottleneck.
+// 17 Dec 2026 (Blake, "Yes, put it back", after asking to "keep a service based focus"): "for service businesses" again.
 export const metadata: Metadata = {
-  title: "Your Personalized AI Roadmap",
+  title: "Your AI Readiness Assessment",
   description:
-    "A quick diagnostic for your business: about three minutes of questions show where your business is held up, what it's costing you, and what we'd automate first.",
+    "A quick diagnostic for service businesses: about three minutes of questions show where your business is held up, what it's costing you, and what we'd automate first.",
   alternates: { canonical: "/bottleneck" },
 };
 
@@ -28,7 +30,7 @@ const YOU_GET = [
  */
 export default function BottleneckPage() {
   return (
-    <section className="bg-white">
+    <section className="bg-paper">
       <Container className="pb-20 pt-12 md:pb-28 md:pt-16">
         {/* On a phone the quiz comes straight after the title, and the list follows it. On a
             wide screen the title and list share the left column and the quiz sits beside them. */}
@@ -43,7 +45,7 @@ export default function BottleneckPage() {
               {/* 1 Dec 2026 (Blake): the title is the name every link uses, so the click lands on what it
                   promised. The intro says it's a quick read from the answers, and where the fuller one is. */}
               <h1 className="mt-3 font-[family-name:var(--font-display)] text-[2.25rem] leading-[1.05] text-[var(--color-ink)] md:text-[3.5rem]">
-                Get your Personalized AI Roadmap.
+                Get your AI Readiness Assessment.
               </h1>
               <p className="mt-4 text-lg leading-relaxed text-[var(--color-ink-soft)]">
                 {`A quick diagnostic, built from your answers. About ${longestPath()} questions show you where your business is held up, what it's costing you, and what we'd automate first. At the end, you can book a 15-minute fit call.`}

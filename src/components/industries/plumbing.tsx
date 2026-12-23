@@ -12,7 +12,8 @@ export default function PlumbingPage() {
       {/* Copy pass 30 Nov 2026 (DRAFT, for Blake): the opening is about answering and the quote
           waiting on the owner's evening, not the website. The lead matches the card in industries.ts. */}
       {/* Bold pass 30 Nov 2026 (DRAFT, for Blake): the subhead says where the caller goes, and the
-          lead adds the quote nobody followed up, the last step of this page's workflow map. */}
+          lead adds the quote nobody followed up, the follow-up step of this page's workflow map (since
+          17 Dec 2026 it comes before the bill, so the flow chart runs in the order a job moves). */}
       {/* 15 Dec 2026 (DRAFT, for Blake): the opening names the back-office work across the workflow, not only the missed call. */}
       <PageHero
         eyebrow={<Crumb name="Plumbing companies" />}

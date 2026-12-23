@@ -28,12 +28,6 @@ const PATHS: Record<string, React.ReactNode> = {
       <circle cx="17.3" cy="17.6" r="1.8" />
     </>
   ),
-  "ecommerce-brands": (
-    <>
-      <path d="M5.4 8.2h13.2l-1 12H6.4l-1-12Z" />
-      <path d="M9 10.6V7a3 3 0 0 1 6 0v3.6" />
-    </>
-  ),
   "construction-companies": <path d="M3 17.2h18v2.2H3zM5 17.2a7 7 0 0 1 14 0M10 10.6V7h4v3.6" />,
   "insurance-agencies": <path d="M12 2.8 4.8 5.7v5.5c0 4.5 3 8.4 7.2 10 4.2-1.6 7.2-5.5 7.2-10V5.7L12 2.8ZM12 7.6v8.8M8.2 12h7.6" />,
   hvac: <path d="M12 2.5v19M3.8 7.25l16.4 9.5M20.2 7.25 3.8 16.75M9.3 4.4 12 7l2.7-2.6M9.3 19.6 12 17l2.7 2.6M3.2 11.2l3.6-.9-.9-3.6M20.8 12.8l-3.6.9.9 3.6M20.8 11.2l-3.6-.9.9-3.6M3.2 12.8l3.6.9-.9 3.6" />,
