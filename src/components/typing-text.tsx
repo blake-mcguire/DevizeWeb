@@ -17,36 +17,41 @@ const GAP_MS = 350;
  * and only the cursor blinks; with two or more it cycles. Every phrase is also laid out,
  * invisibly, in the same grid cell, so the line keeps the height of the longest phrase and
  * nothing under the headline jumps while it types.
+ *
+ * Each word starts on the line it ends on (Blake, 28 Dec 2026: typed text "shouldnt ever have to
+ * flow onto the next line it should just start on the new line if its too long"). So the letters
+ * still to come are laid out too, invisibly, right after the typed ones: the line breaks are those
+ * of the whole phrase from its first letter. The cursor between the two takes up no room.
  */
 export function TypingText({ phrases, className }: { phrases: readonly string[]; className?: string }) {
-  const [text, setText] = useState(phrases[0] ?? "");
+  const [{ index, count }, setTyped] = useState({ index: 0, count: phrases[0]?.length ?? 0 });
 
   useEffect(() => {
     if (phrases.length < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let index = 0;
-    let shown = phrases[0];
+    let count = phrases[0].length;
     let deleting = true;
     let timer = 0;
 
     const step = () => {
       if (deleting) {
-        if (shown.length > 0) {
-          shown = shown.slice(0, -1);
-          setText(shown);
+        if (count > 0) {
+          count -= 1;
+          setTyped({ index, count });
           timer = window.setTimeout(step, DELETE_MS);
           return;
         }
         deleting = false;
         index = (index + 1) % phrases.length;
+        setTyped({ index, count });
         timer = window.setTimeout(step, GAP_MS);
         return;
       }
-      const target = phrases[index];
-      if (shown.length < target.length) {
-        shown = target.slice(0, shown.length + 1);
-        setText(shown);
+      if (count < phrases[index].length) {
+        count += 1;
+        setTyped({ index, count });
         timer = window.setTimeout(step, TYPE_MS);
         return;
       }
@@ -58,16 +63,23 @@ export function TypingText({ phrases, className }: { phrases: readonly string[];
     return () => window.clearTimeout(timer);
   }, [phrases]);
 
+  const phrase = phrases[index] ?? "";
+
   // The words on screen are drawn from data-text by CSS (.typing-text in globals.css), so the
   // headline's own text is just the first phrase: search engines and screen readers don't get
   // every phrase run together, or a half-typed one.
   return (
     <span className={cn("grid justify-items-start", className)}>
       <span className="sr-only">{phrases[0]}</span>
-      {phrases.map((phrase) => (
-        <span key={phrase} aria-hidden="true" data-text={phrase} className="typing-text invisible col-start-1 row-start-1" />
+      {phrases.map((p) => (
+        <span key={p} aria-hidden="true" data-text={p} className="typing-text invisible col-start-1 row-start-1" />
       ))}
-      <span aria-hidden="true" data-text={text} className="typing-text typing-live col-start-1 row-start-1" />
+      {/* No spaces between these three: a gap here would let a word break in the middle. */}
+      <span aria-hidden="true" className="typing-live col-start-1 row-start-1">
+        <span data-text={phrase.slice(0, count)} className="typing-text" />
+        <span className="typing-caret" />
+        <span data-text={phrase.slice(count)} className="typing-text invisible" />
+      </span>
     </span>
   );
 }

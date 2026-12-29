@@ -115,13 +115,17 @@ body::before {
 .typing-text::before {
   content: attr(data-text);
 }
-.typing-text::after {
+/* The cursor sits over the line, not in it: it takes no room, so it can't push a word down or split one. */
+.typing-caret {
+  position: relative;
+}
+.typing-caret::after {
   content: "";
-  display: inline-block;
+  position: absolute;
+  bottom: 0.18em;
+  left: 0.06em;
   width: 0.06em;
   height: 0.85em;
-  margin-left: 0.06em;
-  vertical-align: -0.06em;
   background: currentColor;
 }
 /* The home hero's typed words (Blake, 16 Dec: plain lilac, then paler lavender and then white were all
@@ -138,7 +142,7 @@ body::before {
   box-decoration-break: clone;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .typing-live::after {
+  .typing-caret::after {
     animation: caret-blink 1.05s steps(1) infinite;
   }
   @keyframes caret-blink {
