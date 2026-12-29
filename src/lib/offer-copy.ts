@@ -89,6 +89,9 @@ export const HOME_HERO = {
   // the site, each ending in a question mark to finish "Do you want to ...?". "Constraint" is his own
   // word here, though an earlier note of his kept it off visitor-facing text.
   typed: ["Automate your business?", "Free up your time?", "Systematize operations?", "Scale without constraint?"],
+  // After the last phrase, the whole headline becomes "Let us devize a plan", with the logo's node for the dot of the "i" (Blake,
+  // 29 Dec 2026). One line; on a phone, two.
+  ending: ["Let us devize", "a plan"],
   subhead: "Work with the team that has automated businesses doing $50M+ in annual recurring revenue.",
   lead: "We go through your numbers to find where AI will pay for itself. Then we build it into the tools you already use.",
   trust: "Strategy, build and upkeep from one team. Everything we build runs in your accounts, and you own it.",

@@ -36,7 +36,7 @@ export default function AuditLayout({ children }: { children: React.ReactNode })
     <>
       <header className="relative z-10">
         <div className="mx-auto max-w-2xl px-5 sm:px-6 pt-5 pb-1">
-          <Logo className="h-7 w-auto" />
+          <Logo className="h-8 w-auto" />
         </div>
       </header>
       <main className="relative flex-1 z-0">{children}</main>

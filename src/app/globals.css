@@ -110,45 +110,108 @@ body::before {
   pointer-events: none;
 }
 
-/* The typing headline (src/components/typing-text.tsx, 16 Dec 2026): the words come from
-   data-text, and the cursor after them blinks only when motion is welcome; otherwise it stays lit. */
-.typing-text::before {
+/* The home headline (src/components/typing-text.tsx): the logo's node turns into the words as they are typed, and back. Both are the
+   node's orange, "so it seems like the node is actually turning into the text" (Blake, 29 Dec 2026), in place of the white fading
+   into orange. The words are in the headline's own type and size: in command-line letters "the different text styles is slightly
+   jarring". */
+.typing-headline {
+  position: relative;
+  display: block;
+}
+/* As wide as its words, so the node can stand where they start */
+.typing-lead {
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
+.typing-line {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  /* Never wider than its column: the longest first line ("Automate your") needs this much. */
+  font-size: min(1em, 100cqw / 7.2);
+  color: var(--c-logo-on-dark); /* the color alone sets these apart: Blake tried them in italics and took it back (29 Dec 2026) */
+}
+/* On a phone. Narrower than the shortest phrase, so every one takes two lines and nothing under the headline moves. */
+.typing-line > .typing-words {
+  grid-area: 1 / 1;
+  max-width: 8em;
+}
+.typing-words::before {
   content: attr(data-text);
 }
-/* The cursor sits over the line, not in it: it takes no room, so it can't push a word down or split one. */
-.typing-caret {
-  position: relative;
-}
-.typing-caret::after {
-  content: "";
+/* Where the question starts, on the ending's first line: it takes the ending off along that line, and turns into the question. */
+.typing-lead > .headline-node {
   position: absolute;
-  bottom: 0.18em;
-  left: 0.06em;
-  width: 0.06em;
-  height: 0.85em;
-  background: currentColor;
+  overflow: visible;
+  top: 0.47em;
+  left: -0.02em;
+  width: auto;
+  max-width: none;
+  height: 1em;
+  transform-origin: 51.25% 80.33%; /* its middle ring */
+  color: var(--c-logo-on-dark);
+  visibility: hidden;
 }
-/* The home hero's typed words (Blake, 16 Dec: plain lilac, then paler lavender and then white were all
-   wrong; "make it a brighter gradient as it was before but brighter"; then "white with a purplish gradient
-   rather than purple with a whiteish gradient"). Mostly white, fading into colour toward the end.
-   Since 28 Dec 2026 it ends in light orange. The caret keeps the span's own solid
-   color, since the words' color is see-through to show the gradient. */
-.typing-bright .typing-text::before {
-  background-image: linear-gradient(90deg, var(--c-on-field) 0%, var(--c-on-field) 30%, var(--c-pen) 100%);
+.typing-letter {
+  position: absolute;
+  white-space: pre;
+  will-change: transform, opacity;
+}
+.typing-letter::before {
+  content: attr(data-char);
+}
+/* The end of the round, "Let us devize a plan", in the questions' own type and size: larger was "jarringly large", and the logo as its
+   middle word "a bit off putting" (Blake, 29 Dec 2026). One line less than the question, so it stands in the middle of the question's
+   room. All white but the node ("a plan should be white as well"). */
+.typing-end {
+  position: absolute;
+  top: 0.52em; /* half a line; a percentage and a shift back would put the type between pixels */
+  inset-inline: 0;
+  font-size: min(1em, 100cqw / 7.2);
+  white-space: nowrap;
+  visibility: hidden;
+}
+/* The orange that runs through the ending as it is typed, "like its the color fuel for the node" (Blake, 29 Dec 2026): along the words
+   to the "i", then up the "i". typing-text.tsx sizes and moves these, and knows their stops: sevenths of the first, and of the second
+   1.2, 1.8, 2.9 and 3.5 of its 4.7 letters. */
+.typing-letter[data-fuel] {
+  background-repeat: no-repeat;
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  -webkit-text-fill-color: transparent;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .typing-caret::after {
-    animation: caret-blink 1.05s steps(1) infinite;
+.typing-letter[data-fuel="along"] {
+  background-image: linear-gradient(90deg, currentColor 42.86%, var(--c-logo-on-dark) 57.14%);
+}
+.typing-letter[data-fuel="up"] {
+  background-image: linear-gradient(0deg, currentColor 25.53%, var(--c-logo-on-dark) 38.3%, var(--c-logo-on-dark) 61.7%, currentColor 74.47%);
+}
+/* The node as the dot of the "i"; typing-text.tsx puts it there. */
+.typing-cherry {
+  position: absolute;
+  height: calc(0.45 * min(1em, 100cqw / 7.2));
+  stroke: var(--c-logo-on-dark);
+  visibility: hidden;
+  will-change: transform;
+}
+.typing-headline circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* Wider than a phone, each phrase and the ending are one line: "the text doesnt have to start new lines anymore just make sure its
+   centered" (Blake, 29 Dec 2026). The whole headline is sized so the longest ("Automate your business?", 12.13em) fits. */
+@container (min-width: 35rem) {
+  .typing-headline {
+    font-size: min(1em, 100cqw / 12.4);
   }
-  @keyframes caret-blink {
-    50% {
-      opacity: 0;
-    }
+  .typing-line > .typing-words {
+    max-width: none;
+    white-space: nowrap;
+  }
+  .typing-end > br {
+    display: none;
   }
 }
 

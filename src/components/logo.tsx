@@ -11,11 +11,12 @@ type LogoProps = {
   title?: string;
 };
 
-// The "devize" wordmark and the nodes over its "i" (x 597 to 1724, y 557 to 899). The room below matches the d's height above
-// the middle, so the word sits level with the menu beside it.
-const WORD_VIEWBOX = "596 556 1129 388";
+// The "devize" wordmark and the nodes over its "i". Cut so the letters' tops and feet land on whole pixels when the logo is 32, 40
+// or 48 pixels tall (h-8, h-10, h-12): on an ordinary screen anything between pixels turns to gray fuzz (Blake, 29 Dec 2026:
+// "the logo is grainy"). So use one of those three heights.
+const WORD_VIEWBOX = "596 552.3 1129 387.4";
 // The nodes, alone
-const MARK_VIEWBOX = "1226 555 134 127";
+export const MARK_VIEWBOX = "1213 552 158 138";
 
 // The logo is the word with the nodes over its "i". Where it needs to be small, the nodes stand alone: here (markOnly) and in
 // the tab icon (src/app/icon.svg). They replaced a circuit tree (Blake, 29 Dec 2026: "everywhere the original tree showed up"
@@ -26,6 +27,22 @@ const WORD = `var(--c-logo-word, ${LOGO.word})`;
 const MARK = `var(--c-logo, ${LOGO.mark})`;
 const ON_DARK_MARK = `var(--c-logo-on-dark, ${LOGO.onDark})`;
 
+/** The dot over the "i", the signature: a ring, with two uneven prongs growing out of it, each ending in a node of its own (Blake,
+ * 29 Dec 2026: "The dot above the I should remain as a node and should be the start of the other 2"). This is the small-size
+ * drawing: a touch bigger and heavier than the logo files in public/, with each ring 7 pixels wide and its center open at 48 tall,
+ * since the finer one broke up on ordinary screens. */
+export function LogoNode() {
+  return (
+    <g fill="none" strokeWidth="16.1">
+      <path d="M1282.8 649.4 1253.8 620.7" strokeWidth="18" />
+      <path d="M1303.6 646.7 1333.9 595.2" strokeWidth="18" />
+      <circle cx="1294.9" cy="661.3" r="20.15" />
+      <circle cx="1241.7" cy="608.8" r="20.15" />
+      <circle cx="1342.6" cy="580.6" r="20.15" />
+    </g>
+  );
+}
+
 export default function Logo({
   className,
   markOnly = false,
@@ -35,7 +52,7 @@ export default function Logo({
 }: LogoProps) {
   const viewBox = markOnly ? MARK_VIEWBOX : WORD_VIEWBOX;
   const inkFill = monochrome ? "currentColor" : onDark ? "#FFFFFF" : WORD;
-  const markFill = monochrome ? "currentColor" : onDark ? ON_DARK_MARK : MARK;
+  const markStroke = monochrome ? "currentColor" : onDark ? ON_DARK_MARK : MARK;
 
   return (
     <svg
@@ -57,17 +74,8 @@ export default function Logo({
         </g>
       )}
 
-      {/* The dot over the "i", the signature: a ring, with two uneven prongs growing out of it, each ending in a node of its
-          own (Blake, 29 Dec 2026: "The dot above the I should remain as a node and should be the start of the other 2"). */}
-      <g fill={markFill}>
-        <path
-          fillRule="evenodd"
-          d="M1294.8,634.5a22.8,22.8 0 1 0 0,45.6a22.8,22.8 0 1 0 0,-45.6z M1294.8,646.2a11.1,11.1 0 1 1 0,22.2a11.1,11.1 0 1 1 0,-22.2z"
-        />
-        <polygon points="1287.1,638.9 1267,618.5 1256.3,629.1 1276.5,649.4" />
-        <polygon points="1310.1,644.5 1335.2,597.4 1321.9,590.4 1296.9,637.4" />
-        <path fillRule="evenodd" d="M1249,590a21,21 0 1 0 0,42a21,21 0 1 0 0,-42z M1249,600.8a10.2,10.2 0 1 1 0,20.4a10.2,10.2 0 1 1 0,-20.4z" />
-        <path fillRule="evenodd" d="M1337,557a21,21 0 1 0 0,42a21,21 0 1 0 0,-42z M1337,567.8a10.2,10.2 0 1 1 0,20.4a10.2,10.2 0 1 1 0,-20.4z" />
+      <g stroke={markStroke}>
+        <LogoNode />
       </g>
     </svg>
   );

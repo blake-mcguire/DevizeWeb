@@ -67,7 +67,7 @@ export default function SiteFooter() {
       <div className="mx-auto grid w-full max-w-[76rem] grid-cols-1 gap-10 px-5 py-16 sm:grid-cols-2 md:px-6 lg:grid-cols-[1.35fr_1.25fr_1fr_0.8fr] lg:[&:has(>:nth-child(5))]:grid-cols-[1.35fr_1.25fr_1fr_0.8fr_1fr]">
         <div className="max-w-xs sm:col-span-2 lg:col-span-1">
           <Link href="/" aria-label="Devize home" className="inline-block">
-            <Logo onDark className="h-11 w-auto" />
+            <Logo onDark className="h-12 w-auto" />
           </Link>
           <p className="mt-4 text-[0.9375rem] leading-relaxed text-white/85">
             {TAGLINE}

@@ -171,9 +171,8 @@ export function Card({ children, className }: { children: ReactNode; className?:
 // ---------------------------------------------------------------------------
 
 /**
- * The wave picture behind every opening but the home page's, which has the hero kit's loop (Blake, 28 Dec 2026: "The hero
- * image is only for the home page"). Same picture as since 5 Nov, its purple swapped for the site's green, and
- * darkened so the words on it stay easy to read.
+ * The wave picture behind every opening, the home page's too since 29 Dec 2026 (Blake). Same picture as since 5 Nov, its purple
+ * swapped for the site's green, and darkened so the words on it stay easy to read.
  */
 export function HeroImage() {
   return (
@@ -236,14 +235,14 @@ export function PageHero({
  * The two asks in a hero (15 Dec 2026): the button, the way into the AI Profit Sprint (Blake's
  * copy, section 1), and the free quiz as the lighter link beside it. Since 16 Dec 2026 the button
  * goes to the Sprint page (OFFER.href), where the fit call is booked. Centered, like the heroes
- * they sit in (16 Dec 2026), but on the left in the home page's, with its words (28 Dec 2026).
+ * they sit in (16 Dec 2026).
  */
 export function HeroActions({ quiz = true }: { quiz?: boolean }) {
   // 17 Dec 2026 (Blake): on the home page the quiz's button moved "in the section below the hero", and "Im ready to
   // automate" became "larger ... not too much larger just a bit": the one button, alone, a size up.
   if (!quiz) {
     return (
-      <div className="flex">
+      <div className="flex justify-center">
         <Button href={OFFER.href} variant="white" size="xl">
           {OFFER.cta}
         </Button>
