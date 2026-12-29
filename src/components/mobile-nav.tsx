@@ -58,14 +58,14 @@ export function MobileNav({
     <details ref={menu} className="group lg:hidden">
       <summary
         aria-label="Menu"
-        className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border-2 border-[var(--color-brand)] text-[var(--color-brand)] [&::-webkit-details-marker]:hidden"
+        className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border-2 border-[var(--color-border)] text-[var(--color-ink)] [&::-webkit-details-marker]:hidden"
       >
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none">
           <path d="M2 4.5h12M2 8h12M2 11.5h12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" className="group-open:hidden" />
           <path d="M3.5 3.5l9 9m0-9l-9 9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" className="hidden group-open:block" />
         </svg>
       </summary>
-      <nav aria-label="Menu" className="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-[var(--color-border)] bg-paper shadow-[0_24px_40px_-20px_rgba(15,13,51,0.4)]">
+      <nav aria-label="Menu" className="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-[var(--color-border)] bg-paper shadow-[0_24px_40px_-20px_rgb(var(--c-shade)/0.4)]">
         <ul className="px-5 py-2">
           {menus.map((m) => (
             <li key={m.href} className="border-b border-[var(--color-border)]">
@@ -101,7 +101,7 @@ export function MobileNav({
           <li className="py-4">
             {/* A plain <a>, like the header button: on the home page it has to scroll to the
                 form every time it's tapped, and next/link only does that the first time. */}
-            <a href={ask.href} onClick={close} className="flex h-12 items-center justify-center rounded-full bg-[var(--color-brand)] font-bold text-white">
+            <a href={ask.href} onClick={close} className="flex h-12 items-center justify-center rounded-full bg-dz-cta font-bold text-dz-on-cta">
               {ask.label}
             </a>
           </li>

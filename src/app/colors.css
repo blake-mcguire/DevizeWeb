@@ -1,0 +1,125 @@
+/* The site's colors: Deep Pine (Blake, 28 Dec 2026: "Keep Deep Pine", picked from three color ways). The public
+   site's palette lives in this file. Social cards can't read it, so src/lib/colors.ts repeats the few they need.
+
+   Blake's five: background #081D1B, primary #89EED0, secondary #207561, supporting #B6CBC5, light surface #EDF2EC. The
+   accent is Warm Ivory's rust, #A34F34 (Blake, 28 Dec 2026: "Add the orange from the warm ivory as an accent color", then
+   "More orang in deep pine and less of a minty color"). So the main buttons are orange, and so are the highlights on dark
+   sections, in a lighter step; the primary mint is not used. The rest (text
+   shades, borders) are from the hero kit's stylesheet, or a step between two of these.
+
+   One job each:
+     field    dark sections                      go      running, gained, or go
+     solid    filled shapes, arrow links         stuck   stuck, or being lost
+     cta      the main buttons                   bar     the second bar in a chart
+     mark     icon tiles, labels, small marks    fee     our fee, drawn in a chart
+     tile     icon tiles on a dark section       tone    the wave picture's color
+     wire     lines and arrows between cards     pen     short labels on dark
+   The logo's tree and dot are a green of their own, a step brighter than the pine (Blake: "the logo should be a green but a
+   bit of a brighter green"), and a lighter step of it on dark (src/components/logo.tsx). */
+
+body:has(.site-chrome) {
+  --c-logo: #17845a;
+  --c-logo-word: #081d1b;
+  --c-logo-on-dark: #3db985;
+  --c-page: #edf2ec;
+  --c-card: #ffffff;
+  --c-ink: #102d26;
+  --c-soft: #435d55;
+  --c-wash: #edf2ec;
+  --c-line: #cddcd1;
+  --c-mid: #b6cbc5;
+  --c-bar: #708c83;
+  --c-mark: #207561;
+  --c-mark-rgb: 32 117 97;
+  --c-wire: #207561;
+  --c-tint: #d8e5de;
+  --c-solid: #207561;
+  --c-solid-hover: #081d1b;
+  --c-fee: #a34f34;
+  --c-tone: #207561;
+  --c-tile: #207561;
+  --c-on-tile: #ffffff;
+
+  --c-field: #081d1b;
+  --c-node: #10302b;
+  --c-on-field: #f1f6f2;
+  --c-on-field-soft: #b6cbc5;
+  --c-field-line: #2b5a50;
+  --c-pen: #e79b74;
+  --c-cta: #b3583a;
+  --c-cta-hover: #8a3f28;
+  --c-on-cta: #ffffff;
+
+  --c-go: #207561;
+  --c-on-go: #ffffff;
+  --c-go-edge: #207561;
+  --c-go-ink: #1b6654;
+  --c-go-field: #b6cbc5;
+
+  --c-stuck: #a34f34;
+  --c-on-stuck: #ffffff;
+  --c-stuck-ink: #a34f34;
+  --c-stuck-field: #a34f34;
+  --c-stuck-field-edge: #dba284;
+  --c-stuck-num: #f1f6f2;
+  --c-stuck-lit: #f6dccb;
+
+  /* A fault in a sample report, or a form error. */
+  --c-bad: #a34f34;
+
+  --c-shade: 8 29 27;
+  /* The dot grid (globals.css): on light surfaces, and on dark ones. */
+  --c-dots: rgb(32 90 76 / 0.38);
+  --c-dots-on-dark: rgb(182 203 197 / 0.32);
+}
+
+@theme inline {
+  --color-dz-page: var(--c-page);
+  --color-dz-ink: var(--c-ink);
+  --color-dz-soft: var(--c-soft);
+  --color-dz-wash: var(--c-wash);
+  --color-dz-line: var(--c-line);
+  --color-dz-mid: var(--c-mid);
+  --color-dz-bar: var(--c-bar);
+  --color-dz-mark: var(--c-mark);
+  --color-dz-wire: var(--c-wire);
+  --color-dz-tint: var(--c-tint);
+  --color-dz-solid: var(--c-solid);
+  --color-dz-solid-hover: var(--c-solid-hover);
+  --color-dz-fee: var(--c-fee);
+  --color-dz-tile: var(--c-tile);
+  --color-dz-on-tile: var(--c-on-tile);
+  --color-dz-field: var(--c-field);
+  --color-dz-node: var(--c-node);
+  --color-dz-field-line: var(--c-field-line);
+  --color-dz-pen: var(--c-pen);
+  --color-dz-cta: var(--c-cta);
+  --color-dz-cta-hover: var(--c-cta-hover);
+  --color-dz-on-cta: var(--c-on-cta);
+  --color-dz-go: var(--c-go);
+  --color-dz-on-go: var(--c-on-go);
+  --color-dz-go-edge: var(--c-go-edge);
+  --color-dz-go-ink: var(--c-go-ink);
+  --color-dz-go-field: var(--c-go-field);
+  --color-dz-stuck: var(--c-stuck);
+  --color-dz-on-stuck: var(--c-on-stuck);
+  --color-dz-stuck-ink: var(--c-stuck-ink);
+  --color-dz-stuck-field: var(--c-stuck-field);
+  --color-dz-stuck-field-edge: var(--c-stuck-field-edge);
+  --color-dz-stuck-num: var(--c-stuck-num);
+  --color-dz-stuck-lit: var(--c-stuck-lit);
+  --color-dz-bad: var(--c-bad);
+}
+
+/* The home page's hero art (Blake's hero kit, 28 Dec 2026): a wire loop on a see-through background, in public/hero/.
+   Beside the words on a wide screen, under them on a phone. Decorative, so it never takes a click. The dot
+   grid behind it is in globals.css. */
+.dv-art {
+  pointer-events: none;
+  background: radial-gradient(ellipse 46% 50% at 58% 50%, rgb(32 117 97 / 0.22), transparent);
+}
+@media (min-width: 48rem) {
+  .dv-art {
+    background-image: radial-gradient(ellipse 46% 62% at 58% 50%, rgb(32 117 97 / 0.22), transparent);
+  }
+}

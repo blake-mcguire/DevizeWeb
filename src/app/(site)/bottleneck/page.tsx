@@ -52,7 +52,7 @@ export default function BottleneckPage() {
               </p>
             </div>
           </div>
-          <div className="min-w-0 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-5 md:p-10 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+          <div className="min-w-0 rounded-2xl border border-[var(--color-border)] bg-paper p-5 md:p-10 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
             <BottleneckQuiz />
           </div>
           <ul className="min-w-0 space-y-5 border-t border-[var(--color-border)] pt-7 lg:col-start-1 lg:row-start-2 lg:mt-9">

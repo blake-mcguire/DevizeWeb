@@ -69,7 +69,7 @@ function PlaybookBox({ playbook }: { playbook: PostMeta["playbook"] }) {
 
 function AuthorBox() {
   return (
-    <section aria-label="About the author" className="print-keep mt-12 flex gap-5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-6 md:p-7">
+    <section aria-label="About the author" className="print-keep mt-12 flex gap-5 rounded-lg border border-[var(--color-border)] bg-paper p-6 md:p-7">
       <Image src={AUTHOR.photo} alt="" width={72} height={72} className="h-[4.5rem] w-[4.5rem] shrink-0 rounded-full object-cover" />
       <div className="min-w-0">
         <p className="text-[1.125rem] font-extrabold tracking-[-0.02em] text-[var(--color-ink)]">{AUTHOR.name}</p>

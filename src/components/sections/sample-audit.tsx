@@ -13,7 +13,7 @@ export function SampleTag({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border border-[#B3261E]/35 bg-[#B3261E]/[0.08] px-2.5 py-0.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#B3261E]",
+        "inline-flex items-center rounded-full border border-dz-bad/50 bg-dz-bad/10 px-2.5 py-0.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-dz-bad",
         className
       )}
     >
@@ -32,7 +32,7 @@ export function SampleMapLegend({ className }: { className?: string }) {
         </li>
       ))}
       <li className="inline-flex items-center gap-1.5">
-        <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full bg-[#262A67]" />
+        <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full bg-dz-ink" />
         The business
       </li>
     </ul>
@@ -56,13 +56,13 @@ export function SampleMap({ className }: { className?: string }) {
       viewBox={`0 0 ${W} ${H}`}
       role="img"
       aria-label={label}
-      className={cn("block w-full h-auto rounded-xl bg-[#F3EFE7]", className)}
+      className={cn("block w-full h-auto rounded-xl bg-dz-wash", className)}
     >
       {/* Rings at 1, 3 and 5 miles. Named in the corner: on the ring they sit under the dots. */}
       {[1, 3, 5].map((mi) => (
-        <circle key={mi} cx={cx} cy={cy} r={mi * perMile} fill="none" stroke="#0F0D33" strokeOpacity="0.14" strokeDasharray="3 5" />
+        <circle key={mi} cx={cx} cy={cy} r={mi * perMile} fill="none" stroke="var(--c-ink)" strokeOpacity="0.14" strokeDasharray="3 5" />
       ))}
-      <text x={W - 12} y={H - 12} textAnchor="end" fontSize="11" fill="#5B5752">
+      <text x={W - 12} y={H - 12} textAnchor="end" fontSize="11" fill="var(--c-soft)">
         Rings at 1, 3 and 5 miles
       </text>
 
@@ -84,8 +84,8 @@ export function SampleMap({ className }: { className?: string }) {
       })}
 
       {/* The business */}
-      <circle cx={cx} cy={cy} r="20" fill="#262A67" fillOpacity="0.18" />
-      <circle cx={cx} cy={cy} r="11" fill="#262A67" stroke="#fff" strokeWidth="2.5" />
+      <circle cx={cx} cy={cy} r="20" fill="var(--c-ink)" fillOpacity="0.18" />
+      <circle cx={cx} cy={cy} r="11" fill="var(--c-ink)" stroke="#fff" strokeWidth="2.5" />
 
       {/* SAMPLE in the picture itself, so a screenshot keeps it */}
       <text
@@ -95,7 +95,7 @@ export function SampleMap({ className }: { className?: string }) {
         fontSize="86"
         fontWeight="700"
         letterSpacing="10"
-        fill="#B3261E"
+        fill="var(--c-bad)"
         fillOpacity="0.13"
         transform={`rotate(-24 ${cx} ${cy})`}
         style={{ fontFamily: "var(--font-space-grotesk), ui-sans-serif, sans-serif" }}
@@ -103,7 +103,7 @@ export function SampleMap({ className }: { className?: string }) {
         SAMPLE
       </text>
       <g>
-        <rect x="12" y="12" width="84" height="26" rx="13" fill="#B3261E" />
+        <rect x="12" y="12" width="84" height="26" rx="13" fill="var(--c-bad)" />
         <text
           x="54"
           y="29.5"

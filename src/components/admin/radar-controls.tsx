@@ -115,7 +115,7 @@ export function RadarItems({
                         type="checkbox"
                         checked={on}
                         onChange={() => toggle(item.id)}
-                        className="mt-1.5 h-4 w-4 shrink-0 accent-[#5a1fbf]"
+                        className="mt-1.5 h-4 w-4 shrink-0 accent-[var(--color-brand)]"
                       />
                       <span className="min-w-0">
                         <span className="flex flex-wrap items-baseline gap-x-3">

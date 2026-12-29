@@ -50,7 +50,7 @@ export default function SiteHeader() {
   return (
     <>
       {/* Thin bar first, so the white nav under it can stay stuck to the top on scroll. */}
-      <div className="bg-[var(--color-navy)] text-white print:hidden">
+      <div className="bg-dz-field text-white print:hidden">
         <div className="mx-auto flex h-9 w-full max-w-[76rem] items-center justify-between gap-4 px-5 text-[0.8125rem] md:px-6">
           <p className="text-white/80">Willis, Texas</p>
           <a

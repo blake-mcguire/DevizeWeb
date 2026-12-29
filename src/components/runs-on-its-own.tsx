@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { SEQUENCE, splitLabel, stepSentence, type Step } from "@/lib/runs-on-its-own";
 
@@ -9,11 +9,10 @@ import { SEQUENCE, splitLabel, stepSentence, type Step } from "@/lib/runs-on-its
  * "using the brand kit. it should also seamlessly lay onto the page"). One example client request
  * runs through the four systems with no one typing, drawn as the branch mark from the Devize logo:
  * one trunk, four branches, ring nodes at the tips. A grey branch is still typed in by hand; a lit
- * one runs on its own, in the brand gradient, with the tool it now runs in.
+ * one runs on its own, in the site's green, with the tool it now runs in.
  *
  * It sits straight on the section's own background (no box, no frame), so it reads as part of the
- * page. Colours and type are the brand kit's: brand purple #262a67, the #191A49 to #4f5ca6
- * gradient, periwinkle #8db0f7, ink #1e1b17, Inter.
+ * page. Colors are the site's (src/app/colors.css). Type is Inter.
  *
  * How it moves (the plan's build rules, and Blake on 16 Dec 2026: "should auto play and highlight
  * the card that its on as the node is brightened. and the it should pop out and have some depth
@@ -40,14 +39,14 @@ type Copy = {
   pause: string;
 };
 
-// The brand kit's colours, plus two greys for the parts still done by hand.
-const INK = "#1e1b17";
-const BRAND = "#262a67";
-const LILAC = "#8db0f7";
-const GREY_LINE = "#bfbab4";
-const GREY_ICON = "#857f77";
-// The grey step numbers are text, so they need 4.5:1 on the section's #f3efe7 (this is about 6:1).
-const GREY_TEXT = "#5b5752";
+// The brand kit's colours, plus rust for the parts still done by hand and green for the ones that run.
+const INK = "var(--c-ink)";
+const BRAND = "var(--c-mark)";
+const RUNNING = "var(--c-go)";
+const GREY_LINE = "var(--c-mid)";
+const HAND_ICON = "var(--c-stuck)";
+// The grey step numbers are text, so they need 4.5:1 on the section behind them.
+const GREY_TEXT = "var(--c-soft)";
 
 // The drawing, in a 400 x 262 box: four columns, ring nodes at y 104, the trunk's foot at y 258.
 // The diagonals rise at about 35 degrees, as in the logo's mark.
@@ -133,7 +132,6 @@ export function RunsOnItsOwn({ labels, copy, className }: { labels: readonly str
   const rootRef = useRef<HTMLDivElement>(null);
   const controls = useRef<{ toggle(): void } | null>(null);
   // One gradient id per copy on the page (a shared id paints from the first copy only).
-  const gradId = `roo-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const reduced = useSyncExternalStore(watchReduced, reducedNow, reducedOnServer);
 
   // The server and the first paint show the end frame, with nothing moving.
@@ -275,9 +273,9 @@ export function RunsOnItsOwn({ labels, copy, className }: { labels: readonly str
           <button
             type="button"
             onClick={onButton}
-            className="inline-flex items-center gap-2 rounded-full border leading-5 border-[rgba(15,13,51,0.14)] bg-paper px-3.5 py-1.5 text-[0.875rem] font-semibold text-[#1e1b17] transition-colors hover:border-[#262a67] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#262a67]"
+            className="inline-flex items-center gap-2 rounded-full border leading-5 border-[rgb(var(--c-shade)/0.14)] bg-paper px-3.5 py-1.5 text-[0.875rem] font-semibold text-dz-ink transition-colors hover:border-dz-mark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dz-mark"
           >
-            <svg aria-hidden="true" viewBox="0 0 12 12" className="h-3 w-3 text-[#262a67]" fill="currentColor">
+            <svg aria-hidden="true" viewBox="0 0 12 12" className="h-3 w-3 text-dz-mark" fill="currentColor">
               {run === "running" ? (
                 <>
                   <rect x="2" y="1.5" width="2.6" height="9" rx=".6" />
@@ -297,7 +295,7 @@ export function RunsOnItsOwn({ labels, copy, className }: { labels: readonly str
           <div className="absolute inset-x-0 bottom-3 flex justify-center">
             <span
               style={rise(shown === 0, 200)}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-dashed border-[#b7b2ac] px-2.5 py-1 text-[0.8125rem] font-semibold leading-tight text-[#5b5752]"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-dashed border-dz-stuck bg-paper px-2.5 py-1 text-[0.8125rem] font-semibold leading-tight text-dz-stuck-ink"
             >
               {copy.start}
             </span>
@@ -307,7 +305,7 @@ export function RunsOnItsOwn({ labels, copy, className }: { labels: readonly str
               {i === 3 ? (
                 <span
                   style={rise(shown === 4, EVENT_DELAYS[0])}
-                  className="flex w-[15.5rem] max-w-full items-start gap-2 rounded-2xl border border-[rgba(15,13,51,0.12)] bg-paper px-3 py-2.5 text-left text-[0.8125rem] font-semibold leading-snug text-[#1e1b17]"
+                  className="flex w-[15.5rem] max-w-full items-start gap-2 rounded-2xl border border-[rgb(var(--c-shade)/0.12)] bg-paper px-3 py-2.5 text-left text-[0.8125rem] font-semibold leading-snug text-dz-ink"
                 >
                   <svg aria-hidden="true" viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 shrink-0" fill="none" stroke={BRAND} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     {ICONS.phone}
@@ -324,10 +322,10 @@ export function RunsOnItsOwn({ labels, copy, className }: { labels: readonly str
                       style={rise(shown === i + 1, EVENT_DELAYS[j])}
                       className={cn(
                         "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[0.8125rem] font-semibold leading-tight",
-                        paid ? "border-[rgba(32,108,88,0.3)] bg-[#e8f6ee] text-[#206c58]" : "border-[rgba(15,13,51,0.12)] bg-paper text-[#1e1b17]"
+                        paid ? "border-dz-go-edge/40 bg-dz-go/20 text-dz-go-ink" : "border-[rgb(var(--c-shade)/0.12)] bg-paper text-dz-ink"
                       )}
                     >
-                      {incoming ? <span className="h-2 w-2 shrink-0 rounded-full bg-[#262a67]" /> : <span className={paid ? "text-[#206c58]" : "text-[#2e65c0]"}><Check /></span>}
+                      {incoming ? <span className="h-2 w-2 shrink-0 rounded-full bg-dz-mark" /> : <span className="text-dz-go-ink"><Check /></span>}
                       {event}
                     </span>
                   );
@@ -339,75 +337,70 @@ export function RunsOnItsOwn({ labels, copy, className }: { labels: readonly str
             <span
               key={i}
               style={{ left: `${12.5 + 25 * i}%`, ...fade(shown === i + 1, NODE_DELAY) }}
-              className="absolute bottom-0 h-3 w-[1.6px] -translate-x-1/2 bg-[#262a67]"
+              className="absolute bottom-0 h-3 w-[1.6px] -translate-x-1/2 bg-dz-mark"
             />
           ))}
         </div>
 
-        <svg viewBox="0 0 400 262" className="block h-auto w-full overflow-visible" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id={gradId} gradientUnits="userSpaceOnUse" x1="0" y1="258" x2="0" y2={NODE_Y}>
-              <stop offset="0" stopColor="#191A49" />
-              <stop offset="1" stopColor="#4f5ca6" />
-            </linearGradient>
-          </defs>
+        <div className="dv-map dv-map-tree">
+          <svg viewBox="0 0 400 262" className="block h-auto w-full overflow-visible" aria-hidden="true" focusable="false">
+            {/* The four systems, as on the cards beside it. */}
+            {labels.map((label, i) => {
+              const [first, rest] = splitLabel(label);
+              return (
+                <text key={label} textAnchor="middle" fill={INK} fontSize="15" fontWeight="700" letterSpacing="-0.15">
+                  <tspan x={COLS[i]} y="16">{first}</tspan>
+                  <tspan x={COLS[i]} y="34">{rest}</tspan>
+                </text>
+              );
+            })}
 
-          {/* The four systems, as on the cards beside it. */}
-          {labels.map((label, i) => {
-            const [first, rest] = splitLabel(label);
-            return (
-              <text key={label} textAnchor="middle" fill={INK} fontSize="15" fontWeight="700" letterSpacing="-0.15">
-                <tspan x={COLS[i]} y="16">{first}</tspan>
-                <tspan x={COLS[i]} y="34">{rest}</tspan>
-              </text>
-            );
-          })}
+            {/* The tree: grey underneath, each branch drawn over in green as it starts running on its own. */}
+            {GREY_PATHS.map((d) => (
+              <path key={d} d={d} fill="none" stroke={GREY_LINE} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+            ))}
+            {LIT_PATHS.map((d, i) => (
+              <path
+                key={d}
+                d={d}
+                pathLength={1}
+                fill="none"
+                stroke="var(--c-wire)"
+                strokeWidth="6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeDasharray="1 2"
+                style={{ strokeDashoffset: lit(i) ? 0 : 1.02, transition: moving ? `stroke-dashoffset ${DRAW_MS}ms ${ease}` : "none" }}
+              />
+            ))}
 
-          {/* The tree: grey underneath, each branch drawn over in the gradient as it starts running on its own. */}
-          {GREY_PATHS.map((d) => (
-            <path key={d} d={d} fill="none" stroke={GREY_LINE} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-          ))}
-          {LIT_PATHS.map((d, i) => (
-            <path
-              key={d}
-              d={d}
-              pathLength={1}
-              fill="none"
-              stroke={`url(#${gradId})`}
-              strokeWidth="6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeDasharray="1 2"
-              style={{ strokeDashoffset: lit(i) ? 0 : 1.02, transition: moving ? `stroke-dashoffset ${DRAW_MS}ms ${ease}` : "none" }}
-            />
-          ))}
-
-          {/* Ring nodes, numbered to match the cards. */}
-          {COLS.map((x, i) => (
-            <g key={x}>
-              <circle cx={x} cy={NODE_Y} r="10" strokeWidth="5" stroke={GREY_LINE} style={{ fill: "var(--color-surface-raised)" }} />
-              <circle cx={x} cy={NODE_Y} r="10" strokeWidth="5" stroke={BRAND} fill={LILAC} style={fade(lit(i), NODE_DELAY - 100)} />
-              <text x={x - 25} y={NODE_Y + 5} textAnchor="middle" fontSize="13" fontWeight="800" fill={GREY_TEXT} style={fade(!lit(i), 0, 300, NODE_DELAY - 100)}>
-                {i + 1}
-              </text>
-              <text x={x - 25} y={NODE_Y + 5} textAnchor="middle" fontSize="13" fontWeight="800" fill={BRAND} style={fade(lit(i), NODE_DELAY - 100)}>
-                {i + 1}
-              </text>
-            </g>
-          ))}
-
-          {/* By hand (a person on the clock) until the branch lights, then the tool it runs in. */}
-          {COLS.map((x, i) => (
-            <g key={x} transform={`translate(${x - 15} 47) scale(1.25)`} fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <g stroke={GREY_ICON} style={fade(!lit(i), 0, 300, NODE_DELAY)}>
-                {ICONS.hand}
+            {/* Ring nodes, numbered to match the cards. */}
+            {COLS.map((x, i) => (
+              <g key={x}>
+                <circle cx={x} cy={NODE_Y} r="10" strokeWidth="5" stroke={GREY_LINE} style={{ fill: "var(--color-surface-raised)" }} />
+                <circle cx={x} cy={NODE_Y} r="10" strokeWidth="5" stroke={BRAND} fill={RUNNING} style={fade(lit(i), NODE_DELAY - 100)} />
+                <text x={x - 25} y={NODE_Y + 5} textAnchor="middle" fontSize="13" fontWeight="800" fill={GREY_TEXT} style={fade(!lit(i), 0, 300, NODE_DELAY - 100)}>
+                  {i + 1}
+                </text>
+                <text x={x - 25} y={NODE_Y + 5} textAnchor="middle" fontSize="13" fontWeight="800" fill={BRAND} style={fade(lit(i), NODE_DELAY - 100)}>
+                  {i + 1}
+                </text>
               </g>
-              <g stroke={BRAND} style={fade(lit(i), NODE_DELAY)}>
-                {ICONS[TOOLS[i]]}
+            ))}
+
+            {/* By hand (a person on the clock) until the branch lights, then the tool it runs in. */}
+            {COLS.map((x, i) => (
+              <g key={x} transform={`translate(${x - 15} 47) scale(1.25)`} fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <g stroke={HAND_ICON} style={fade(!lit(i), 0, 300, NODE_DELAY)}>
+                  {ICONS.hand}
+                </g>
+                <g stroke={BRAND} style={fade(lit(i), NODE_DELAY)}>
+                  {ICONS[TOOLS[i]]}
+                </g>
               </g>
-            </g>
-          ))}
-        </svg>
+            ))}
+          </svg>
+        </div>
 
         <p className="sr-only">{copy.srIntro}</p>
         <ol className="sr-only">
@@ -415,7 +408,7 @@ export function RunsOnItsOwn({ labels, copy, className }: { labels: readonly str
             <li key={label}>{stepSentence(label, copy.events[i] ?? [])}</li>
           ))}
         </ol>
-        <figcaption style={fade(shown === 4, 1100)} className="mt-3 text-[1.0625rem] font-extrabold leading-snug tracking-[-0.01em] text-[#1e1b17]">
+        <figcaption style={fade(shown === 4, 1100)} className="mt-3 text-[1.0625rem] font-extrabold leading-snug tracking-[-0.01em] text-dz-ink">
           {copy.caption}
         </figcaption>
       </figure>

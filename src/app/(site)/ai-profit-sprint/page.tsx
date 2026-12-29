@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AuditRequest } from "@/components/audit-request";
 import { GuaranteeCard } from "@/components/guarantee-card";
 import { JsonLd } from "@/components/json-ld";
+import { EDGE, Tile } from "@/components/nodes";
 import { Container, Eyebrow, FaqList, H2, HeroImage, Section } from "@/components/page-parts";
 import { RunsOnItsOwn } from "@/components/runs-on-its-own";
 import { ScratchedBooks } from "@/components/scratched-books";
@@ -102,7 +103,7 @@ function SprintVideo() {
         </svg>
       </span>
       <p className="text-sm font-bold text-white">The video goes here.</p>
-      <p className="max-w-sm text-sm text-white/70">Set SPRINT_VSL.src in src/lib/vsl.ts. Production leaves this space out until then.</p>
+      <p className="max-w-sm text-sm text-[var(--color-on-dark-soft)]">Set SPRINT_VSL.src in src/lib/vsl.ts. Production leaves this space out until then.</p>
     </div>
   );
 }
@@ -116,7 +117,7 @@ function SprintVideo() {
  */
 function OfferSheet() {
   return (
-    <div className="print-keep mx-auto w-full max-w-[54rem] overflow-hidden rounded-2xl xl:max-w-none border border-[var(--color-border)] bg-paper shadow-[0_32px_64px_-44px_rgba(15,13,51,0.5)]">
+    <div className="print-keep mx-auto w-full max-w-[54rem] overflow-hidden rounded-2xl xl:max-w-none border border-[var(--color-border)] bg-paper shadow-[0_32px_64px_-44px_rgb(var(--c-shade)/0.5)]">
       <div className="px-6 pt-8 pb-5 text-center md:px-14 md:pt-7 md:pb-5 xl:px-9">
         <Eyebrow>{WHAT_YOU_GET.eyebrow}</Eyebrow>
         <h2 className="mt-3 font-[family-name:var(--font-display)] text-[1.875rem] leading-[1.08] text-[var(--color-ink)] [text-wrap:balance] md:text-[2.5rem] xl:text-[2.125rem]">
@@ -161,7 +162,7 @@ function OfferSheet() {
  */
 function CapNumber() {
   return (
-    <p className="font-[family-name:var(--font-display)] text-[6rem] leading-[0.8] text-[var(--color-brand)] md:text-[8rem]">
+    <p className="font-[family-name:var(--font-display)] text-[6rem] leading-[0.8] text-[var(--color-ink)] md:text-[8rem]">
       {SPRINT_CAP}
     </p>
   );
@@ -188,9 +189,7 @@ export default function SprintPage() {
         window. Words centred (16 Dec 2026: "Yes, center them").
       */}
       <section className="relative isolate overflow-hidden bg-[var(--color-navy)]">
-        <HeroImage src="/hero-bg.jpg" />
-        {/* HeroImage darkens the left, for left-set words. These are centred, so the whole image goes darker. */}
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#0F0D33]/55" />
+        <HeroImage />
         <Container
           className={cn(
             "flex min-h-[calc(100svh_-_var(--hdr))] flex-col items-center justify-center pb-8 pt-6 text-center [--hdr:6.5625rem] md:pb-10 md:pt-10 lg:[--hdr:7.3125rem] [@media(min-width:48rem)_and_(orientation:landscape)_and_(min-height:33.5rem)]:py-[calc(1.25rem_+_var(--t))] [@media(min-width:48rem)_and_(orientation:landscape)_and_(min-height:33.5rem)]:[--t:clamp(0rem,(100svh_-_50rem)/8.75,1rem)]",
@@ -198,7 +197,7 @@ export default function SprintPage() {
           )}
         >
           <div className="w-full min-w-0 shrink-0">
-            <p className="text-sm font-bold uppercase tracking-[0.14em] text-white/80">{SPRINT_NAME}</p>
+            <p className="text-sm font-bold uppercase tracking-[0.14em] text-[var(--color-on-dark-soft)]">{SPRINT_NAME}</p>
             <p className="mx-auto mt-2.5 max-w-2xl font-[family-name:var(--font-display)] text-[1.1875rem] leading-tight text-[var(--color-lilac)] [text-wrap:balance] md:mt-3 md:text-[1.5rem] lg:max-w-4xl [@media(min-width:48rem)_and_(orientation:landscape)_and_(min-height:33.5rem)]:mt-[calc(.5rem_+_var(--t)*.25)] [@media(min-width:48rem)_and_(orientation:landscape)_and_(min-height:33.5rem)]:text-[length:calc(1.3125rem_+_var(--t)*.1875)]">
               {SPRINT_HERO.eyebrow}
             </p>
@@ -218,7 +217,7 @@ export default function SprintPage() {
             <Button href={BOOK} native variant="white" size="lg">
               {SPRINT_CTA.button}
             </Button>
-            <p className="mx-auto mt-3 max-w-xl text-[0.875rem] leading-relaxed text-white/75 md:mt-4 md:text-[0.9375rem] lg:max-w-2xl [@media(min-width:48rem)_and_(orientation:landscape)_and_(min-height:33.5rem)]:mt-[calc(.5rem_+_var(--t)*.25)] [@media(min-width:48rem)_and_(orientation:landscape)_and_(min-height:33.5rem)]:text-[length:calc(.875rem_+_var(--t)*.0625)]">{SPRINT_HERO.trust}</p>
+            <p className="mx-auto mt-3 max-w-xl text-[0.875rem] leading-relaxed text-[var(--color-on-dark-soft)] md:mt-4 md:text-[0.9375rem] lg:max-w-2xl [@media(min-width:48rem)_and_(orientation:landscape)_and_(min-height:33.5rem)]:mt-[calc(.5rem_+_var(--t)*.25)] [@media(min-width:48rem)_and_(orientation:landscape)_and_(min-height:33.5rem)]:text-[length:calc(.875rem_+_var(--t)*.0625)]">{SPRINT_HERO.trust}</p>
           </div>
         </Container>
       </section>
@@ -237,14 +236,17 @@ export default function SprintPage() {
             <H2 className="mt-3">{SPRINT_SYMPTOMS.head}</H2>
           </div>
           <div className="min-w-0">
-            <ul className="border-l-[3px] border-[var(--color-brand)]">
+            {/* Each sign is a stuck node, wired down to the way out. */}
+            <ul className="space-y-6">
               {SPRINT_SYMPTOMS.items.map((line) => (
-                <li key={line} className="border-b border-[var(--color-border)] py-4 pl-6 text-lg leading-relaxed text-[var(--color-ink-soft)] last:border-b-0">
-                  {line}
+                <li key={line} className={cn("relative flex items-center gap-4 rounded-[14px] bg-paper p-4 text-lg leading-relaxed text-[var(--color-ink)] md:p-5", EDGE.stuck)}>
+                  <Tile icon="warn" tone="stuck" />
+                  <span className="min-w-0">{line}</span>
+                  <span aria-hidden="true" className="absolute left-[2.375rem] top-full mt-0.5 h-[1.375rem] w-[3px] bg-dz-stuck md:left-[2.625rem]" />
                 </li>
               ))}
             </ul>
-            <p className="mt-8 text-lg font-bold leading-relaxed text-[var(--color-ink)]">{SPRINT_SYMPTOMS.reality}</p>
+            <p className="on-navy mt-6 rounded-[14px] border-[3px] border-dz-go-field bg-dz-node p-6 text-lg font-bold leading-relaxed text-white md:p-7">{SPRINT_SYMPTOMS.reality}</p>
           </div>
         </div>
       </Section>
@@ -273,17 +275,17 @@ export default function SprintPage() {
                 data-system-card
                 // Blake, 16 Dec: as its node lights, the card "should pop out and have some depth added". The animation
                 // sets data-active; the lift waits 600ms so it lands with the node, and drops back at once.
-                className="relative rounded-lg border border-[var(--color-border)] bg-paper px-5 py-3 transition-[translate,scale,box-shadow,border-color] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none md:px-6 data-[active=true]:z-10 data-[active=true]:-translate-y-1.5 data-[active=true]:scale-[1.02] data-[active=true]:border-[rgba(38,42,103,0.45)] data-[active=true]:shadow-[0_28px_56px_-24px_rgba(15,13,51,0.35),0_10px_20px_-10px_rgba(15,13,51,0.18)] data-[active=true]:delay-[600ms]"
+                className="relative rounded-[14px] border-2 border-[var(--color-border)] bg-paper px-5 py-3 transition-[translate,scale,box-shadow,border-color] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none md:px-6 data-[active=true]:z-10 data-[active=true]:-translate-y-1.5 data-[active=true]:scale-[1.02] data-[active=true]:border-dz-go data-[active=true]:shadow-[0_28px_56px_-24px_rgb(var(--c-shade)/0.35),0_10px_20px_-10px_rgb(var(--c-shade)/0.18)] data-[active=true]:delay-[600ms]"
               >
                 <div className="flex items-baseline gap-3">
-                  <span aria-hidden="true" className="font-[family-name:var(--font-display)] text-[1.5rem] leading-none text-[var(--color-brand)]">
+                  <span aria-hidden="true" className="font-[family-name:var(--font-display)] text-[1.5rem] leading-none text-[var(--color-ink)]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="text-sm font-bold uppercase tracking-[0.1em] text-[var(--color-ink)]">{s.label}</h3>
                 </div>
                 <p className="mt-1 text-[0.9375rem] leading-[1.5] text-[var(--color-ink-soft)]">{s.story}</p>
                 {/* 17 Dec 2026 (blind review, at Blake's word: "make the other changes they suggested"): one example of a fix, the kind the roadmap's shortlist shows. */}
-                <p className="mt-1.5 text-[0.875rem] font-bold text-[var(--color-brand)]">Example fix: {s.fix}</p>
+                <p className="mt-1.5 text-[0.875rem] font-bold text-[var(--color-success)]">Example fix: {s.fix}</p>
               </li>
             ))}
           </ol>
@@ -303,7 +305,7 @@ export default function SprintPage() {
         <ul className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-border)] md:grid-cols-3">
           {SPRINT_TIMELINE.totals.map((t) => (
             <li key={t.big} className="min-w-0 bg-paper px-6 py-5 md:px-7 md:py-6">
-              <p className="font-[family-name:var(--font-display)] text-[1.875rem] leading-tight text-[var(--color-brand)] md:text-[2.125rem]">{t.big}</p>
+              <p className="font-[family-name:var(--font-display)] text-[1.875rem] leading-tight text-[var(--color-ink)] md:text-[2.125rem]">{t.big}</p>
               <p className="mt-2 leading-snug text-[var(--color-ink-soft)]">{t.label}</p>
             </li>
           ))}
@@ -339,7 +341,7 @@ export default function SprintPage() {
         <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-[auto_minmax(0,1fr)] md:gap-10">
           <CapNumber />
           <div className="min-w-0 max-w-3xl">
-            <p className="font-[family-name:var(--font-display)] text-[1.5rem] leading-[1.2] text-[var(--color-brand)] md:text-[1.75rem]">{SPRINT_PROOF.cap}</p>
+            <p className="font-[family-name:var(--font-display)] text-[1.5rem] leading-[1.2] text-[var(--color-ink)] md:text-[1.75rem]">{SPRINT_PROOF.cap}</p>
             <p className="mt-4 text-lg leading-relaxed text-[var(--color-ink-soft)]">{SPRINT_LIMITED.body}</p>
             {/* Blake: rotate this line each quarter. */}
             <p className="mt-4 text-lg font-bold leading-relaxed text-[var(--color-ink)]">{SPRINT_LIMITED.seasonal}</p>
@@ -351,7 +353,7 @@ export default function SprintPage() {
       <Section id="no-time" tint>
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
           <div className="min-w-0">
-            <p className="text-sm font-bold uppercase tracking-[0.08em] text-[var(--color-brand)]">{SPRINT_NO_TIME.eyebrow}</p>
+            <p className="text-sm font-bold uppercase tracking-[0.08em] text-[var(--color-ink-soft)]">{SPRINT_NO_TIME.eyebrow}</p>
             <H2 className="mt-3">{SPRINT_NO_TIME.head}</H2>
           </div>
           <div className="min-w-0 space-y-5 text-lg leading-relaxed text-[var(--color-ink-soft)] lg:pt-9">
@@ -392,7 +394,7 @@ export default function SprintPage() {
             <ul className="mt-3 space-y-2.5 text-lg text-[var(--color-ink-soft)]">
               {WHO_FOR.yes.map((line) => (
                 <li key={line} className="flex gap-3">
-                  <span aria-hidden="true" className="font-bold text-[var(--color-accent,var(--color-brand))]">✓</span>
+                  <span aria-hidden="true" className="font-bold text-[var(--color-success)]">✓</span>
                   {line}
                 </li>
               ))}

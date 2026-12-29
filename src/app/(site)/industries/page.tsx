@@ -45,11 +45,11 @@ export default function IndustriesPage() {
                   <ul className="mt-10 grid grid-cols-1 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-y-16">
                     {members.map((industry, i) => (
                       <li key={industry.slug} className={`flex min-w-0 flex-col lg:px-9 ${i % 3 === 0 ? "lg:pl-0" : "lg:border-l lg:border-[var(--color-border)]"}`}>
-                        <span className="grid h-14 w-14 place-items-center rounded-full bg-white/10 text-[var(--color-lilac)]">
+                        <span className="grid h-14 w-14 place-items-center rounded-[12px] bg-dz-tile text-dz-on-tile">
                           <TradeIcon slug={industry.slug} className="h-7 w-7" />
                         </span>
                         <h3 className="mt-5 font-[family-name:var(--font-display)] text-[1.75rem] leading-[1.12] text-white">{industry.name}</h3>
-                        <p className="mt-3 text-[1.1875rem] font-bold leading-snug text-white">{industry.hook}</p>
+                        <p className="mt-3 text-[1.1875rem] font-bold leading-snug text-dz-pen">{industry.hook}</p>
                         <p className="mt-3 text-[0.95rem] leading-relaxed text-white/85">{industry.line}</p>
                         <div className="mt-auto pt-6">
                           <ArrowLink href={`/industries/${industry.slug}`} tone="light" ariaLabel={`Read the ${industry.name} page`}>

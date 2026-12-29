@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 };
 
 const RESULT: Record<CheckResult, { mark: string; label: string; cls: string }> = {
-  pass: { mark: "✓", label: "Pass", cls: "text-[#206C58] bg-[#449880]/10 border-[#449880]/30" },
-  gap: { mark: "✗", label: "Gap", cls: "text-[#B3261E] bg-[#B3261E]/[0.07] border-[#B3261E]/25" },
+  pass: { mark: "✓", label: "Pass", cls: "text-dz-go-ink bg-dz-go/15 border-dz-go/60" },
+  gap: { mark: "✗", label: "Gap", cls: "text-dz-bad bg-dz-bad/10 border-dz-bad/50" },
   part: { mark: "!", label: "In part", cls: "text-[#8D5D1C] bg-[#E0A500]/15 border-[#E0A500]/40" },
 };
 
@@ -75,7 +75,7 @@ export default function SampleAuditPage() {
       </PageHero>
 
       <Section className="pb-0 md:pb-0">
-        <div className="rounded-lg border border-[var(--color-ink)]/15 bg-[var(--color-surface-raised)] p-6 md:p-7">
+        <div className="rounded-lg border border-[var(--color-ink)]/15 bg-paper p-6 md:p-7">
           <p className="text-lg text-[var(--color-ink)] leading-relaxed">{SAMPLE_NOTE}</p>
         </div>
       </Section>
@@ -148,7 +148,7 @@ export default function SampleAuditPage() {
           </div>
         </div>
 
-        <div className="mt-6 rounded-lg border border-[var(--color-ink)]/15 bg-[var(--color-surface-raised)] p-5 md:p-6">
+        <div className="mt-6 rounded-lg border border-[var(--color-ink)]/15 bg-paper p-5 md:p-6">
           <p className="text-[var(--color-ink)] leading-relaxed">
             <span className="font-medium">What the map shows.</span>{" "}
             The dots near the business do best, and that comes down to distance. Nobody can

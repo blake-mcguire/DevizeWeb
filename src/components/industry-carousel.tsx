@@ -134,11 +134,11 @@ export function IndustryCarousel({ cards }: { cards: IndustryCard[] }) {
       >
         {cards.map((card) => (
           <li key={card.href} className="w-full shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-3.75rem)/4)]">
-            <div className="group relative flex h-full min-h-[21rem] flex-col border border-[var(--color-border)] bg-paper p-6 transition-[border-color,box-shadow] hover:border-[var(--color-brand)] hover:shadow-[0_24px_40px_-28px_rgba(15,13,51,0.5)] focus-within:border-[var(--color-brand)] focus-within:ring-1 focus-within:ring-[var(--color-brand)]">
+            <div className="group relative flex h-full min-h-[21rem] flex-col rounded-[14px] border-2 border-[var(--color-border)] bg-paper p-6 transition-[border-color,box-shadow] hover:border-[var(--color-brand)] hover:shadow-[0_24px_40px_-28px_rgb(var(--c-shade)/0.5)] focus-within:border-[var(--color-brand)] focus-within:ring-1 focus-within:ring-[var(--color-brand)]">
               <h3 className="min-h-[3.54em] text-[1.3125rem] font-extrabold leading-[1.18] tracking-[-0.025em] text-[var(--color-ink)]">{card.hook}</h3>
               <p className="fade-out mt-3 overflow-hidden text-base leading-relaxed text-[var(--color-ink-soft)] sm:h-[8.5rem]">{card.line}</p>
               <p className="mt-auto flex items-center gap-3 pt-3">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[var(--color-surface-raised)] text-[var(--color-brand)] transition-colors group-hover:bg-[var(--color-brand)] group-hover:text-white">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[10px] bg-dz-mark text-white">
                   <TradeIcon slug={card.slug} className="h-6 w-6" />
                 </span>
                 <Link
@@ -147,7 +147,7 @@ export function IndustryCarousel({ cards }: { cards: IndustryCard[] }) {
                 >
                   {card.name}
                 </Link>
-                <span aria-hidden="true" className="ml-auto grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[var(--color-panel)] text-white transition-transform duration-200 group-hover:translate-x-0.5">
+                <span aria-hidden="true" className="ml-auto grid h-8 w-8 shrink-0 place-items-center rounded-full bg-dz-solid text-white transition-transform duration-200 group-hover:translate-x-0.5">
                   <svg width="14" height="14" viewBox="0 0 18 18" fill="none">
                     <path d="M2.5 9h12.5M10 3.75 15.25 9 10 14.25" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>

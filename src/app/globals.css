@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./colors.css";
 
 :root {
   --color-ink: #1C2A39;
@@ -126,11 +127,10 @@ body::before {
 /* The home hero's typed words (Blake, 16 Dec: plain lilac, then paler lavender and then white were all
    wrong; "make it a brighter gradient as it was before but brighter"; then "white with a purplish gradient
    rather than purple with a whiteish gradient"). Mostly white, fading into colour toward the end.
-   Midnight Ledger palette (Blake, 23 Dec 2026): the glow is off, since a glow reads as hype. The fade
-   ended in periwinkle for a day, then went back to a calm lavender, since blue stays off the main words. The caret keeps the span's own
-   solid colour, since the words' colour is see-through to show the gradient. */
+   Since 28 Dec 2026 it ends in light orange. The caret keeps the span's own solid
+   color, since the words' color is see-through to show the gradient. */
 .typing-bright .typing-text::before {
-  background-image: linear-gradient(90deg, #ffffff 0%, #f1f0fb 35%, #dcdaf5 70%, #c6c6f1 100%);
+  background-image: linear-gradient(90deg, var(--c-on-field) 0%, var(--c-on-field) 30%, var(--c-pen) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -180,51 +180,47 @@ html:has(.site-chrome) {
   scroll-padding-top: 6.5rem;
 }
 body:has(.site-chrome) {
-  /* The site's white. Sections, cards, the header and its menus all use bg-paper,
-     so a card still matches the page the way it did on white. */
-  --color-paper: #F9F7F2;
-  background: var(--color-paper);
-  color: #1e1b17;
+  /* Cards, the header and its menus use bg-paper. */
+  --color-paper: var(--c-card);
+  /* The page itself: the light surface, never plain white. */
+  background: var(--c-page);
+  color: var(--c-ink);
 }
 body:has(.site-chrome)::before {
   display: none;
 }
 
-/* The Midnight Ledger palette (Blake, 23 Dec 2026, "Lets go with midnight ledger"), in its bolder
-   "Deep Ink" form (same day: "Make it bolder", then "Deep Ink"; then "some of the purples ... still feel too
-   vibrant", so the indigo family is about 30% less saturated and leans navy). Warm paper, warm graphite ink, a
-   midnight navy frame, one deep indigo-ink for every action on paper, and one bright periwinkle "pen"
-   for labels, checkmarks and the line through cut costs. Sea green marks the money you keep.
-   Brand is the only clickable colour on paper; periwinkle is the only one on navy. All text pairs pass
-   WCAG AA (research, tokens and contrast table: docs/palette-research-2026-12-23.json, kept local). */
+/* What each shared color name means here. The values are in colors.css (28 Dec 2026). These flip on a
+   dark section, below; the dz-* names in colors.css never do. */
 .site-chrome {
-  --color-ink: #1e1b17;
-  --color-ink-soft: #47433e;
-  --color-ink-muted: #5b5752;
+  --color-ink: var(--c-ink);
+  --color-ink-soft: var(--c-soft);
+  --color-ink-muted: var(--c-soft);
   --color-surface: var(--color-paper);
   --color-surface-soft: var(--color-paper);
-  --color-surface-raised: #f3efe7;
-  --color-border: #dad5cd;
-  --color-border-strong: #857f77;
-  --color-brand: #262a67;
-  --color-brand-hover: #383e87;
-  --color-panel: #262a67;
-  --color-navy: #0f0d33;
-  --color-navy-raised: #1c1c43;
-  --color-navy-deep: #080721;
-  /* Blue is for small marks only: checkmarks, dots, bars, the line through cut costs, picture details
-     (Blake, 23 Dec 2026: "The Blue on the buttons does feel a little strange ... Its a good accent just not on the main text and the buttons", then "The Buttons should be white or the deeper purple").
-     Words on navy use white, or this calm lavender for short labels; eyebrows on paper use the deep indigo. */
-  --color-lilac: #cfccf1;
-  --color-eyebrow: #262a67;
-  --color-accent: #2e65c0;
-  --color-accent-tint: #e7effe;
-  --color-on-dark-soft: #dfe1e9;
-  --color-on-dark-muted: #babdcb;
-  --color-success: #206c58;
+  --color-surface-raised: var(--c-wash);
+  --color-border: var(--c-line);
+  --color-border-strong: var(--c-wire);
+  --color-brand: var(--c-mark);
+  --color-brand-hover: var(--c-solid-hover);
+  --color-panel: var(--c-field);
+  --color-navy: var(--c-field);
+  --color-navy-raised: var(--c-node);
+  --color-navy-deep: var(--c-field);
+  --color-lilac: var(--c-pen);
+  --color-eyebrow: var(--c-soft);
+  --color-accent: var(--c-mark);
+  --color-accent-tint: var(--c-wash);
+  --color-on-dark-soft: var(--c-on-field-soft);
+  --color-on-dark-muted: var(--c-on-field-soft);
+  --color-success: var(--c-go-ink);
   --color-warning: #8d5d1c;
-  --color-error: #b3261e;
-  --gradient-brand: linear-gradient(#262a67, #262a67);
+  --color-error: var(--c-bad);
+  --gradient-brand: linear-gradient(var(--c-ink), var(--c-ink));
+  /* The round arrow link on a dark section. */
+  --c-arrow: #ffffff;
+  --c-on-arrow: var(--c-solid-hover);
+  --c-arrow-text: #ffffff;
   --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --slant: clamp(1.75rem, 5vw, 5rem);
 }
@@ -254,41 +250,148 @@ body:has(.site-chrome)::before {
   font-size: 1.0625rem;
 }
 
-/* Anything on navy or on the solid purple panel. The tokens flip, so a heading or a
-   source link inside needs no colours of its own. A paper (or white) card inside flips back. */
+/* Anything on a dark section. The names flip, so a heading or a source link inside needs no colors of its own. A paper
+   (or white) card inside flips back. */
 .site-chrome .on-navy {
-  --color-ink: #fff;
-  --color-ink-soft: #dfe1e9;
-  --color-ink-muted: #babdcb;
-  --color-border: rgba(255, 255, 255, 0.22);
-  --color-surface-raised: rgba(255, 255, 255, 0.08);
-  --color-brand: #ffffff;
-  --color-eyebrow: #cfccf1;
-  --color-accent: #aac8fe;
-  --color-success: #79d2b7;
+  --color-ink: var(--c-on-field);
+  --color-ink-soft: var(--c-on-field-soft);
+  --color-ink-muted: var(--c-on-field-soft);
+  --color-border: var(--c-field-line);
+  --color-surface-raised: var(--c-node);
+  --color-brand: var(--c-pen);
+  --color-eyebrow: var(--c-pen);
+  --color-accent: var(--c-pen);
+  --color-success: var(--c-go-field);
   --color-warning: #f2c275;
-  --color-error: #f28881;
+  --color-error: #ffb59c;
   --gradient-brand: linear-gradient(#ffffff, #ffffff);
-  color: #fff;
+  color: var(--c-on-field);
 }
 .site-chrome .on-navy .bg-paper,
 .site-chrome .on-navy .bg-white,
 .site-chrome .on-navy .on-light {
-  --color-ink: #1e1b17;
-  --color-ink-soft: #47433e;
-  --color-ink-muted: #5b5752;
-  --color-border: #dad5cd;
-  --color-surface-raised: #f3efe7;
-  --color-brand: #262a67;
-  --color-brand-hover: #383e87;
-  --color-eyebrow: #262a67;
-  --color-accent: #2e65c0;
-  --color-accent-tint: #e7effe;
-  --color-success: #206c58;
+  --color-ink: var(--c-ink);
+  --color-ink-soft: var(--c-soft);
+  --color-ink-muted: var(--c-soft);
+  --color-border: var(--c-line);
+  --color-surface-raised: var(--c-wash);
+  --color-brand: var(--c-mark);
+  --color-brand-hover: var(--c-solid-hover);
+  --color-eyebrow: var(--c-soft);
+  --color-accent: var(--c-mark);
+  --color-accent-tint: var(--c-wash);
+  --color-success: var(--c-go-ink);
   --color-warning: #8d5d1c;
-  --color-error: #b3261e;
-  --gradient-brand: linear-gradient(#262a67, #262a67);
-  color: #1e1b17;
+  --color-error: var(--c-bad);
+  --gradient-brand: linear-gradient(var(--c-ink), var(--c-ink));
+  color: var(--c-ink);
+}
+
+/* Light sections are see-through, so the page's own color shows; cards stay white. */
+.site-chrome section.bg-paper:not([class*="rounded"]),
+.site-chrome aside.bg-paper,
+.site-chrome header.bg-paper:not(.sticky),
+.site-chrome div.bg-paper:has(> section) {
+  background-color: transparent;
+}
+/* The dot grid. Blake, 28 Dec 2026: it "adds texture to certain parts but does not need to be everywhere", then, on seeing
+   it used with a purpose, "add in the dots". One spacing on every page, and only behind something drawn or mapped (the
+   hero's loop, the wheel, the tree, a job's path, the Sprint's board) or in the open part of a dark section. It fades out
+   before it reaches any words. */
+.site-chrome {
+  --dots: radial-gradient(circle, var(--c-dots) 1.05px, transparent 1.45px);
+  --dots-on-dark: radial-gradient(circle, var(--c-dots-on-dark) 1.05px, transparent 1.45px);
+}
+/* Behind the hero's loop: under the words on a phone, beside them on a wide screen. */
+.site-chrome .dv-dots {
+  --art: clamp(15rem, 80vw, 24rem); /* the loop's height on a phone (hero.tsx) */
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  background: var(--dots-on-dark) 50% 50% / 20px 20px;
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 4rem calc(var(--art) - 4rem), transparent calc(var(--art) - 0.5rem));
+  mask-image: linear-gradient(to top, transparent, #000 4rem calc(var(--art) - 4rem), transparent calc(var(--art) - 0.5rem));
+}
+@media (min-width: 48rem) {
+  .site-chrome .dv-dots {
+    --words: 57%; /* where the words can end: over half the width until the page stops growing */
+    -webkit-mask-image: linear-gradient(90deg, transparent var(--words), #000 calc(var(--words) + 18%)), linear-gradient(#000 78%, transparent);
+    mask-image: linear-gradient(90deg, transparent var(--words), #000 calc(var(--words) + 18%)), linear-gradient(#000 78%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+}
+@media (min-width: 80rem) {
+  .site-chrome .dv-dots {
+    --words: 48%;
+  }
+}
+.site-chrome .dv-map {
+  position: relative;
+  isolation: isolate;
+}
+.site-chrome .dv-map::before {
+  content: "";
+  position: absolute;
+  inset: -2.5rem -1.25rem;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--dots) 50% 50% / 20px 20px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14% 86%, transparent), linear-gradient(transparent, #000 14% 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14% 86%, transparent), linear-gradient(transparent, #000 14% 86%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+/* Around the wheel, never through it or behind its words. */
+.site-chrome .dv-map-ring::before {
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent 90%, #000 95%), linear-gradient(90deg, transparent, #000 9% 91%, transparent), linear-gradient(transparent, #000 9% 91%, transparent);
+  mask-image: radial-gradient(circle closest-side, transparent 90%, #000 95%), linear-gradient(90deg, transparent, #000 9% 91%, transparent), linear-gradient(transparent, #000 9% 91%, transparent);
+}
+/* Behind the tree's branches only: from under the numbered circles to the foot of the trunk, softer at both ends. */
+.site-chrome .dv-map-tree::before {
+  inset: 47% -1.25rem 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14% 86%, transparent), linear-gradient(transparent, #000 45% 60%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14% 86%, transparent), linear-gradient(transparent, #000 45% 60%, transparent);
+}
+/* A job's path: behind the step boxes and their arrows, not the open card under them. A phone stacks the steps, so none. */
+.site-chrome .dv-map-path::before {
+  grid-area: 1 / 1 / 3 / -1;
+  inset: -1rem -1.25rem 0;
+}
+@media (max-width: 63.99rem) {
+  .site-chrome .dv-map-path::before {
+    display: none;
+  }
+}
+/* The Sprint's board is a drawing table on the steps that map something. Its loose labels sit on a clear patch. */
+.site-chrome .dv-board[data-map] {
+  background-image: linear-gradient(var(--c-wash) 3.25rem, transparent 6rem), var(--dots);
+  background-size: auto, 20px 20px;
+}
+.site-chrome .dv-clear {
+  background: var(--c-wash);
+  box-shadow: 0 0 4px 6px var(--c-wash);
+  border-radius: 2px;
+}
+/* A dark section with open space asks for it: .dots-beside when the words keep to the left, .dots-around when they sit in
+   the middle. Most bands have words right across, so they stay plain. Under 80rem the words take up that space too, so no
+   band has dots there. */
+@media (min-width: 80rem) {
+  .site-chrome .dots-beside {
+    background-image: linear-gradient(100deg, var(--c-field) 56%, transparent 74%), var(--dots-on-dark);
+    background-size: auto, 20px 20px;
+  }
+  .site-chrome .dots-around {
+    background-image: radial-gradient(ellipse 46% 90% at 50% 50%, var(--c-node) 62%, transparent), var(--dots-on-dark);
+    background-size: auto, 20px 20px;
+  }
+}
+@media print {
+  .site-chrome .dv-dots,
+  .site-chrome .dv-map::before {
+    display: none;
+  }
 }
 
 /* Slanted edges. The page shows through the cut. */
@@ -305,10 +408,9 @@ body:has(.site-chrome)::before {
   padding-bottom: var(--slant);
 }
 
-/* The closing call to action: dark, a quiet navy step from deep to raised (Midnight Ledger: no purple
-   light beams). */
+/* The closing call to action: a step off the dark sections, so it reads apart from the footer under it. */
 .site-chrome .cta-diagonal {
-  background: linear-gradient(128deg, #080721 0%, #0f0d33 46%, #1c1c43 100%);
+  background-color: var(--c-node);
 }
 
 /* Proof > Promises: the scrolling band of counts. Without motion it is a wrapped list and
@@ -492,7 +594,7 @@ body:has(.site-chrome)::before {
 .post-prose .callout-try {
   border-left: 6px solid var(--color-brand);
   border-radius: 0 0.5rem 0.5rem 0;
-  background: var(--color-surface-raised);
+  background: var(--c-tint);
   padding: 1.1em 1.4em;
   color: var(--color-ink);
 }
@@ -516,7 +618,7 @@ body:has(.site-chrome)::before {
   line-height: 1.5;
 }
 .post-prose th {
-  background: var(--color-navy, #0f0d33);
+  background: var(--color-navy, #081d1b);
   color: #fff;
   padding: 0.75em 1em;
   text-align: left;
@@ -529,18 +631,18 @@ body:has(.site-chrome)::before {
   vertical-align: top;
 }
 .post-prose tbody tr:nth-child(even) td {
-  background: var(--color-surface-raised);
+  background: var(--c-tint);
 }
 .post-prose code {
   border-radius: 0.25rem;
-  background: var(--color-surface-raised);
+  background: var(--c-tint);
   padding: 0.1em 0.35em;
   font-size: 0.9em;
 }
 .post-prose pre {
   overflow-x: auto;
   border-radius: 0.5rem;
-  background: var(--color-navy, #0f0d33);
+  background: var(--color-navy, #081d1b);
   padding: 1em 1.25em;
   color: #fff;
   font-size: 0.9rem;

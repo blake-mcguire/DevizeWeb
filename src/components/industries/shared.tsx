@@ -22,7 +22,7 @@ import { QUIZ } from "@/lib/offer-copy";
  */
 export function TradeArrow() {
   return (
-    <ArrowLink href={QUIZ.href} tone="light">
+    <ArrowLink href={QUIZ.href} tone="light" className="max-w-[18rem] sm:max-w-none">
       {QUIZ.cta}
     </ArrowLink>
   );

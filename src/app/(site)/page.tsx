@@ -6,7 +6,8 @@ import { GuaranteeCard } from "@/components/guarantee-card";
 import { HowItWorks } from "@/components/how-it-works";
 import { IndustryCarousel } from "@/components/industry-carousel";
 import { JsonLd } from "@/components/json-ld";
-import { ArrowLink, Container, Eyebrow, FaqList, GET_IN_TOUCH, H2, NumberBand, Section, Sources, citer } from "@/components/page-parts";
+import { NodeSteps, NumberNodes } from "@/components/nodes";
+import { ArrowLink, Container, Eyebrow, FaqList, GET_IN_TOUCH, H2, Section, Sources, citer } from "@/components/page-parts";
 import { Button } from "@/components/ui/button";
 import { photoSrc } from "@/components/people";
 import Hero from "@/components/sections/hero";
@@ -110,6 +111,9 @@ const STAGE_SHORT: Record<string, string> = {
 };
 const STAGES = HOW_WE_DO_IT.map((s) => ({ title: s.title, sub: s.sub, body: STAGE_SHORT[s.title] ?? s.body }));
 
+// ADOPTION_COUNTS as squares out of 100, in the same order: 1 in 5, 37% and 6%.
+const ADOPTION_OF_100 = [20, 37, 6];
+
 const PEOPLE_CARDS = PEOPLE_SHORT.map((p) => {
   const person = PEOPLE.find((x) => x.name === p.name);
   return { ...p, role: person?.role ?? "", initials: person?.initials ?? "", src: person ? photoSrc(person.photoFile) : null };
@@ -136,7 +140,7 @@ export default function Home() {
           each answered by how we help. In place of his P&L problem section (now on the Sprint page). */}
       <Stories />
 
-      <section aria-labelledby="counted" className="on-navy slant bg-[var(--color-navy)]">
+      <section aria-labelledby="counted" className="on-navy slant dots-beside bg-[var(--color-navy)]">
         <Container className="py-10 md:py-14">
           <h2 id="counted" className="max-w-3xl font-[family-name:var(--font-display)] text-[2.125rem] leading-[1.06] text-white md:text-[3rem]">
             {NOISE.head}
@@ -144,10 +148,12 @@ export default function Home() {
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/90">{NOISE.body}</p>
           {/* 16 Dec 2026 (Blake): the small print under these numbers is gone. Each number keeps its
               source as a footnote to the list at the bottom of the page. */}
-          <NumberBand
+          <NumberNodes
             className="mt-12 md:mt-16"
             items={ADOPTION_COUNTS.map((item, i) => ({
               ...item,
+              of100: ADOPTION_OF_100[i],
+              tone: i === 0 ? ("brand" as const) : ("stuck" as const),
               label: (
                 <>
                   {item.label}
@@ -167,15 +173,7 @@ export default function Home() {
           <H2 className="mt-3">{HOME_WHAT_WE_DO.head}</H2>
           <p className="mt-5 text-lg leading-relaxed text-[var(--color-ink-soft)]">{HOME_WHAT_WE_DO.intro}</p>
         </div>
-        <ol className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-3">
-          {ENGAGEMENT.parts.map((part, i) => (
-            <li key={part.title} className="min-w-0 border-t-[3px] border-[var(--color-brand)] pt-5">
-              <p className="brand-text-gradient font-[family-name:var(--font-display)] text-[1.25rem]">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="mt-1 text-[1.5rem] font-extrabold leading-snug tracking-[-0.025em] text-[var(--color-ink)]">{part.title}</h3>
-              <p className="mt-3 leading-relaxed text-[var(--color-ink-soft)]">{part.body}</p>
-            </li>
-          ))}
-        </ol>
+        <NodeSteps parts={ENGAGEMENT.parts} className="mt-12" />
         <ArrowLink href="/what-we-do" className="mt-10">
           What we do, in detail
         </ArrowLink>
@@ -301,9 +299,8 @@ export default function Home() {
 
       {/* Old links to #menu and #tiers on the home page keep landing here. slant-top: the lower edge is
           square, because the dark contact section comes right after it and a slant would
-          leave a wedge of white between the two. The wrapper puts the colour of the section
-          above behind the slanted top: white since 16 Dec 2026, when "Why now" came off and the
-          questions took the lilac, so the sections still alternate. */}
+          leave a wedge of the page's color between the two. The wrapper is see-through, so the
+          page shows behind the slanted top, as it does behind the section above. */}
       <div className="bg-paper">
         <section id="menu" className="on-navy slant-top scroll-mt-24 bg-[var(--color-navy)]">
           <span id="tiers" aria-hidden="true" className="block scroll-mt-24" />
@@ -318,7 +315,7 @@ export default function Home() {
           scroll-mt: the page's own scroll-padding already clears the sticky header, and more
           would land the reader on the tail of the section above. -mt-px: the section above
           ends on a part pixel, and without the overlap a pale line shows at the join. */}
-      <section id="contact" className="cta-diagonal on-navy -mt-px">
+      <section id="contact" className="cta-diagonal dots-around on-navy -mt-px">
         <Container className="py-16 md:py-24">
           <div className="mx-auto max-w-2xl">
             {/* 15 Dec 2026: Blake's section 9 heading; the line under it is CONTACT_LINE. */}

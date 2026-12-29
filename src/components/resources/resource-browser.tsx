@@ -91,7 +91,7 @@ export function ResourceBrowser({ posts, industries }: { posts: BrowsePost[]; in
       </div>
 
       {industry?.guide && (
-        <div className="mt-8 flex flex-col gap-3 rounded-lg border-l-[3px] border-[var(--color-brand)] bg-[var(--color-surface-raised)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 rounded-lg border-l-[3px] border-[var(--color-brand)] bg-paper px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-bold text-[var(--color-ink)]">The full {industry.name} guide: automation ideas and answers to common questions.</p>
           <ArrowLink href={industry.guide} className="shrink-0">
             Open the guide

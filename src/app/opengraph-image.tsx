@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { CARD, LOGO } from "@/lib/colors";
 
 export const alt =
   "Devize: Your prospects are searching for your services, but are they finding you?";
@@ -17,7 +18,7 @@ export default async function Image() {
           justifyContent: "space-between",
           padding: "72px",
           background:
-            "linear-gradient(135deg, #080721 0%, #0F0D33 40%, #1C1C43 100%)",
+            CARD.bg,
           color: "white",
           fontFamily: "system-ui, sans-serif",
         }}
@@ -30,7 +31,7 @@ export default async function Image() {
             viewBox="260 540 310 420"
             xmlns="http://www.w3.org/2000/svg"
           >
-            <g fill="#AAC8FE">
+            <g fill={LOGO.onDark}>
               <polygon points="434.3,705.3 411.6,690.1 411.6,614.1 380.9,592.3 393.9,573.8 434.3,602.3" />
               <polygon points="434.3,834 411.6,818.8 411.6,727.6 342.4,677.8 355.6,659.4 434.3,716" />
               <polygon points="434.3,843.6 434.3,917.9 411.6,946.3 411.6,854.9 301.7,772.2 315.3,754.1" />
@@ -65,7 +66,7 @@ export default async function Image() {
           <div
             style={{
               fontSize: 28,
-              color: "#BABDCB",
+              color: CARD.soft,
               fontWeight: 400,
             }}
           >

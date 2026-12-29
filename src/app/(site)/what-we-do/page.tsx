@@ -3,10 +3,10 @@ import Link from "next/link";
 import { CaseStudies } from "@/components/case-studies";
 import { Flywheel } from "@/components/flywheel";
 import { JsonLd } from "@/components/json-ld";
+import { NodeSteps } from "@/components/nodes";
 import { ArrowLink, Eyebrow, FaqList, Findings, GetInTouch, H2, H3, HeroActions, PageHero, Section, Sources, citer, type Source } from "@/components/page-parts";
 import { Button } from "@/components/ui/button";
 import { caseStudiesFor } from "@/lib/case-studies";
-import { cn } from "@/lib/cn";
 import { INDUSTRIES } from "@/lib/industries";
 import {
   ADOPTION_BASIS,
@@ -92,15 +92,7 @@ export default function WhatWeDoPage() {
           <H2 className="mt-3">{ENGAGEMENT.head}</H2>
           <p className="mt-5 text-lg leading-relaxed text-[var(--color-ink-soft)]">{ENGAGEMENT.intro}</p>
         </div>
-        <ol className="mt-12 grid grid-cols-1 gap-y-10 md:grid-cols-3">
-          {ENGAGEMENT.parts.map((part, i) => (
-            <li key={part.title} className={cn("min-w-0 md:px-8", i === 0 ? "md:pl-0" : "md:border-l md:border-[var(--color-border)]", i === ENGAGEMENT.parts.length - 1 && "md:pr-0")}>
-              <span className="brand-text-gradient font-[family-name:var(--font-display)] text-[2.5rem] leading-none">{i + 1}</span>
-              <H3 className="mt-3 md:text-[2rem]">{part.title}</H3>
-              <p className="mt-3 text-lg leading-relaxed text-[var(--color-ink-soft)]">{part.body}</p>
-            </li>
-          ))}
-        </ol>
+        <NodeSteps parts={ENGAGEMENT.parts} className="mt-12" />
       </Section>
 
       <Section id="how-we-do-it" tint>

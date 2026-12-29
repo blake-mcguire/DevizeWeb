@@ -115,7 +115,7 @@ export default function ResourcesPage() {
             {posts.length ? (
               <ResourceBrowser posts={browsePosts} industries={industries} />
             ) : (
-              <p className="max-w-2xl rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-6 text-[var(--color-ink-soft)]">
+              <p className="max-w-2xl rounded-lg border border-[var(--color-border)] bg-paper p-6 text-[var(--color-ink-soft)]">
                 The first issue of {SERIES.name} is on its way. Follow by RSS to get it when it lands.
               </p>
             )}

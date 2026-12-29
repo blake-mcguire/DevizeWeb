@@ -24,7 +24,7 @@ export function LegalPage({
   children: React.ReactNode;
 }) {
   return (
-    <div className="bg-[var(--color-surface)]">
+    <div>
       <article className="mx-auto max-w-2xl px-6 py-24 md:py-32">
         {eyebrow && (
           <p className="text-xs uppercase tracking-[0.18em] text-[var(--color-ink-muted)] font-medium">
@@ -71,7 +71,7 @@ export function P({ children }: { children: React.ReactNode }) {
 /** Emphasised callout paragraph used for the verbatim non-sharing sentence. */
 export function Callout({ children }: { children: React.ReactNode }) {
   return (
-    <p className="my-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-raised)] px-6 py-5 text-[1.05rem] leading-[1.75] font-semibold text-[var(--color-ink)]">
+    <p className="my-6 rounded-2xl border border-[var(--color-border)] bg-paper px-6 py-5 text-[1.05rem] leading-[1.75] font-semibold text-[var(--color-ink)]">
       {children}
     </p>
   );
@@ -121,7 +121,7 @@ export function TableOfContents({
   return (
     <nav
       aria-label="Contents"
-      className="my-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-raised)] px-6 py-5"
+      className="my-8 rounded-2xl border border-[var(--color-border)] bg-paper px-6 py-5"
     >
       <p className="text-xs uppercase tracking-[0.14em] text-[var(--color-ink-muted)] font-medium mb-4">
         Contents

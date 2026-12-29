@@ -8,7 +8,7 @@ import { QUIZ } from "@/lib/offer-copy";
  * today", leading to the quiz). The button and link use the quiz's one name (QUIZ in
  * src/lib/offer-copy.ts), so the click lands on what it promised.
  *
- * "band": the navy strip near the top of a hub. "panel": the purple close at the bottom.
+ * "band": the dark strip near the top of a hub. "panel": the dark close at the bottom.
  * The link carries the hub (?industry=<slug>), so the quiz starts with that kind of
  * business already picked (tradeOptionsFor in src/lib/quiz.ts).
  */

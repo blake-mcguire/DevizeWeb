@@ -9,8 +9,8 @@ import SiteFooter from "@/components/site-footer";
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   // `contents` gives the wrapper no box, so header, main and footer still lay
   // out as direct flex children of <body>. It is there only to carry
-  // .site-chrome (the darker muted grey, see globals.css) to the marketing
-  // pages and not to /a/.
+  // .site-chrome (the site's look, see globals.css and colors.css) to the
+  // marketing pages and not to /a/.
   return (
     <div className="site-chrome contents">
       <SiteHeader />

@@ -62,7 +62,7 @@ export function TypingText({ phrases, className }: { phrases: readonly string[];
   // headline's own text is just the first phrase: search engines and screen readers don't get
   // every phrase run together, or a half-typed one.
   return (
-    <span className={cn("grid justify-items-center", className)}>
+    <span className={cn("grid justify-items-start", className)}>
       <span className="sr-only">{phrases[0]}</span>
       {phrases.map((phrase) => (
         <span key={phrase} aria-hidden="true" data-text={phrase} className="typing-text invisible col-start-1 row-start-1" />

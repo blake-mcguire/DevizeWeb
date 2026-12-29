@@ -96,7 +96,7 @@ export function HowItWorks({ stages, heading, links }: { stages: Stage[]; headin
                   <li key={stage.title} className="py-5">
                     <h3 className="text-[1.25rem] font-extrabold tracking-[-0.025em] text-[var(--color-ink)]">
                       {i + 1}. {stage.title}{" "}
-                      <span className="ml-1 text-[0.9375rem] font-bold tracking-[-0.01em] text-[var(--color-brand)]">{stage.sub}</span>
+                      <span className="ml-1 text-[0.9375rem] font-bold tracking-[-0.01em] text-[var(--color-ink-soft)]">{stage.sub}</span>
                     </h3>
                     <p className="mt-1.5 leading-relaxed text-[var(--color-ink-soft)]">{stage.body}</p>
                   </li>
@@ -105,7 +105,7 @@ export function HowItWorks({ stages, heading, links }: { stages: Stage[]; headin
             ) : (
               <>
                 {/* The steps, always in place, along a line that fills as you scroll. The current one
-                    grows and turns purple (Blake, 30 Nov 2026), by a scale that moves nothing else. */}
+                    grows and takes the brand color (Blake, 30 Nov 2026), by a scale that moves nothing else. */}
                 <ol className="relative mt-7 pl-6">
                   <span aria-hidden="true" className="absolute bottom-3 left-[3px] top-3 w-0.5 rounded-full bg-[var(--color-border)]" />
                   <span
@@ -132,7 +132,7 @@ export function HowItWorks({ stages, heading, links }: { stages: Stage[]; headin
                           }}
                         >
                           {i + 1}. {stage.title}{" "}
-                          <span className="ml-1 text-[0.9375rem] font-bold tracking-[-0.01em] text-[var(--color-brand)]">{stage.sub}</span>
+                          <span className="ml-1 text-[0.9375rem] font-bold tracking-[-0.01em] text-[var(--color-ink-soft)]">{stage.sub}</span>
                         </h3>
                       </li>
                     );

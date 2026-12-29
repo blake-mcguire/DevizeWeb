@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SampleDevices } from "@/components/device-frame";
 import { JsonLd } from "@/components/json-ld";
-import { AdsFinePrint, ArrowLink, Container, DotList, Eyebrow, GetInTouch, H2, NumberBand, Section, Sources, citer } from "@/components/page-parts";
+import { AdsFinePrint, ArrowLink, Container, DotList, Eyebrow, GetInTouch, H2, HeroImage, NumberBand, Section, Sources, citer } from "@/components/page-parts";
 import { ServiceSample } from "@/components/service-samples";
 import { cn } from "@/lib/cn";
 import { SERVICE_PAGES, servicePageBySlug, type ServiceItem } from "@/lib/services";
@@ -48,7 +47,7 @@ function schemaFor(page: NonNullable<ReturnType<typeof servicePageBySlug>>) {
 
 function Check() {
   return (
-    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--color-surface-raised)] text-[var(--color-brand)]">
+    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-dz-tint text-[var(--color-brand)]">
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none">
         <path d="M3 8.5l3 3L13 4.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
@@ -85,10 +84,10 @@ export default async function ServicePageRoute({ params }: Props) {
     <>
       <section>
         <div className="relative isolate h-[13rem] overflow-hidden bg-[var(--color-navy)] md:h-[25rem]">
-          <Image src="/hero-bg.jpg" alt="" fill sizes="100vw" loading="eager" fetchPriority="high" className="-z-10 scale-[1.12] object-cover [filter:hue-rotate(-20deg)_saturate(.55)]" />
+          <HeroImage />
         </div>
         <Container className="relative z-10 -mt-20 md:-mt-52">
-          <div className="on-navy grid grid-cols-1 gap-7 bg-[var(--color-panel)] px-6 py-9 md:px-14 md:py-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
+          <div className="on-navy grid grid-cols-1 gap-7 border border-dz-field-line bg-dz-node px-6 py-9 md:px-14 md:py-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
             <div className="min-w-0">
               <p className="text-[1.0625rem] font-bold leading-snug text-white">
                 <Link href="/what-we-do" className="underline decoration-white/40 underline-offset-4 hover:decoration-white">
@@ -99,7 +98,7 @@ export default async function ServicePageRoute({ params }: Props) {
               <h1 className="reveal mt-3 font-[family-name:var(--font-display)] text-[clamp(2.25rem,11vw,2.625rem)] leading-[1.05] text-white md:text-[3.5rem]">{page.name}</h1>
             </div>
             <div className="min-w-0">
-              <p className="mb-3 text-[0.9375rem] font-bold leading-snug text-white">{page.constraint}</p>
+              <p className="mb-3 text-[0.9375rem] font-bold leading-snug text-dz-pen">{page.constraint}</p>
               <p className="text-[1.375rem] font-extrabold leading-snug tracking-[-0.025em] text-white [text-wrap:balance] md:text-[1.75rem]">{page.pitchHead}</p>
               <p className="mt-4 leading-relaxed text-white/90">{page.pitch}</p>
               <ArrowLink href={OFFER.href} tone="light" className="mt-7">
@@ -250,7 +249,7 @@ export default async function ServicePageRoute({ params }: Props) {
           {page.steps.map((step, i) => (
             <li key={step.when} className={cn("min-w-0 lg:px-9", i === 0 ? "lg:pl-0" : "lg:border-l lg:border-[var(--color-border)]", i === page.steps.length - 1 && "lg:pr-0")}>
               <h3 className="flex items-center gap-3 text-[1.375rem] font-extrabold tracking-[-0.025em] text-[var(--color-ink)]">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--color-panel)] text-base text-white">{i + 1}</span>
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-dz-solid text-base text-white">{i + 1}</span>
                 {step.when}
               </h3>
               <ul className="mt-5 space-y-3.5">

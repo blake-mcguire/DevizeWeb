@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { SERIES } from "@/lib/site";
+import { CARD } from "@/lib/colors";
 
 /** The share card for /blog itself. */
 export const alt = `${SERIES.name} by Devize`;
@@ -17,7 +18,7 @@ export default async function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px",
-          background: "linear-gradient(135deg, #080721 0%, #0F0D33 40%, #1C1C43 100%)",
+          background: CARD.bg,
           color: "white",
           fontFamily: "system-ui, sans-serif",
         }}
@@ -25,7 +26,7 @@ export default async function Image() {
         <div style={{ fontSize: 40, fontWeight: 600, letterSpacing: "-0.02em" }}>devize</div>
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div style={{ fontSize: 92, fontWeight: 800, lineHeight: 1.03, letterSpacing: "-0.035em" }}>{SERIES.name}</div>
-          <div style={{ fontSize: 30, color: "#BABDCB", maxWidth: 950 }}>{SERIES.tagline}</div>
+          <div style={{ fontSize: 30, color: CARD.soft, maxWidth: 950 }}>{SERIES.tagline}</div>
         </div>
       </div>
     ),

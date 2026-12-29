@@ -14,7 +14,7 @@ import { KEEP_COVERS_CAPTION, NOTHING_TO_FIX } from "@/lib/offer-copy";
  */
 export function GuaranteeCard() {
   return (
-    <div className="grid grid-cols-1 items-center gap-12 rounded-2xl border border-white/20 bg-white/[0.04] px-6 py-10 md:px-12 md:py-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
+    <div className="grid grid-cols-1 items-center gap-12 rounded-2xl border-[3px] border-dz-go-field bg-dz-node px-6 py-10 md:px-12 md:py-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
       <div className="min-w-0">
         <Eyebrow>{NOTHING_TO_FIX.eyebrow}</Eyebrow>
         <H2 className="mt-3">{NOTHING_TO_FIX.head}</H2>

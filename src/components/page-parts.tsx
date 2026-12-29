@@ -32,7 +32,7 @@ function ArrowIcon({ className }: { className?: string }) {
 
 /**
  * The site's standard link: a round arrow and a bold label. `tone="light"` is for
- * navy and the purple panel, `tone="brand"` for white. A hash-only link stays a plain
+ * heroes and dark sections, `tone="brand"` for light ones. A hash-only link stays a plain
  * <a>, so the browser's own scroll and :target both work.
  */
 export function ArrowLink({
@@ -55,18 +55,18 @@ export function ArrowLink({
       <span
         className={cn(
           "grid h-11 w-11 shrink-0 place-items-center rounded-full transition-transform duration-200 group-hover:translate-x-1",
-          light ? "bg-paper text-[var(--color-brand-hover,#191A49)]" : "bg-[var(--color-panel)] text-white"
+          light ? "bg-[var(--c-arrow)] text-[var(--c-on-arrow)]" : "bg-dz-solid text-white"
         )}
       >
         <ArrowIcon />
       </span>
       {/* text-left: in a centered block (the heroes, 16 Dec 2026), wrapped lines stay beside the arrow. */}
-      <span className={cn("text-left font-bold leading-snug tracking-[-0.015em]", light ? "text-white" : "text-[var(--color-brand)]")}>{children}</span>
+      <span className={cn("text-left font-bold leading-snug tracking-[-0.015em]", light ? "text-[var(--c-arrow-text)]" : "text-[var(--color-ink)]")}>{children}</span>
     </>
   );
   const classes = cn(
     "group inline-flex items-center gap-3.5 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-offset-4",
-    light ? "focus-visible:ring-white focus-visible:ring-offset-transparent" : "focus-visible:ring-[var(--color-brand)]",
+    light ? "focus-visible:ring-[var(--c-arrow-text)] focus-visible:ring-offset-transparent" : "focus-visible:ring-[var(--color-brand)]",
     className
   );
   if (href.startsWith("#") || href.startsWith("mailto:")) {
@@ -129,8 +129,8 @@ export function H3({ children, className }: { children: ReactNode; className?: s
 // ---------------------------------------------------------------------------
 
 /**
- * A page section. `band` is a deep navy block with slanted edges, `tint` a faint warm sand
- * one, and plain is white. A band flips the colour tokens, so what's inside needs no
+ * A page section. `band` is a dark block with slanted edges, `tint` the raised light surface (in
+ * this palette the same shade as the page), and plain shows the page. A band flips the colour tokens, so what's inside needs no
  * colours of its own.
  */
 export function Section({
@@ -170,15 +170,26 @@ export function Card({ children, className }: { children: ReactNode; className?:
 // Heroes
 // ---------------------------------------------------------------------------
 
-/** A full-bleed licensed brand image, darkened on the side the words sit on. */
-export function HeroImage({ src, top = false }: { src: string; top?: boolean }) {
+/**
+ * The wave picture behind every opening but the home page's, which has the hero kit's loop (Blake, 28 Dec 2026: "The hero
+ * image is only for the home page"). Same picture as since 5 Nov, its purple swapped for the site's green, and
+ * darkened so the words on it stay easy to read.
+ */
+export function HeroImage() {
   return (
     <>
-      {/* scale-[1.12]: hero-bg.jpg has small grey tick marks near its edges. This crops them out.
-          The filter turns the photo's violet glow toward the navy and calms it (Blake, 23 Dec 2026: "Some of
-          the purples being used still feel too vibrant"). Same photo, as the 5 Nov rule asks. */}
-      <Image src={src} alt="" fill sizes="100vw" loading="eager" fetchPriority="high" className={cn("-z-20 scale-[1.12] object-cover [filter:hue-rotate(-20deg)_saturate(.55)]", top && "object-[50%_18%]")} />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0F0D33]/90 via-[#0F0D33]/60 to-[#0F0D33]/15" />
+      {/* scale-[1.12]: hero-bg.jpg has small grey tick marks near its edges. This crops them out. */}
+      <Image
+        src="/hero-bg.jpg"
+        alt=""
+        fill
+        sizes="100vw"
+        loading="eager"
+        fetchPriority="high"
+        className="-z-30 scale-[1.12] object-cover grayscale"
+      />
+      <div aria-hidden="true" className="absolute inset-0 -z-20 bg-[var(--c-tone)] mix-blend-color" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-dz-field/70" />
     </>
   );
 }
@@ -194,31 +205,27 @@ export function PageHero({
   title,
   subhead,
   lead,
-  imageTop = false,
   children,
 }: {
   eyebrow?: ReactNode;
   title: ReactNode;
   subhead?: ReactNode;
   lead?: ReactNode;
-  /** Show the top of the image, so its busiest part sits away from the words. */
-  imageTop?: boolean;
   children?: ReactNode;
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-[var(--color-navy)]">
-      {/* Blake, 5 Nov 2026: every hero keeps the original image, public/hero-bg.jpg. Do not swap it per page. */}
-      <HeroImage src="/hero-bg.jpg" top={imageTop} />
+      <HeroImage />
       {/* Blake, 16 Dec 2026: every hero's words and buttons are centered ("Yes, center them"). */}
       <Container className="pb-16 pt-14 text-center md:pb-24 md:pt-24">
-        {eyebrow && <div className="mb-5 text-[1.0625rem] font-bold text-[var(--color-on-dark-soft,#DFE1E9)] md:text-xl">{eyebrow}</div>}
+        {eyebrow && <div className="mb-5 text-[1.0625rem] font-bold text-[var(--color-on-dark-soft)] md:text-xl">{eyebrow}</div>}
         <h1 className="reveal mx-auto max-w-5xl font-[family-name:var(--font-display)] text-[2.625rem] leading-[1.05] text-white md:text-[4.25rem] md:leading-[1.03]">
           {title}
         </h1>
         {subhead && (
           <p className="mx-auto mt-6 max-w-3xl text-[1.25rem] font-bold leading-snug tracking-[-0.02em] text-white [text-wrap:pretty] md:mt-8 md:text-[1.5rem]">{subhead}</p>
         )}
-        {lead && <p className="mx-auto mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-[var(--color-on-dark-soft,#DFE1E9)] [text-wrap:pretty] md:text-lg">{lead}</p>}
+        {lead && <p className="mx-auto mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-[var(--color-on-dark-soft)] [text-wrap:pretty] md:text-lg">{lead}</p>}
         {children && <div className="mt-8 md:mt-10">{children}</div>}
       </Container>
     </section>
@@ -229,14 +236,14 @@ export function PageHero({
  * The two asks in a hero (15 Dec 2026): the button, the way into the AI Profit Sprint (Blake's
  * copy, section 1), and the free quiz as the lighter link beside it. Since 16 Dec 2026 the button
  * goes to the Sprint page (OFFER.href), where the fit call is booked. Centered, like the heroes
- * they sit in (16 Dec 2026).
+ * they sit in (16 Dec 2026), but on the left in the home page's, with its words (28 Dec 2026).
  */
 export function HeroActions({ quiz = true }: { quiz?: boolean }) {
   // 17 Dec 2026 (Blake): on the home page the quiz's button moved "in the section below the hero", and "Im ready to
-  // automate" became "larger and centered. not too much larger just a bit": the one button, alone and centred, a size up.
+  // automate" became "larger ... not too much larger just a bit": the one button, alone, a size up.
   if (!quiz) {
     return (
-      <div className="flex justify-center">
+      <div className="flex">
         <Button href={OFFER.href} variant="white" size="xl">
           {OFFER.cta}
         </Button>
@@ -263,7 +270,7 @@ export function FaqList({ items, className }: { items: { q: string; a: ReactNode
         <details key={item.q} className="group py-5">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-6 [&::-webkit-details-marker]:hidden">
             <span className="text-[1.125rem] font-bold leading-snug text-[var(--color-ink)]">{item.q}</span>
-            <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-[var(--color-brand)] text-[var(--color-brand)] transition-transform group-open:rotate-45">
+            <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-[var(--color-border)] text-[var(--color-brand)] transition-transform group-open:rotate-45">
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                 <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
               </svg>

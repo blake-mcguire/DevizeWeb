@@ -1,10 +1,11 @@
 import { cn } from "@/lib/cn";
+import { LOGO } from "@/lib/colors";
 
 type LogoProps = {
   className?: string;
   markOnly?: boolean;
   monochrome?: boolean;
-  /** White wordmark and a light periwinkle mark, for navy backgrounds. */
+  /** White word and the lighter green mark, for dark backgrounds. */
   onDark?: boolean;
   title?: string;
 };
@@ -14,14 +15,11 @@ const FULL_VIEWBOX = "260 540 1480 420";
 // Cropped to just the circuit-tree mark
 const MARK_VIEWBOX = "260 540 310 420";
 
-// Solid colours, no gradient (Blake, 23 Dec 2026: "Make the devize logo and favicon the deeper shade of
-// purple ... it should be a solid color", then "The Devize Wording should still be black with the I
-// apostrophe being the deeper purple"). On paper the word is near-black and the tree and the dot over the
-// "i" are the brand deep indigo; on navy that indigo would vanish, so there the word is white and the
-// tree and dot are the periwinkle used on dark.
-const WORD = "#0F0D33";
-const BRAND = "#262A67";
-const ON_DARK_MARK = "#AAC8FE";
+// Solid colors, no gradient. The tree and the dot over the "i" are green (Blake, 28 Dec 2026: "the logo should be a green but
+// a bit of a brighter green"), a lighter step of it on dark. The word stays near-black, or white on dark. Pages outside the site don't have the variables, so each has its value beside it.
+const WORD = `var(--c-logo-word, ${LOGO.word})`;
+const MARK = `var(--c-logo, ${LOGO.mark})`;
+const ON_DARK_MARK = `var(--c-logo-on-dark, ${LOGO.onDark})`;
 
 export default function Logo({
   className,
@@ -32,7 +30,7 @@ export default function Logo({
 }: LogoProps) {
   const viewBox = markOnly ? MARK_VIEWBOX : FULL_VIEWBOX;
   const inkFill = monochrome ? "currentColor" : onDark ? "#FFFFFF" : WORD;
-  const markFill = monochrome ? "currentColor" : onDark ? ON_DARK_MARK : BRAND;
+  const markFill = monochrome ? "currentColor" : onDark ? ON_DARK_MARK : MARK;
 
   return (
     <svg

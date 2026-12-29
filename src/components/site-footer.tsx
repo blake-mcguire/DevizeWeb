@@ -52,7 +52,7 @@ function footerNav() {
         { href: "/sms-terms", label: "SMS Terms" },
         // 1 Dec 2026 (Blake): Google's advertiser guide left the footer with the ad-fee lines; it
         // prints with them on the unlisted ads and listing pages (AdsFinePrint in page-parts.tsx).
-        // TODO(Blake): which Vecteezy licence is public/hero-bg.jpg under? It's on every hero.
+        // TODO(Blake): which Vecteezy licence is public/hero-bg.jpg under? It's on every hero but the home page's.
         // The licence PDF that came with a sibling Vecteezy file says a Free License download
         // must credit "Vecteezy.com", with a link where possible, unless you have Pro. If Free,
         // add { href: "https://www.vecteezy.com", label: "Images: Vecteezy.com" } here.

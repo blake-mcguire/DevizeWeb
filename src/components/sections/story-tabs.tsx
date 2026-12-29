@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
+import { EDGE, Tile, Wire } from "@/components/nodes";
 import { cn } from "@/lib/cn";
 
 export type Story = { id: string; label: string; hook: string; story: readonly string[]; help: string };
@@ -55,7 +56,7 @@ export function StoryTabs({ items, helpLabel }: { items: readonly Story[]; helpL
               className={cn(
                 "inline-flex min-h-11 items-center rounded-full border px-4 text-[0.9375rem] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand)]",
                 selected
-                  ? "border-[var(--color-brand)] bg-[var(--color-brand)] text-white"
+                  ? "border-dz-stuck bg-dz-stuck text-dz-on-stuck"
                   : "border-[var(--color-border)] bg-paper text-[var(--color-ink)] hover:border-[var(--color-brand)] hover:text-[var(--color-brand)]",
               )}
             >
@@ -75,20 +76,23 @@ export function StoryTabs({ items, helpLabel }: { items: readonly Story[]; helpL
               id={`story-${item.id}`}
               aria-labelledby={`story-tab-${item.id}`}
               className={cn(
-                "grid grid-cols-1 overflow-hidden rounded-lg border border-[var(--color-border)] bg-paper lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:[grid-area:1/1]",
+                "grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:[grid-area:1/1]",
                 !selected && "hidden lg:invisible lg:grid",
               )}
             >
-              <div className="min-w-0 p-6 md:p-9">
-                <h3 className="font-[family-name:var(--font-display)] text-[1.625rem] leading-[1.12] text-[var(--color-ink)] md:text-[2rem]">{item.hook}</h3>
+              <div className={cn("relative min-w-0 rounded-[14px] bg-paper p-6 shadow-[0_10px_26px_rgb(var(--c-shade)/0.09)] md:p-9", EDGE.stuck)}>
+                <Tile icon="warn" tone="stuck" />
+                <h3 className="mt-5 font-[family-name:var(--font-display)] text-[1.625rem] leading-[1.12] text-[var(--color-ink)] md:text-[2rem]">{item.hook}</h3>
                 <div className="mt-4 space-y-3 text-lg leading-relaxed text-[var(--color-ink-soft)]">
                   {item.story.map((p, j) => (
                     <p key={j}>{p}</p>
                   ))}
                 </div>
+                <Wire at="lg" />
               </div>
-              <div className="flex min-w-0 flex-col justify-center border-t-[3px] border-[var(--color-brand)] bg-[var(--color-surface-raised)] p-6 md:p-9 lg:border-l-[3px] lg:border-t-0">
-                <p className="text-sm font-bold uppercase tracking-[0.08em] text-[var(--color-brand)]">{helpLabel}</p>
+              <div className={cn("flex min-w-0 flex-col justify-center rounded-[14px] bg-paper p-6 shadow-[0_10px_26px_rgb(var(--c-shade)/0.09)] md:p-9", EDGE.go)}>
+                <Tile icon="check" tone="go" />
+                <p className="mt-5 text-sm font-bold uppercase tracking-[0.08em] text-[var(--color-success)]">{helpLabel}</p>
                 <p className="mt-3 text-lg font-semibold leading-relaxed text-[var(--color-ink)]">{item.help}</p>
               </div>
             </div>

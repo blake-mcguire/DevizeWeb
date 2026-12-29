@@ -30,13 +30,9 @@ function at(radius: number, deg: number) {
   return `${(CX + radius * Math.cos(r)).toFixed(2)} ${(CY + radius * Math.sin(r)).toFixed(2)}`;
 }
 
-/** Light to dark around the ring, one stop per segment edge. */
-const SHADES = ["#4F5CA6", "#455097", "#3C458A", "#333A7C", "#282D6A", "#1D1F50", "#13133F"];
-
 /** One segment per stage, the first centred at the top (before `turn`), clockwise. */
 function segments(count: number, turn: number) {
   const span = 360 / count;
-  const shade = (k: number) => SHADES[Math.min(SHADES.length - 1, Math.round((k * (SHADES.length - 1)) / count))];
   return Array.from({ length: count }, (_, i) => {
     const from = -90 - span / 2 + i * span + turn;
     const to = from + span;
@@ -59,7 +55,7 @@ function segments(count: number, turn: number) {
     const label = top
       ? `M ${at(MID - CAP, from)} A ${MID - CAP} ${MID - CAP} 0 0 1 ${at(MID - CAP, to)}`
       : `M ${at(MID + CAP, to)} A ${MID + CAP} ${MID + CAP} 0 0 0 ${at(MID + CAP, from)}`;
-    return { d, label, id: `flywheel-${i}`, c0: shade(i), c1: shade(i + 1) };
+    return { d, label, id: `flywheel-${i}` };
   });
 }
 
@@ -67,7 +63,7 @@ export function Flywheel({ className, turn = 0, active, pointer = false }: { cla
   const stages = HOW_WE_DO_IT.map((s) => s.title);
   const segs = segments(stages.length, turn);
   return (
-    <figure className={cn("mx-auto w-full max-w-[34rem]", className)}>
+    <figure className={cn("dv-map dv-map-ring mx-auto w-full max-w-[34rem]", className)}>
       <svg
         viewBox="0 0 520 520"
         role="img"
@@ -76,12 +72,6 @@ export function Flywheel({ className, turn = 0, active, pointer = false }: { cla
         style={{ fontFamily: "var(--font-inter), ui-sans-serif, sans-serif" }}
       >
         <defs>
-          {segs.map((s) => (
-            <linearGradient key={s.id} id={`${s.id}-fill`} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor={s.c0} />
-              <stop offset="1" stopColor={s.c1} />
-            </linearGradient>
-          ))}
           {segs.map((s) => (
             <path key={s.id} id={s.id} d={s.label} />
           ))}
@@ -92,7 +82,7 @@ export function Flywheel({ className, turn = 0, active, pointer = false }: { cla
 
         {segs.map((s, i) => (
           <g key={s.id} style={{ opacity: active === undefined ? 1 : 0.32 + 0.68 * Math.max(0, 1 - Math.abs(active - i)) }}>
-            <path d={s.d} fill={`url(#${s.id}-fill)`} />
+            <path d={s.d} fill="var(--c-solid)" />
             <text fill="#fff" fontSize={segs.length > 3 ? 21 : 26} fontWeight="800" letterSpacing="2.4" textAnchor="middle">
               <textPath href={`#${s.id}`} startOffset="50%">
                 {stages[i].toUpperCase()}

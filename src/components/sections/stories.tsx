@@ -31,7 +31,7 @@ export function Stories() {
 
       <StoryTabs items={STORIES.items} helpLabel={STORIES.helpLabel} />
 
-      <p className="mt-8 max-w-3xl font-[family-name:var(--font-display)] text-[1.375rem] leading-[1.2] text-[var(--color-brand)] md:text-[1.5rem]">{STORIES.close}</p>
+      <p className="mt-8 max-w-3xl font-[family-name:var(--font-display)] text-[1.375rem] leading-[1.2] text-[var(--color-ink)] md:text-[1.5rem]">{STORIES.close}</p>
       <div className="mt-7">
         <Button href={QUIZ.href} size="lg">
           {/* The full name wraps on a phone; there it is the shorter button name. */}

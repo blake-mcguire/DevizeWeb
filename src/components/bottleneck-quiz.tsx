@@ -75,7 +75,7 @@ function track(event: string, data: Record<string, unknown> = {}) {
 
 const LINK = "font-bold text-[var(--color-brand)] underline decoration-[var(--color-brand)]/30 underline-offset-4 hover:decoration-[var(--color-brand)]";
 const PRIMARY =
-  "inline-flex h-14 items-center justify-center rounded-full bg-[var(--color-panel)] px-8 text-[1.0625rem] font-bold tracking-[-0.01em] text-white transition-[transform,background-color] duration-200 hover:-translate-y-[1px] hover:bg-[var(--color-brand-hover,#191A49)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] focus-visible:ring-offset-2 disabled:opacity-60";
+  "inline-flex h-14 items-center justify-center rounded-full bg-dz-cta px-8 text-[1.0625rem] font-bold tracking-[-0.01em] text-dz-on-cta transition-[transform,background-color] duration-200 hover:-translate-y-[1px] hover:bg-dz-cta-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] focus-visible:ring-offset-2 disabled:opacity-60";
 const SECONDARY =
   "inline-flex h-14 items-center justify-center rounded-full border-2 border-[var(--color-border)] bg-paper px-8 text-[1.0625rem] font-bold text-[var(--color-ink)] transition-colors hover:border-[var(--color-brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] focus-visible:ring-offset-2";
 const INPUT =
@@ -103,7 +103,7 @@ function Choice({ label, selected, onClick }: { label: string; selected?: boolea
 
 function Card({ step, title, children, dark }: { step: string; title: string; children: ReactNode; dark?: boolean }) {
   return (
-    <div className={cn("rounded-lg p-6", dark ? "bg-[var(--color-panel)] text-white" : "border border-[var(--color-border)] bg-paper")}>
+    <div className={cn("rounded-lg p-6", dark ? "bg-[var(--color-navy)] text-white" : "border border-[var(--color-border)] bg-paper")}>
       <p className={cn("text-sm font-bold uppercase tracking-[0.08em]", dark ? "text-white/75" : "text-[var(--color-ink-muted)]")}>
         {step} · {title}
       </p>
@@ -185,7 +185,7 @@ function BookingStep({ leadId, email, fit }: { leadId: string | null; email: str
           ))}
         </ul>
         {error && (
-          <p role="alert" className="mt-3 font-bold text-[#B42318]">
+          <p role="alert" className="mt-3 font-bold text-dz-bad">
             {error}
           </p>
         )}
@@ -194,7 +194,7 @@ function BookingStep({ leadId, email, fit }: { leadId: string | null; email: str
   }
 
   return (
-    <div id="book" className="mt-10 scroll-mt-28 rounded-2xl bg-paper p-6 md:p-8">
+    <div id="book" className="mt-10 scroll-mt-28 rounded-2xl bg-dz-wash p-6 md:p-8">
       <h3 className="text-[1.5rem] font-extrabold tracking-[-0.025em] text-[var(--color-ink)]">Book your free {OFFER.name}</h3>
       <p className="mt-3 max-w-2xl leading-relaxed text-[var(--color-ink-soft)]">{intro}</p>
       {booking}
@@ -328,7 +328,7 @@ export function BottleneckQuiz() {
         </h2>
         <a
           href="#book"
-          className="mt-5 inline-flex h-12 items-center justify-center rounded-full bg-[var(--color-panel)] px-6 font-bold text-white transition-colors hover:bg-[var(--color-brand-hover,#191A49)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] focus-visible:ring-offset-2"
+          className="mt-5 inline-flex h-12 items-center justify-center rounded-full bg-dz-cta px-6 font-bold text-dz-on-cta transition-colors hover:bg-dz-cta-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] focus-visible:ring-offset-2"
         >
           Book your free {OFFER.name}
         </a>
@@ -346,7 +346,7 @@ export function BottleneckQuiz() {
 
         {/* Bold pass 30 Nov 2026 (DRAFT, for Blake): the result's headings are rewritten from here
             down; the three card titles ("What we'd map" and so on) are locked and unchanged. */}
-        <div className="mt-8 rounded-lg border-l-4 border-[var(--color-brand)] bg-paper p-5 md:p-6">
+        <div className="mt-8 rounded-lg border-l-4 border-[var(--color-brand)] bg-dz-wash p-5 md:p-6">
           <p className="font-bold text-[var(--color-ink)]">What it&apos;s costing you</p>
           <p className="mt-1.5 leading-relaxed text-[var(--color-ink-soft)]">{c.cost}</p>
           <p className="mt-4 font-bold text-[var(--color-ink)]">What fixing it gets you</p>
@@ -428,7 +428,7 @@ export function BottleneckQuiz() {
           </button>
         )}
       </div>
-      <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-paper" role="progressbar" aria-valuemin={0} aria-valuemax={screens.length} aria-valuenow={at} aria-label="Progress">
+      <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-dz-line" role="progressbar" aria-valuemin={0} aria-valuemax={screens.length} aria-valuenow={at} aria-label="Progress">
         <div className="h-full rounded-full bg-[var(--color-brand)] transition-[width] duration-300" style={{ width: `${(Math.min(at, screens.length) / Math.max(screens.length, 16)) * 100}%` }} />
       </div>
     </>
@@ -563,7 +563,7 @@ export function BottleneckQuiz() {
           {/* Honeypot: hidden from people, tempting to bots. */}
           <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
           {error && (
-            <p role="alert" className="font-bold text-[#B42318]">
+            <p role="alert" className="font-bold text-dz-bad">
               {error}
             </p>
           )}

@@ -439,7 +439,7 @@ export function PostEditor({ initial, notes = [] }: { initial: Initial; notes?: 
                 <code>- item</code> bullet list, <code>1. item</code> numbered list
               </li>
               <li>
-                <code>&gt; **Try this week:** …</code> the purple callout box
+                <code>&gt; **Try this week:** …</code> the tinted callout box
               </li>
               <li>
                 <code>| Step | Before | After | Tool |</code> a table

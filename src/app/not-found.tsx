@@ -14,7 +14,7 @@ export const metadata: Metadata = {
  * (site) route group, so this page brings the site's header and footer itself:
  * a broken link on the marketing site keeps its nav, as it did before the
  * chrome moved into (site)/layout.tsx. The wrapper is the same one that layout
- * uses, for the marketing pages' muted grey. Next also ships this tree in every
+ * uses, for the marketing pages' colors. Next also ships this tree in every
  * page's payload, /a/ included. /a/<token> has its own not-found.
  */
 export default function NotFound() {

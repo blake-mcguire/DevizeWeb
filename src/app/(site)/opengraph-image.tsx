@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { TAGLINE } from "@/lib/offer-copy";
+import { CARD } from "@/lib/colors";
 
 /**
  * The share image for the marketing pages. It lives in (site) so that the root
@@ -20,7 +21,7 @@ export default async function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px",
-          background: "linear-gradient(135deg, #080721 0%, #0F0D33 40%, #1C1C43 100%)",
+          background: CARD.bg,
           color: "white",
           fontFamily: "system-ui, sans-serif",
         }}
@@ -30,7 +31,7 @@ export default async function Image() {
           <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.03, letterSpacing: "-0.035em", maxWidth: 1000 }}>
             Scale your service business without adding headcount.
           </div>
-          <div style={{ fontSize: 28, color: "#BABDCB", fontWeight: 400 }}>
+          <div style={{ fontSize: 28, color: CARD.soft, fontWeight: 400 }}>
             {TAGLINE}
           </div>
         </div>
