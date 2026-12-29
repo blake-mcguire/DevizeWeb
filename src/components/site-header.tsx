@@ -65,7 +65,7 @@ export default function SiteHeader() {
       <header className="sticky top-0 z-40 border-b border-[var(--color-border)] bg-paper print:hidden">
         <div className="mx-auto flex h-[4.25rem] w-full max-w-[76rem] items-center justify-between gap-6 px-5 md:px-6 lg:h-20">
           <Link href="/" aria-label="Devize home" className="flex items-center">
-            <Logo className="h-9 w-auto lg:h-11" />
+            <Logo className="h-10 w-auto lg:h-12" />
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">

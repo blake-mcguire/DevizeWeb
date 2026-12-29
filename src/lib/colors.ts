@@ -4,10 +4,10 @@
  */
 
 /**
- * The logo: the tree and the dot over the "i" with the word, and the tree and dot on a dark background. Files of the same
+ * The logo: the nodes over the "i", the word, and the nodes on a dark background. Files of the same
  * logos are in public/brand/, and the tab icon is src/app/icon.svg.
  */
-export const LOGO = { mark: "#17845A", word: "#081D1B", onDark: "#3DB985" };
+export const LOGO = { mark: "#D2683C", word: "#081D1B", onDark: "#E07B4A" };
 
 /** Social cards. */
 export const CARD = { bg: "#081D1B", ink: "#F1F6F2", soft: "#B6CBC5", accent: "#E79B74" };

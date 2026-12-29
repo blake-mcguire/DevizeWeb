@@ -3,20 +3,25 @@ import { LOGO } from "@/lib/colors";
 
 type LogoProps = {
   className?: string;
+  /** The ring and its two prongs by themselves, with no word. */
   markOnly?: boolean;
   monochrome?: boolean;
-  /** White word and the lighter green mark, for dark backgrounds. */
+  /** White word and the lighter orange mark, for dark backgrounds. */
   onDark?: boolean;
   title?: string;
 };
 
-// Encompasses the circuit-tree mark (x≈275–560) + the "devize" wordmark (x≈595–1724)
-const FULL_VIEWBOX = "260 540 1480 420";
-// Cropped to just the circuit-tree mark
-const MARK_VIEWBOX = "260 540 310 420";
+// The "devize" wordmark and the nodes over its "i" (x 597 to 1724, y 557 to 899). The room below matches the d's height above
+// the middle, so the word sits level with the menu beside it.
+const WORD_VIEWBOX = "596 556 1129 388";
+// The nodes, alone
+const MARK_VIEWBOX = "1226 555 134 127";
 
-// Solid colors, no gradient. The tree and the dot over the "i" are green (Blake, 28 Dec 2026: "the logo should be a green but
-// a bit of a brighter green"), a lighter step of it on dark. The word stays near-black, or white on dark. Pages outside the site don't have the variables, so each has its value beside it.
+// The logo is the word with the nodes over its "i". Where it needs to be small, the nodes stand alone: here (markOnly) and in
+// the tab icon (src/app/icon.svg). They replaced a circuit tree (Blake, 29 Dec 2026: "everywhere the original tree showed up"
+// the two-pronged node "should now show up").
+// Solid colors, no gradient. The nodes are orange (Blake, 29 Dec 2026: "Lets keep orange"), a lighter step of it on dark. The
+// word stays near-black, or white on dark. Pages outside the site don't have the variables, so each has its value beside it.
 const WORD = `var(--c-logo-word, ${LOGO.word})`;
 const MARK = `var(--c-logo, ${LOGO.mark})`;
 const ON_DARK_MARK = `var(--c-logo-on-dark, ${LOGO.onDark})`;
@@ -28,7 +33,7 @@ export default function Logo({
   onDark = false,
   title = "Devize",
 }: LogoProps) {
-  const viewBox = markOnly ? MARK_VIEWBOX : FULL_VIEWBOX;
+  const viewBox = markOnly ? MARK_VIEWBOX : WORD_VIEWBOX;
   const inkFill = monochrome ? "currentColor" : onDark ? "#FFFFFF" : WORD;
   const markFill = monochrome ? "currentColor" : onDark ? ON_DARK_MARK : MARK;
 
@@ -52,29 +57,17 @@ export default function Logo({
         </g>
       )}
 
-      {/* The dot over the "i", the signature: a ring like the tree's nodes (Blake, 23 Dec 2026: "make the accent
-          above the I on devize a donut node like it is on the tree"). Same centre and size as the old solid dot,
-          with the hole in the same proportion as the tree's rings. */}
-      {!markOnly && (
+      {/* The dot over the "i", the signature: a ring, with two uneven prongs growing out of it, each ending in a node of its
+          own (Blake, 29 Dec 2026: "The dot above the I should remain as a node and should be the start of the other 2"). */}
+      <g fill={markFill}>
         <path
-          fill={markFill}
           fillRule="evenodd"
           d="M1294.8,634.5a22.8,22.8 0 1 0 0,45.6a22.8,22.8 0 1 0 0,-45.6z M1294.8,646.2a11.1,11.1 0 1 1 0,22.2a11.1,11.1 0 1 1 0,-22.2z"
         />
-      )}
-
-      {/* Circuit-tree mark */}
-      <g fill={markFill}>
-        <polygon points="434.3,705.3 411.6,690.1 411.6,614.1 380.9,592.3 393.9,573.8 434.3,602.3" />
-        <polygon points="434.3,834 411.6,818.8 411.6,727.6 342.4,677.8 355.6,659.4 434.3,716" />
-        <polygon points="434.3,843.6 434.3,917.9 411.6,946.3 411.6,854.9 301.7,772.2 315.3,754.1" />
-        <polygon points="537.5,702.1 477.6,769.2 477.6,863.8 454.9,892.2 454.9,760.6 520.6,687" />
-        <polygon points="476.9,723.9 454.3,750.3 454.3,663.5 486.7,623.6 504.3,637.9 476.9,671.6" />
-        <path d="M338.6,681.2c-12.2,0-22.1-9.9-22.1-22.1c0-12.2,9.9-22.1,22.1-22.1c12.2,0,22.1,9.9,22.1,22.1C360.7,671.3,350.8,681.2,338.6,681.2z M338.6,648.3c-6,0-10.8,4.8-10.8,10.8c0,6,4.8,10.8,10.8,10.8s10.8-4.8,10.8-10.8C349.4,653.1,344.5,648.3,338.6,648.3z" />
-        <path d="M377,598c-12.2,0-22.1-9.9-22.1-22.1c0-12.2,9.9-22.1,22.1-22.1c12.2,0,22.1,9.9,22.1,22.1C399.1,588,389.2,598,377,598z M377,565c-6,0-10.8,4.8-10.8,10.8c0,6,4.8,10.8,10.8,10.8s10.8-4.8,10.8-10.8C387.8,569.9,383,565,377,565z" />
-        <path d="M503.6,643.3c-12.2,0-22.1-9.9-22.1-22.1c0-12.2,9.9-22.1,22.1-22.1s22.1,9.9,22.1,22.1C525.7,633.4,515.8,643.3,503.6,643.3z M503.6,610.4c-6,0-10.8,4.8-10.8,10.8c0,6,4.8,10.8,10.8,10.8s10.8-4.8,10.8-10.8C514.4,615.2,509.5,610.4,503.6,610.4z" />
-        <path d="M298.1,777.5c-12.2,0-22.1-9.9-22.1-22.1s9.9-22.1,22.1-22.1c12.2,0,22.1,9.9,22.1,22.1S310.3,777.5,298.1,777.5z M298.1,744.5c-6,0-10.8,4.8-10.8,10.8c0,6,4.8,10.8,10.8,10.8s10.8-4.8,10.8-10.8C308.9,749.4,304.1,744.5,298.1,744.5z" />
-        <path d="M536.8,708.4c-12.2,0-22.1-9.9-22.1-22.1c0-12.2,9.9-22.1,22.1-22.1c12.2,0,22.1,9.9,22.1,22.1C558.9,698.4,549,708.4,536.8,708.4z M536.8,675.4c-6,0-10.8,4.8-10.8,10.8c0,6,4.8,10.8,10.8,10.8c6,0,10.8-4.8,10.8-10.8C547.6,680.3,542.8,675.4,536.8,675.4z" />
+        <polygon points="1287.1,638.9 1267,618.5 1256.3,629.1 1276.5,649.4" />
+        <polygon points="1310.1,644.5 1335.2,597.4 1321.9,590.4 1296.9,637.4" />
+        <path fillRule="evenodd" d="M1249,590a21,21 0 1 0 0,42a21,21 0 1 0 0,-42z M1249,600.8a10.2,10.2 0 1 1 0,20.4a10.2,10.2 0 1 1 0,-20.4z" />
+        <path fillRule="evenodd" d="M1337,557a21,21 0 1 0 0,42a21,21 0 1 0 0,-42z M1337,567.8a10.2,10.2 0 1 1 0,20.4a10.2,10.2 0 1 1 0,-20.4z" />
       </g>
     </svg>
   );

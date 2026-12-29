@@ -39,7 +39,7 @@ function Cover({ name, front, className }: { name: string; front: boolean; class
       </span>
       {/* Only the front cover shows its mark: on the ones behind, it would peek out as a stray sliver. */}
       <div className={cn("mt-auto", !front && "invisible")}>
-        <Logo markOnly className="h-8 w-auto" title="Devize" />
+        <Logo markOnly className="h-7 w-auto" title="Devize" />
       </div>
     </div>
   );

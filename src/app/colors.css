@@ -14,13 +14,13 @@
      mark     icon tiles, labels, small marks    fee     our fee, drawn in a chart
      tile     icon tiles on a dark section       tone    the wave picture's color
      wire     lines and arrows between cards     pen     short labels on dark
-   The logo's tree and dot are a green of their own, a step brighter than the pine (Blake: "the logo should be a green but a
-   bit of a brighter green"), and a lighter step of it on dark (src/components/logo.tsx). */
+   The nodes over the logo's "i" are orange (Blake, 29 Dec 2026: "Lets keep orange"): a step brighter than the buttons, since
+   that orange looks brown in lines this thin, and a lighter step on dark (src/components/logo.tsx). */
 
 body:has(.site-chrome) {
-  --c-logo: #17845a;
+  --c-logo: #d2683c;
   --c-logo-word: #081d1b;
-  --c-logo-on-dark: #3db985;
+  --c-logo-on-dark: #e07b4a;
   --c-page: #edf2ec;
   --c-card: #ffffff;
   --c-ink: #102d26;
